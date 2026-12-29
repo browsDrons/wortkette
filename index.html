@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wortkette · Lektion 8 – Beruf und Arbeit</title>
-<meta name="description" content="Lektion 8 kelimeleriyle hafıza kartı, artikel, çoğul ve fiil çekimi oyunu.">
+<title>Wortkette · Schritte A1.1 (Lektionen 1–8)</title>
+<meta name="description" content="Schritte A1.1 (Lektionen 1–8) kelimeleriyle hafıza kartı, artikel, yazmalı çoğul ve fiil çekimi oyunu.">
 <meta name="theme-color" content="#f3eee3">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
@@ -586,6 +586,160 @@ h1, h2, h3, p { margin: 0; }
   margin-top: 24px;
 }
 .options-artikel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.options-artikel.options-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pool-note {
+  display: inline-block;
+  margin: -10px 0 18px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.pool-note b { color: var(--ink); font-weight: 700; }
+.empty-pool {
+  background: var(--card);
+  border: 1px dashed var(--line-strong);
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.empty-pool h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 6px; }
+.empty-pool p { color: var(--ink-soft); font-size: .92rem; }
+.dir-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.typing-form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.typing-input {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: 1.5px solid var(--line-strong);
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 650;
+  text-align: center;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.typing-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(200, 85, 61, .16);
+}
+.typing-input.is-good { background: var(--ok-soft); border-color: var(--ok); color: #0f583c; }
+.typing-input.is-bad { background: var(--bad-soft); border-color: var(--bad); color: #8a2a21; animation: shake .36s; }
+.umlaut-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.umlaut-key {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: #fbf8f1;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform .1s, background .12s, border-color .12s;
+}
+@media (hover: hover) {
+  .umlaut-key:hover:not(:disabled) { background: var(--paper-2); border-color: var(--ink); }
+}
+.umlaut-key:active:not(:disabled) { transform: translateY(1px); }
+.umlaut-key:disabled { opacity: .45; cursor: default; }
+.umlaut-tip {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-left: 4px;
+}
+.hint-box {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f8f4ea;
+  border: 1px dashed var(--line-strong);
+  text-align: center;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.plural-card .quiz-feedback {
+  margin-top: 2px;
+  min-height: 0;
+}
+.plural-card .quiz-feedback:empty { display: none; }
+.plural-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.letter-diff {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+}
+.lc {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 34px;
+  padding: 0 7px;
+  border-radius: 8px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.lc-ok { background: var(--ok-soft); border: 1.5px solid var(--ok); color: #0f583c; }
+.lc-ok.lc-alt { border-style: solid; }
+.lc-bad { background: var(--bad-soft); border: 1.5px solid var(--bad); color: #8a2a21; text-decoration: line-through; }
+.lc-miss { background: #fbf8f1; border: 1.5px dashed var(--accent); color: var(--accent-dark); }
+.lc-space { width: 12px; height: 1px; }
+.btn-danger {
+  background: var(--bad);
+  color: #fffaf3;
+}
+.btn-danger-ghost {
+  border-color: #dfb2ab;
+  color: var(--bad);
+}
+@media (hover: hover) {
+  .btn-danger:hover { background: #962f24; }
+  .btn-danger-ghost:hover { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+}
 .opt {
   display: flex;
   align-items: center;
@@ -864,8 +1018,11 @@ h1, h2, h3, p { margin: 0; }
   .app { padding-top: calc(18px + env(safe-area-inset-top)); }
   .mode-head { align-items: stretch; margin-bottom: 18px; }
   .controls { width: 100%; }
-  .field { flex: 1 1 180px; }
-  .field select { width: 100%; max-width: none; font-size: 16px; min-height: 46px; }
+  .field { flex: 1 1 155px; min-width: 0; }
+  .field select { width: 100%; max-width: none; font-size: 16px; min-height: 46px; padding-right: 34px; text-overflow: ellipsis; }
+  .typing-input { font-size: 16px; min-height: 50px; }
+  .umlaut-tip { width: 100%; text-align: center; margin-left: 0; }
+  .pool-note { margin-top: -6px; margin-bottom: 14px; }
   .btn { min-height: 46px; padding: 11px 18px; }
   .mode-tabs button { min-height: 44px; }
   .board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -893,7 +1050,7 @@ h1, h2, h3, p { margin: 0; }
   .brand-badge { width: 44px; height: 44px; font-size: 1.6rem; box-shadow: 3px 3px 0 var(--gold); }
   .stat-value { font-size: 1.12rem; }
   .tabs-wrap { margin: 22px 0 20px; }
-  .mode-tabs button { padding: 9px 13px; font-size: .88rem; }
+  .mode-tabs button { padding: 9px 11px; font-size: .84rem; }
   .chain-node { width: 32px; height: 32px; font-size: .78rem; }
   .result-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .result-stats.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -927,7 +1084,7 @@ h1, h2, h3, p { margin: 0; }
     <div class="brand">
       <div class="brand-badge" aria-hidden="true">W</div>
       <div>
-        <p class="eyebrow">Lektion 8 · Beruf und Arbeit</p>
+        <p class="eyebrow">Schritte A1.1 · Lektionen 1–8</p>
         <h1>Wortkette</h1>
       </div>
     </div>
@@ -937,7 +1094,7 @@ h1, h2, h3, p { margin: 0; }
         <span class="stat-label">günlük seri</span>
       </div>
       <div class="stat" title="İki kez doğru hatırlanan kelimeler">
-        <span class="stat-value" id="statMastered">0/156</span>
+        <span class="stat-value" id="statMastered">0/436</span>
         <span class="stat-label">öğrenilen kelime</span>
       </div>
       <div class="stat" title="Toplam puan">
@@ -965,16 +1122,17 @@ h1, h2, h3, p { margin: 0; }
   <main id="stage"></main>
 
   <footer class="foot">
-    <span>Kaynak: Lektion 8 Wortliste · 156 isim, 12 fiil</span>
+    <span>Kaynak: Schritte A1.1 (Lektionen 1–8) · 436 isim, 42 fiil</span>
     <span>İlerleme bu cihazda saklanır · <button class="backup-link" id="backupBtn" type="button">Yedekle / geri yükle</button></span>
   </footer>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
-const NOUNS = [{"n":1,"a":"die","w":"Geschichte","p":"die Geschichten","t":"hikâye, öykü","s":"foto"},{"n":2,"a":"die","w":"Praxis","p":"die Praxen","t":"muayenehane, klinik","s":"foto"},{"n":3,"a":"das","w":"Krankenhaus","p":"die Krankenhäuser","t":"hastane","s":"foto"},{"n":4,"a":"das","w":"Interview","p":"die Interviews","t":"röportaj, mülakat","s":"foto"},{"n":5,"a":"die","w":"Ausbildung","p":"die Ausbildungen","t":"eğitim; meslek eğitimi","s":"foto"},{"n":6,"a":"der","w":"Beruf","p":"die Berufe","t":"meslek","s":"foto"},{"n":7,"a":"der","w":"Chef","p":"die Chefs","t":"patron, şef (erkek)","s":"foto"},{"n":8,"a":"die","w":"Chefin","p":"die Chefinnen","t":"patron, şef (kadın)","s":"foto"},{"n":9,"a":"der","w":"Patient","p":"die Patienten","t":"hasta (erkek)","s":"foto"},{"n":10,"a":"die","w":"Patientin","p":"die Patientinnen","t":"hasta (kadın)","s":"foto"},{"n":11,"a":"der","w":"Journalist","p":"die Journalisten","t":"gazeteci (erkek)","s":"foto"},{"n":12,"a":"die","w":"Journalistin","p":"die Journalistinnen","t":"gazeteci (kadın)","s":"foto"},{"n":13,"a":"der","w":"Hausmeister","p":"die Hausmeister","t":"apartman görevlisi, bina yöneticisi","s":"foto"},{"n":14,"a":"die","w":"Hausmeisterin","p":"die Hausmeisterinnen","t":"apartman görevlisi (kadın)","s":"foto"},{"n":15,"a":"das","w":"Thema","p":"die Themen","t":"konu","s":"foto"},{"n":16,"a":"die","w":"Physiotherapeutin","p":"die Physiotherapeutinnen","t":"fizyoterapist (kadın)","s":"foto"},{"n":17,"a":"die","w":"Arzthelferin","p":"die Arzthelferinnen","t":"doktor yardımcısı (kadın)","s":"foto"},{"n":18,"a":"der","w":"Deutschkurs","p":"die Deutschkurse","t":"Almanca kursu","s":"foto"},{"n":19,"a":"die","w":"Zeitung","p":"die Zeitungen","t":"gazete","s":"foto"},{"n":20,"a":"das","w":"Fernsehen","p":"— (Sg.)","t":"televizyon","s":"foto"},{"n":21,"a":"die","w":"Familie","p":"die Familien","t":"aile","s":"foto"},{"n":22,"a":"der","w":"Arzt","p":"die Ärzte","t":"doktor (erkek)","s":"A"},{"n":23,"a":"die","w":"Ärztin","p":"die Ärztinnen","t":"doktor (kadın)","s":"A"},{"n":24,"a":"der","w":"Ingenieur","p":"die Ingenieure","t":"mühendis (erkek)","s":"A"},{"n":25,"a":"die","w":"Ingenieurin","p":"die Ingenieurinnen","t":"mühendis (kadın)","s":"A"},{"n":26,"a":"der","w":"Hausmann","p":"die Hausmänner","t":"ev erkeği","s":"A"},{"n":27,"a":"die","w":"Hausfrau","p":"die Hausfrauen","t":"ev hanımı","s":"A"},{"n":28,"a":"der","w":"Polizist","p":"die Polizisten","t":"polis (erkek)","s":"A"},{"n":29,"a":"die","w":"Polizistin","p":"die Polizistinnen","t":"polis (kadın)","s":"A"},{"n":30,"a":"der","w":"Krankenpfleger","p":"die Krankenpfleger","t":"hastabakıcı, erkek hemşire","s":"A"},{"n":31,"a":"die","w":"Krankenschwester","p":"die Krankenschwestern","t":"hemşire (kadın)","s":"A"},{"n":32,"a":"der","w":"Schüler","p":"die Schüler","t":"öğrenci (okul, erkek)","s":"A"},{"n":33,"a":"die","w":"Schülerin","p":"die Schülerinnen","t":"öğrenci (okul, kadın)","s":"A"},{"n":34,"a":"der","w":"Student","p":"die Studenten","t":"üniversite öğrencisi (erkek)","s":"A"},{"n":35,"a":"die","w":"Studentin","p":"die Studentinnen","t":"üniversite öğrencisi (kadın)","s":"A"},{"n":36,"a":"der","w":"Job","p":"die Jobs","t":"iş, ufak iş","s":"A"},{"n":37,"a":"die","w":"Stelle","p":"die Stellen","t":"iş yeri, pozisyon","s":"A"},{"n":38,"a":"die","w":"Arbeitsstelle","p":"die Arbeitsstellen","t":"iş yeri","s":"A"},{"n":39,"a":"der","w":"Babysitter","p":"die Babysitter","t":"bebek bakıcısı (erkek)","s":"A"},{"n":40,"a":"die","w":"Babysitterin","p":"die Babysitterinnen","t":"bebek bakıcısı (kadın)","s":"A"},{"n":41,"a":"die","w":"Firma","p":"die Firmen","t":"firma","s":"A"},{"n":42,"a":"die","w":"Bewerbung","p":"die Bewerbungen","t":"başvuru","s":"B"},{"n":43,"a":"das","w":"Praktikum","p":"die Praktika","t":"staj","s":"B"},{"n":44,"a":"der","w":"Leiter","p":"die Leiter","t":"müdür, yönetici (erkek)","s":"B"},{"n":45,"a":"die","w":"Leiterin","p":"die Leiterinnen","t":"müdür, yönetici (kadın)","s":"B"},{"n":46,"a":"der","w":"Abteilungsleiter","p":"die Abteilungsleiter","t":"departman müdürü (erkek)","s":"B"},{"n":47,"a":"die","w":"Abteilungsleiterin","p":"die Abteilungsleiterinnen","t":"departman müdürü (kadın)","s":"B"},{"n":48,"a":"die","w":"Abteilung","p":"die Abteilungen","t":"departman, bölüm","s":"B"},{"n":49,"a":"die","w":"Frage","p":"die Fragen","t":"soru","s":"B"},{"n":50,"a":"die","w":"Wirtschaft","p":"— (Sg.)","t":"ekonomi","s":"B"},{"n":51,"a":"das","w":"Diplom","p":"die Diplome","t":"diploma","s":"B"},{"n":52,"a":"das","w":"Büro","p":"die Büros","t":"ofis, büro","s":"B"},{"n":53,"a":"die","w":"Information","p":"die Informationen","t":"bilgi","s":"B"},{"n":54,"a":"der","w":"Gruß","p":"die Grüße","t":"selam, saygılar","s":"B"},{"n":55,"a":"das","w":"Telefongespräch","p":"die Telefongespräche","t":"telefon görüşmesi","s":"B"},{"n":56,"a":"das","w":"Marketing","p":"— (Sg.)","t":"pazarlama","s":"B"},{"n":57,"a":"die","w":"E-Mail","p":"die E-Mails","t":"e-posta","s":"B"},{"n":58,"a":"das","w":"Hobby","p":"die Hobbys","t":"hobi","s":"B"},{"n":59,"a":"das","w":"Album","p":"die Alben","t":"albüm","s":"B"},{"n":60,"a":"die","w":"Internetseite","p":"die Internetseiten","t":"internet sitesi","s":"B"},{"n":61,"a":"der","w":"Reiseführer","p":"die Reiseführer","t":"tur rehberi (erkek)","s":"B"},{"n":62,"a":"die","w":"Reiseführerin","p":"die Reiseführerinnen","t":"tur rehberi (kadın)","s":"B"},{"n":63,"a":"der","w":"Tourist","p":"die Touristen","t":"turist (erkek)","s":"B"},{"n":64,"a":"die","w":"Touristin","p":"die Touristinnen","t":"turist (kadın)","s":"B"},{"n":65,"a":"die","w":"Stadt","p":"die Städte","t":"şehir","s":"B"},{"n":66,"a":"der","w":"Tourismus","p":"— (Sg.)","t":"turizm","s":"B"},{"n":67,"a":"der","w":"Kontakt","p":"die Kontakte","t":"iletişim, irtibat","s":"B"},{"n":68,"a":"das","w":"Team","p":"die Teams","t":"ekip, takım","s":"B"},{"n":69,"a":"das","w":"Konzert","p":"die Konzerte","t":"konser","s":"B"},{"n":70,"a":"die","w":"Agentur","p":"die Agenturen","t":"ajans","s":"B"},{"n":71,"a":"das","w":"Studium","p":"die Studien","t":"üniversite eğitimi","s":"B"},{"n":72,"a":"der","w":"Service","p":"die Services","t":"servis, hizmet","s":"B"},{"n":73,"a":"die","w":"Kenntnisse","p":"die Kenntnisse (Pl.)","t":"bilgiler (ör. dil bilgisi)","s":"B"},{"n":74,"a":"die","w":"Unterlagen","p":"die Unterlagen (Pl.)","t":"belgeler","s":"B"},{"n":75,"a":"der / die","w":"Auszubildende","p":"die Auszubildenden","t":"stajyer, çırak","s":"B"},{"n":76,"a":"das","w":"Kursmitglied","p":"die Kursmitglieder","t":"kurs üyesi","s":"B"},{"n":77,"a":"die","w":"Berufserfahrung","p":"— (Sg.)","t":"meslek deneyimi","s":"C"},{"n":78,"a":"der","w":"Kellner","p":"die Kellner","t":"garson (erkek)","s":"C"},{"n":79,"a":"die","w":"Kellnerin","p":"die Kellnerinnen","t":"garson (kadın)","s":"C"},{"n":80,"a":"das","w":"Café","p":"die Cafés","t":"kafe","s":"C"},{"n":81,"a":"das","w":"Restaurant","p":"die Restaurants","t":"restoran","s":"C"},{"n":82,"a":"der","w":"Kunde","p":"die Kunden","t":"müşteri","s":"C"},{"n":83,"a":"die","w":"Arbeit","p":"die Arbeiten","t":"iş, çalışma","s":"C"},{"n":84,"a":"der","w":"Stress","p":"— (Sg.)","t":"stres","s":"C"},{"n":85,"a":"der","w":"Kollege","p":"die Kollegen","t":"iş arkadaşı (erkek)","s":"C"},{"n":86,"a":"die","w":"Kollegin","p":"die Kolleginnen","t":"iş arkadaşı (kadın)","s":"C"},{"n":87,"a":"der","w":"Spaß","p":"die Späße","t":"eğlence, zevk","s":"C"},{"n":88,"a":"der","w":"Blog","p":"die Blogs","t":"blog","s":"C"},{"n":89,"a":"der","w":"Architekt","p":"die Architekten","t":"mimar (erkek)","s":"C"},{"n":90,"a":"die","w":"Architektin","p":"die Architektinnen","t":"mimar (kadın)","s":"C"},{"n":91,"a":"der","w":"Arbeiter","p":"die Arbeiter","t":"işçi (erkek)","s":"C"},{"n":92,"a":"die","w":"Arbeiterin","p":"die Arbeiterinnen","t":"işçi (kadın)","s":"C"},{"n":93,"a":"das","w":"Semester","p":"die Semester","t":"dönem, sömestir","s":"C"},{"n":94,"a":"die","w":"Jobbörse","p":"die Jobbörsen","t":"iş borsası","s":"D"},{"n":95,"a":"der","w":"Koch","p":"die Köche","t":"aşçı (erkek)","s":"D"},{"n":96,"a":"die","w":"Köchin","p":"die Köchinnen","t":"aşçı (kadın)","s":"D"},{"n":97,"a":"die","w":"Gastronomie","p":"— (Sg.)","t":"gastronomi, lokantacılık","s":"D"},{"n":98,"a":"die","w":"Semesterferien","p":"die Semesterferien (Pl.)","t":"sömestr tatili","s":"D"},{"n":99,"a":"die","w":"Universität","p":"die Universitäten","t":"üniversite","s":"D"},{"n":100,"a":"die","w":"Informatik","p":"— (Sg.)","t":"bilgisayar bilimi","s":"D"},{"n":101,"a":"die","w":"Praktikumsstelle","p":"die Praktikumsstellen","t":"staj yeri","s":"D"},{"n":102,"a":"die","w":"Bewerbungsunterlagen","p":"die Bewerbungsunterlagen (Pl.)","t":"başvuru belgeleri","s":"D"},{"n":103,"a":"die","w":"Konzertagentur","p":"die Konzertagenturen","t":"konser ajansı","s":"D"},{"n":104,"a":"das","w":"Eventmanagement","p":"— (Sg.)","t":"etkinlik yönetimi","s":"D"},{"n":105,"a":"die","w":"Englischkenntnisse","p":"die Englischkenntnisse (Pl.)","t":"İngilizce bilgisi","s":"D"},{"n":106,"a":"die","w":"Medien","p":"die Medien (Pl.)","t":"medya","s":"D"},{"n":107,"a":"der","w":"Journalismus","p":"— (Sg.)","t":"gazetecilik","s":"D"},{"n":108,"a":"die","w":"IT-Branche","p":"die IT-Branchen","t":"bilişim sektörü","s":"D"},{"n":109,"a":"der","w":"Praktikumsplatz","p":"die Praktikumsplätze","t":"staj yeri (yer)","s":"D"},{"n":110,"a":"der","w":"Arbeitsalltag","p":"die Arbeitsalltage","t":"iş günlüğü, çalışma hayatı","s":"D"},{"n":111,"a":"der","w":"Lieblingsladen","p":"die Lieblingsläden","t":"en sevilen dükkân","s":"D"},{"n":112,"a":"der","w":"Laden","p":"die Läden","t":"dükkân, mağaza","s":"D"},{"n":113,"a":"das","w":"Obst","p":"— (Sg.)","t":"meyve","s":"D"},{"n":114,"a":"das","w":"Gemüse","p":"— (Sg.)","t":"sebze","s":"D"},{"n":115,"a":"die","w":"Großmarkthalle","p":"die Großmarkthallen","t":"toptancı hali","s":"D"},{"n":116,"a":"die","w":"Stellenanzeige","p":"die Stellenanzeigen","t":"iş ilanı","s":"E"},{"n":117,"a":"das","w":"Modehaus","p":"die Modehäuser","t":"moda evi","s":"E"},{"n":118,"a":"die","w":"Mode","p":"die Moden","t":"moda","s":"E"},{"n":119,"a":"der","w":"Handel","p":"— (Sg.)","t":"ticaret","s":"E"},{"n":120,"a":"das","w":"Gewerbe","p":"die Gewerbe","t":"zanaat, ticaret kolu","s":"E"},{"n":121,"a":"die","w":"Schule","p":"die Schulen","t":"okul","s":"E"},{"n":122,"a":"der","w":"Traumjob","p":"die Traumjobs","t":"hayalindeki meslek","s":"E"},{"n":123,"a":"der","w":"Traum","p":"die Träume","t":"hayal, rüya","s":"E"},{"n":124,"a":"der","w":"Bereich","p":"die Bereiche","t":"alan, bölüm","s":"E"},{"n":125,"a":"der","w":"Praktikant","p":"die Praktikanten","t":"stajyer (erkek)","s":"E"},{"n":126,"a":"die","w":"Praktikantin","p":"die Praktikantinnen","t":"stajyer (kadın)","s":"E"},{"n":127,"a":"die","w":"Praktikumsdauer","p":"— (Sg.)","t":"staj süresi","s":"E"},{"n":128,"a":"die","w":"Dauer","p":"— (Sg.)","t":"süre","s":"E"},{"n":129,"a":"die","w":"Arbeitszeit","p":"die Arbeitszeiten","t":"çalışma saati","s":"E"},{"n":130,"a":"die","w":"Vergütung","p":"die Vergütungen","t":"ücret, ödeme","s":"E"},{"n":131,"a":"das","w":"Geld","p":"— (Sg.)","t":"para","s":"E"},{"n":132,"a":"die","w":"Stunde","p":"die Stunden","t":"saat","s":"E"},{"n":133,"a":"der","w":"Monat","p":"die Monate","t":"ay","s":"E"},{"n":134,"a":"die","w":"Woche","p":"die Wochen","t":"hafta","s":"E"},{"n":135,"a":"das","w":"Jahr","p":"die Jahre","t":"yıl","s":"E"},{"n":136,"a":"die","w":"Uni","p":"die Unis","t":"üniversite (kısa)","s":"E"},{"n":137,"a":"die","w":"Alm","p":"die Almen","t":"yayla, dağ otlağı","s":"lesen"},{"n":138,"a":"die","w":"Almhütte","p":"die Almhütten","t":"yayla evi, dağ kulübesi","s":"lesen"},{"n":139,"a":"der","w":"Senner","p":"die Senner","t":"yayla çobanı (erkek)","s":"lesen"},{"n":140,"a":"die","w":"Sennerin","p":"die Sennerinnen","t":"yayla çobanı (kadın)","s":"lesen"},{"n":141,"a":"die","w":"Kuh","p":"die Kühe","t":"inek","s":"lesen"},{"n":142,"a":"das","w":"Kalb","p":"die Kälber","t":"buzağı","s":"lesen"},{"n":143,"a":"das","w":"Gras","p":"die Gräser","t":"ot, çim","s":"lesen"},{"n":144,"a":"der","w":"Berg","p":"die Berge","t":"dağ","s":"lesen"},{"n":145,"a":"der","w":"Bauernhof","p":"die Bauernhöfe","t":"çiftlik","s":"lesen"},{"n":146,"a":"der","w":"Bauer","p":"die Bauern","t":"çiftçi (erkek)","s":"lesen"},{"n":147,"a":"die","w":"Bäuerin","p":"die Bäuerinnen","t":"çiftçi (kadın)","s":"lesen"},{"n":148,"a":"die","w":"Landwirtschaftsmeisterin","p":"die Landwirtschaftsmeisterinnen","t":"tarım ustası (kadın)","s":"lesen"},{"n":149,"a":"der","w":"Pilot","p":"die Piloten","t":"pilot","s":"lesen"},{"n":150,"a":"die","w":"Fluglinie","p":"die Fluglinien","t":"hava yolu şirketi","s":"lesen"},{"n":151,"a":"der","w":"Regisseur","p":"die Regisseure","t":"yönetmen","s":"lesen"},{"n":152,"a":"der","w":"Dokumentarfilm","p":"die Dokumentarfilme","t":"belgesel film","s":"lesen"},{"n":153,"a":"der","w":"Film","p":"die Filme","t":"film","s":"lesen"},{"n":154,"a":"die","w":"Welt","p":"die Welten","t":"dünya","s":"lesen"},{"n":155,"a":"das","w":"Leben","p":"die Leben","t":"hayat, yaşam","s":"lesen"},{"n":156,"a":"die","w":"Reise","p":"die Reisen","t":"seyahat","s":"lesen"}];
-const VERBS = [{"v":"arbeiten","m":"çalışmak","r":[["arbeite","arbeitete","habe gearbeitet"],["arbeitest","arbeitetest","hast gearbeitet"],["arbeitet","arbeitete","hat gearbeitet"],["arbeiten","arbeiteten","haben gearbeitet"],["arbeitet","arbeitetet","habt gearbeitet"],["arbeiten","arbeiteten","haben gearbeitet"]]},{"v":"sein","m":"olmak","r":[["bin","war","bin gewesen"],["bist","warst","bist gewesen"],["ist","war","ist gewesen"],["sind","waren","sind gewesen"],["seid","wart","seid gewesen"],["sind","waren","sind gewesen"]]},{"v":"haben","m":"sahip olmak, -i olmak","r":[["habe","hatte","habe gehabt"],["hast","hattest","hast gehabt"],["hat","hatte","hat gehabt"],["haben","hatten","haben gehabt"],["habt","hattet","habt gehabt"],["haben","hatten","haben gehabt"]]},{"v":"studieren","m":"üniversitede okumak","r":[["studiere","studierte","habe studiert"],["studierst","studiertest","hast studiert"],["studiert","studierte","hat studiert"],["studieren","studierten","haben studiert"],["studiert","studiertet","habt studiert"],["studieren","studierten","haben studiert"]]},{"v":"leben","m":"yaşamak","r":[["lebe","lebte","habe gelebt"],["lebst","lebtest","hast gelebt"],["lebt","lebte","hat gelebt"],["leben","lebten","haben gelebt"],["lebt","lebtet","habt gelebt"],["leben","lebten","haben gelebt"]]},{"v":"heiraten","m":"evlenmek","r":[["heirate","heiratete","habe geheiratet"],["heiratest","heiratetest","hast geheiratet"],["heiratet","heiratete","hat geheiratet"],["heiraten","heirateten","haben geheiratet"],["heiratet","heiratetet","habt geheiratet"],["heiraten","heirateten","haben geheiratet"]]},{"v":"zeigen","m":"göstermek","r":[["zeige","zeigte","habe gezeigt"],["zeigst","zeigtest","hast gezeigt"],["zeigt","zeigte","hat gezeigt"],["zeigen","zeigten","haben gezeigt"],["zeigt","zeigtet","habt gezeigt"],["zeigen","zeigten","haben gezeigt"]]},{"v":"dauern","m":"sürmek","r":[["dauere","dauerte","habe gedauert"],["dauerst","dauertest","hast gedauert"],["dauert","dauerte","hat gedauert"],["dauern","dauerten","haben gedauert"],["dauert","dauertet","habt gedauert"],["dauern","dauerten","haben gedauert"]]},{"v":"anbieten","m":"sunmak, teklif etmek","r":[["biete an","bot an","habe angeboten"],["bietest an","botst an","hast angeboten"],["bietet an","bot an","hat angeboten"],["bieten an","boten an","haben angeboten"],["bietet an","botet an","habt angeboten"],["bieten an","boten an","haben angeboten"]]},{"v":"bekommen","m":"almak, edinmek","r":[["bekomme","bekam","habe bekommen"],["bekommst","bekamst","hast bekommen"],["bekommt","bekam","hat bekommen"],["bekommen","bekamen","haben bekommen"],["bekommt","bekamt","habt bekommen"],["bekommen","bekamen","haben bekommen"]]},{"v":"zahlen","m":"ödemek","r":[["zahle","zahlte","habe gezahlt"],["zahlst","zahltest","hast gezahlt"],["zahlt","zahlte","hat gezahlt"],["zahlen","zahlten","haben gezahlt"],["zahlt","zahltet","habt gezahlt"],["zahlen","zahlten","haben gezahlt"]]},{"v":"machen","m":"yapmak","r":[["mache","machte","habe gemacht"],["machst","machtest","hast gemacht"],["macht","machte","hat gemacht"],["machen","machten","haben gemacht"],["macht","machtet","habt gemacht"],["machen","machten","haben gemacht"]]}];
+const NOUNS = [{"n":1,"a":"die","w":"Geschichte","p":"die Geschichten","t":"hikâye, öykü","s":"foto","l":8},{"n":2,"a":"die","w":"Praxis","p":"die Praxen","t":"muayenehane, klinik","s":"foto","l":8},{"n":3,"a":"das","w":"Krankenhaus","p":"die Krankenhäuser","t":"hastane","s":"foto","l":8},{"n":4,"a":"das","w":"Interview","p":"die Interviews","t":"röportaj, mülakat","s":"foto","l":8},{"n":5,"a":"die","w":"Ausbildung","p":"die Ausbildungen","t":"eğitim; meslek eğitimi","s":"foto","l":8},{"n":6,"a":"der","w":"Beruf","p":"die Berufe","t":"meslek","s":"foto","l":8},{"n":7,"a":"der","w":"Chef","p":"die Chefs","t":"patron, şef (erkek)","s":"foto","l":8},{"n":8,"a":"die","w":"Chefin","p":"die Chefinnen","t":"patron, şef (kadın)","s":"foto","l":8},{"n":9,"a":"der","w":"Patient","p":"die Patienten","t":"hasta (erkek)","s":"foto","l":8},{"n":10,"a":"die","w":"Patientin","p":"die Patientinnen","t":"hasta (kadın)","s":"foto","l":8},{"n":11,"a":"der","w":"Journalist","p":"die Journalisten","t":"gazeteci (erkek)","s":"foto","l":8},{"n":12,"a":"die","w":"Journalistin","p":"die Journalistinnen","t":"gazeteci (kadın)","s":"foto","l":8},{"n":13,"a":"der","w":"Hausmeister","p":"die Hausmeister","t":"apartman görevlisi, bina yöneticisi","s":"foto","l":8},{"n":14,"a":"die","w":"Hausmeisterin","p":"die Hausmeisterinnen","t":"apartman görevlisi (kadın)","s":"foto","l":8},{"n":15,"a":"das","w":"Thema","p":"die Themen","t":"konu","s":"foto","l":8},{"n":16,"a":"die","w":"Physiotherapeutin","p":"die Physiotherapeutinnen","t":"fizyoterapist (kadın)","s":"foto","l":8},{"n":17,"a":"die","w":"Arzthelferin","p":"die Arzthelferinnen","t":"doktor yardımcısı (kadın)","s":"foto","l":8},{"n":18,"a":"der","w":"Deutschkurs","p":"die Deutschkurse","t":"Almanca kursu","s":"foto","l":8},{"n":19,"a":"die","w":"Zeitung","p":"die Zeitungen","t":"gazete","s":"foto","l":8},{"n":20,"a":"das","w":"Fernsehen","p":"— (Sg.)","t":"televizyon","s":"foto","l":8},{"n":21,"a":"die","w":"Familie","p":"die Familien","t":"aile","s":"foto","l":8},{"n":22,"a":"der","w":"Arzt","p":"die Ärzte","t":"doktor (erkek)","s":"A","l":8},{"n":23,"a":"die","w":"Ärztin","p":"die Ärztinnen","t":"doktor (kadın)","s":"A","l":8},{"n":24,"a":"der","w":"Ingenieur","p":"die Ingenieure","t":"mühendis (erkek)","s":"A","l":8},{"n":25,"a":"die","w":"Ingenieurin","p":"die Ingenieurinnen","t":"mühendis (kadın)","s":"A","l":8},{"n":26,"a":"der","w":"Hausmann","p":"die Hausmänner","t":"ev erkeği","s":"A","l":8},{"n":27,"a":"die","w":"Hausfrau","p":"die Hausfrauen","t":"ev hanımı","s":"A","l":8},{"n":28,"a":"der","w":"Polizist","p":"die Polizisten","t":"polis (erkek)","s":"A","l":8},{"n":29,"a":"die","w":"Polizistin","p":"die Polizistinnen","t":"polis (kadın)","s":"A","l":8},{"n":30,"a":"der","w":"Krankenpfleger","p":"die Krankenpfleger","t":"hastabakıcı, erkek hemşire","s":"A","l":8},{"n":31,"a":"die","w":"Krankenschwester","p":"die Krankenschwestern","t":"hemşire (kadın)","s":"A","l":8},{"n":32,"a":"der","w":"Schüler","p":"die Schüler","t":"öğrenci (okul, erkek)","s":"A","l":8},{"n":33,"a":"die","w":"Schülerin","p":"die Schülerinnen","t":"öğrenci (okul, kadın)","s":"A","l":8},{"n":34,"a":"der","w":"Student","p":"die Studenten","t":"üniversite öğrencisi (erkek)","s":"A","l":8},{"n":35,"a":"die","w":"Studentin","p":"die Studentinnen","t":"üniversite öğrencisi (kadın)","s":"A","l":8},{"n":36,"a":"der","w":"Job","p":"die Jobs","t":"iş, ufak iş","s":"A","l":8},{"n":37,"a":"die","w":"Stelle","p":"die Stellen","t":"iş yeri, pozisyon","s":"A","l":8},{"n":38,"a":"die","w":"Arbeitsstelle","p":"die Arbeitsstellen","t":"iş yeri","s":"A","l":8},{"n":39,"a":"der","w":"Babysitter","p":"die Babysitter","t":"bebek bakıcısı (erkek)","s":"A","l":8},{"n":40,"a":"die","w":"Babysitterin","p":"die Babysitterinnen","t":"bebek bakıcısı (kadın)","s":"A","l":8},{"n":41,"a":"die","w":"Firma","p":"die Firmen","t":"firma","s":"A","l":8},{"n":42,"a":"die","w":"Bewerbung","p":"die Bewerbungen","t":"başvuru","s":"B","l":8},{"n":43,"a":"das","w":"Praktikum","p":"die Praktika","t":"staj","s":"B","l":8},{"n":44,"a":"der","w":"Leiter","p":"die Leiter","t":"müdür, yönetici (erkek)","s":"B","l":8},{"n":45,"a":"die","w":"Leiterin","p":"die Leiterinnen","t":"müdür, yönetici (kadın)","s":"B","l":8},{"n":46,"a":"der","w":"Abteilungsleiter","p":"die Abteilungsleiter","t":"departman müdürü (erkek)","s":"B","l":8},{"n":47,"a":"die","w":"Abteilungsleiterin","p":"die Abteilungsleiterinnen","t":"departman müdürü (kadın)","s":"B","l":8},{"n":48,"a":"die","w":"Abteilung","p":"die Abteilungen","t":"departman, bölüm","s":"B","l":8},{"n":49,"a":"die","w":"Frage","p":"die Fragen","t":"soru","s":"B","l":8},{"n":50,"a":"die","w":"Wirtschaft","p":"— (Sg.)","t":"ekonomi","s":"B","l":8},{"n":51,"a":"das","w":"Diplom","p":"die Diplome","t":"diploma","s":"B","l":8},{"n":52,"a":"das","w":"Büro","p":"die Büros","t":"ofis, büro","s":"B","l":8},{"n":53,"a":"die","w":"Information","p":"die Informationen","t":"bilgi","s":"B","l":8},{"n":54,"a":"der","w":"Gruß","p":"die Grüße","t":"selam, saygılar","s":"B","l":8},{"n":55,"a":"das","w":"Telefongespräch","p":"die Telefongespräche","t":"telefon görüşmesi","s":"B","l":8},{"n":56,"a":"das","w":"Marketing","p":"— (Sg.)","t":"pazarlama","s":"B","l":8},{"n":57,"a":"die","w":"E-Mail","p":"die E-Mails","t":"e-posta","s":"B","l":8},{"n":58,"a":"das","w":"Hobby","p":"die Hobbys","t":"hobi","s":"B","l":8},{"n":59,"a":"das","w":"Album","p":"die Alben","t":"albüm","s":"B","l":8},{"n":60,"a":"die","w":"Internetseite","p":"die Internetseiten","t":"internet sitesi","s":"B","l":8},{"n":61,"a":"der","w":"Reiseführer","p":"die Reiseführer","t":"tur rehberi (erkek)","s":"B","l":8},{"n":62,"a":"die","w":"Reiseführerin","p":"die Reiseführerinnen","t":"tur rehberi (kadın)","s":"B","l":8},{"n":63,"a":"der","w":"Tourist","p":"die Touristen","t":"turist (erkek)","s":"B","l":8},{"n":64,"a":"die","w":"Touristin","p":"die Touristinnen","t":"turist (kadın)","s":"B","l":8},{"n":65,"a":"die","w":"Stadt","p":"die Städte","t":"şehir","s":"B","l":8},{"n":66,"a":"der","w":"Tourismus","p":"— (Sg.)","t":"turizm","s":"B","l":8},{"n":67,"a":"der","w":"Kontakt","p":"die Kontakte","t":"iletişim, irtibat","s":"B","l":8},{"n":68,"a":"das","w":"Team","p":"die Teams","t":"ekip, takım","s":"B","l":8},{"n":69,"a":"das","w":"Konzert","p":"die Konzerte","t":"konser","s":"B","l":8},{"n":70,"a":"die","w":"Agentur","p":"die Agenturen","t":"ajans","s":"B","l":8},{"n":71,"a":"das","w":"Studium","p":"die Studien","t":"üniversite eğitimi","s":"B","l":8},{"n":72,"a":"der","w":"Service","p":"die Services","t":"servis, hizmet","s":"B","l":8},{"n":73,"a":"die","w":"Kenntnisse","p":"die Kenntnisse (Pl.)","t":"bilgiler (ör. dil bilgisi)","s":"B","l":8},{"n":74,"a":"die","w":"Unterlagen","p":"die Unterlagen (Pl.)","t":"belgeler","s":"B","l":8},{"n":75,"a":"der / die","w":"Auszubildende","p":"die Auszubildenden","t":"stajyer, çırak","s":"B","l":8},{"n":76,"a":"das","w":"Kursmitglied","p":"die Kursmitglieder","t":"kurs üyesi","s":"B","l":8},{"n":77,"a":"die","w":"Berufserfahrung","p":"— (Sg.)","t":"meslek deneyimi","s":"C","l":8},{"n":78,"a":"der","w":"Kellner","p":"die Kellner","t":"garson (erkek)","s":"C","l":8},{"n":79,"a":"die","w":"Kellnerin","p":"die Kellnerinnen","t":"garson (kadın)","s":"C","l":8},{"n":80,"a":"das","w":"Café","p":"die Cafés","t":"kafe","s":"C","l":8},{"n":81,"a":"das","w":"Restaurant","p":"die Restaurants","t":"restoran","s":"C","l":8},{"n":82,"a":"der","w":"Kunde","p":"die Kunden","t":"müşteri","s":"C","l":8},{"n":83,"a":"die","w":"Arbeit","p":"die Arbeiten","t":"iş, çalışma","s":"C","l":8},{"n":84,"a":"der","w":"Stress","p":"— (Sg.)","t":"stres","s":"C","l":8},{"n":85,"a":"der","w":"Kollege","p":"die Kollegen","t":"iş arkadaşı (erkek)","s":"C","l":8},{"n":86,"a":"die","w":"Kollegin","p":"die Kolleginnen","t":"iş arkadaşı (kadın)","s":"C","l":8},{"n":87,"a":"der","w":"Spaß","p":"die Späße","t":"eğlence, zevk","s":"C","l":8},{"n":88,"a":"der","w":"Blog","p":"die Blogs","t":"blog","s":"C","l":8},{"n":89,"a":"der","w":"Architekt","p":"die Architekten","t":"mimar (erkek)","s":"C","l":8},{"n":90,"a":"die","w":"Architektin","p":"die Architektinnen","t":"mimar (kadın)","s":"C","l":8},{"n":91,"a":"der","w":"Arbeiter","p":"die Arbeiter","t":"işçi (erkek)","s":"C","l":8},{"n":92,"a":"die","w":"Arbeiterin","p":"die Arbeiterinnen","t":"işçi (kadın)","s":"C","l":8},{"n":93,"a":"das","w":"Semester","p":"die Semester","t":"dönem, sömestir","s":"C","l":8},{"n":94,"a":"die","w":"Jobbörse","p":"die Jobbörsen","t":"iş borsası","s":"D","l":8},{"n":95,"a":"der","w":"Koch","p":"die Köche","t":"aşçı (erkek)","s":"D","l":8},{"n":96,"a":"die","w":"Köchin","p":"die Köchinnen","t":"aşçı (kadın)","s":"D","l":8},{"n":97,"a":"die","w":"Gastronomie","p":"— (Sg.)","t":"gastronomi, lokantacılık","s":"D","l":8},{"n":98,"a":"die","w":"Semesterferien","p":"die Semesterferien (Pl.)","t":"sömestr tatili","s":"D","l":8},{"n":99,"a":"die","w":"Universität","p":"die Universitäten","t":"üniversite","s":"D","l":8},{"n":100,"a":"die","w":"Informatik","p":"— (Sg.)","t":"bilgisayar bilimi","s":"D","l":8},{"n":101,"a":"die","w":"Praktikumsstelle","p":"die Praktikumsstellen","t":"staj yeri","s":"D","l":8},{"n":102,"a":"die","w":"Bewerbungsunterlagen","p":"die Bewerbungsunterlagen (Pl.)","t":"başvuru belgeleri","s":"D","l":8},{"n":103,"a":"die","w":"Konzertagentur","p":"die Konzertagenturen","t":"konser ajansı","s":"D","l":8},{"n":104,"a":"das","w":"Eventmanagement","p":"— (Sg.)","t":"etkinlik yönetimi","s":"D","l":8},{"n":105,"a":"die","w":"Englischkenntnisse","p":"die Englischkenntnisse (Pl.)","t":"İngilizce bilgisi","s":"D","l":8},{"n":106,"a":"die","w":"Medien","p":"die Medien (Pl.)","t":"medya","s":"D","l":8},{"n":107,"a":"der","w":"Journalismus","p":"— (Sg.)","t":"gazetecilik","s":"D","l":8},{"n":108,"a":"die","w":"IT-Branche","p":"die IT-Branchen","t":"bilişim sektörü","s":"D","l":8},{"n":109,"a":"der","w":"Praktikumsplatz","p":"die Praktikumsplätze","t":"staj yeri (yer)","s":"D","l":8},{"n":110,"a":"der","w":"Arbeitsalltag","p":"die Arbeitsalltage","t":"iş günlüğü, çalışma hayatı","s":"D","l":8},{"n":111,"a":"der","w":"Lieblingsladen","p":"die Lieblingsläden","t":"en sevilen dükkân","s":"D","l":8},{"n":112,"a":"der","w":"Laden","p":"die Läden","t":"dükkân, mağaza","s":"D","l":8},{"n":113,"a":"das","w":"Obst","p":"— (Sg.)","t":"meyve","s":"D","l":8},{"n":114,"a":"das","w":"Gemüse","p":"— (Sg.)","t":"sebze","s":"D","l":8},{"n":115,"a":"die","w":"Großmarkthalle","p":"die Großmarkthallen","t":"toptancı hali","s":"D","l":8},{"n":116,"a":"die","w":"Stellenanzeige","p":"die Stellenanzeigen","t":"iş ilanı","s":"E","l":8},{"n":117,"a":"das","w":"Modehaus","p":"die Modehäuser","t":"moda evi","s":"E","l":8},{"n":118,"a":"die","w":"Mode","p":"die Moden","t":"moda","s":"E","l":8},{"n":119,"a":"der","w":"Handel","p":"— (Sg.)","t":"ticaret","s":"E","l":8},{"n":120,"a":"das","w":"Gewerbe","p":"die Gewerbe","t":"zanaat, ticaret kolu","s":"E","l":8},{"n":121,"a":"die","w":"Schule","p":"die Schulen","t":"okul","s":"E","l":8},{"n":122,"a":"der","w":"Traumjob","p":"die Traumjobs","t":"hayalindeki meslek","s":"E","l":8},{"n":123,"a":"der","w":"Traum","p":"die Träume","t":"hayal, rüya","s":"E","l":8},{"n":124,"a":"der","w":"Bereich","p":"die Bereiche","t":"alan, bölüm","s":"E","l":8},{"n":125,"a":"der","w":"Praktikant","p":"die Praktikanten","t":"stajyer (erkek)","s":"E","l":8},{"n":126,"a":"die","w":"Praktikantin","p":"die Praktikantinnen","t":"stajyer (kadın)","s":"E","l":8},{"n":127,"a":"die","w":"Praktikumsdauer","p":"— (Sg.)","t":"staj süresi","s":"E","l":8},{"n":128,"a":"die","w":"Dauer","p":"— (Sg.)","t":"süre","s":"E","l":8},{"n":129,"a":"die","w":"Arbeitszeit","p":"die Arbeitszeiten","t":"çalışma saati","s":"E","l":8},{"n":130,"a":"die","w":"Vergütung","p":"die Vergütungen","t":"ücret, ödeme","s":"E","l":8},{"n":131,"a":"das","w":"Geld","p":"— (Sg.)","t":"para","s":"E","l":8},{"n":132,"a":"die","w":"Stunde","p":"die Stunden","t":"saat","s":"E","l":8},{"n":133,"a":"der","w":"Monat","p":"die Monate","t":"ay","s":"E","l":8},{"n":134,"a":"die","w":"Woche","p":"die Wochen","t":"hafta","s":"E","l":8},{"n":135,"a":"das","w":"Jahr","p":"die Jahre","t":"yıl","s":"E","l":8},{"n":136,"a":"die","w":"Uni","p":"die Unis","t":"üniversite (kısa)","s":"E","l":8},{"n":137,"a":"die","w":"Alm","p":"die Almen","t":"yayla, dağ otlağı","s":"lesen","l":8},{"n":138,"a":"die","w":"Almhütte","p":"die Almhütten","t":"yayla evi, dağ kulübesi","s":"lesen","l":8},{"n":139,"a":"der","w":"Senner","p":"die Senner","t":"yayla çobanı (erkek)","s":"lesen","l":8},{"n":140,"a":"die","w":"Sennerin","p":"die Sennerinnen","t":"yayla çobanı (kadın)","s":"lesen","l":8},{"n":141,"a":"die","w":"Kuh","p":"die Kühe","t":"inek","s":"lesen","l":8},{"n":142,"a":"das","w":"Kalb","p":"die Kälber","t":"buzağı","s":"lesen","l":8},{"n":143,"a":"das","w":"Gras","p":"die Gräser","t":"ot, çim","s":"lesen","l":8},{"n":144,"a":"der","w":"Berg","p":"die Berge","t":"dağ","s":"lesen","l":8},{"n":145,"a":"der","w":"Bauernhof","p":"die Bauernhöfe","t":"çiftlik","s":"lesen","l":8},{"n":146,"a":"der","w":"Bauer","p":"die Bauern","t":"çiftçi (erkek)","s":"lesen","l":8},{"n":147,"a":"die","w":"Bäuerin","p":"die Bäuerinnen","t":"çiftçi (kadın)","s":"lesen","l":8},{"n":148,"a":"die","w":"Landwirtschaftsmeisterin","p":"die Landwirtschaftsmeisterinnen","t":"tarım ustası (kadın)","s":"lesen","l":8},{"n":149,"a":"der","w":"Pilot","p":"die Piloten","t":"pilot","s":"lesen","l":8},{"n":150,"a":"die","w":"Fluglinie","p":"die Fluglinien","t":"hava yolu şirketi","s":"lesen","l":8},{"n":151,"a":"der","w":"Regisseur","p":"die Regisseure","t":"yönetmen","s":"lesen","l":8},{"n":152,"a":"der","w":"Dokumentarfilm","p":"die Dokumentarfilme","t":"belgesel film","s":"lesen","l":8},{"n":153,"a":"der","w":"Film","p":"die Filme","t":"film","s":"lesen","l":8},{"n":154,"a":"die","w":"Welt","p":"die Welten","t":"dünya","s":"lesen","l":8},{"n":155,"a":"das","w":"Leben","p":"die Leben","t":"hayat, yaşam","s":"lesen","l":8},{"n":156,"a":"die","w":"Reise","p":"die Reisen","t":"seyahat","s":"lesen","l":8},{"n":1001,"a":"das","w":"Bild","p":"die Bilder","t":"resim, fotoğraf","s":"foto","l":1},{"n":1002,"a":"der","w":"Kurs","p":"die Kurse","t":"kurs","s":"foto","l":1},{"n":1003,"a":"das","w":"Gespräch","p":"die Gespräche","t":"konuşma, sohbet","s":"foto","l":1},{"n":1004,"a":"das","w":"Wort","p":"die Wörter","t":"kelime, sözcük","s":"foto","l":1},{"n":1005,"a":"die","w":"Lektion","p":"die Lektionen","t":"ünite, ders","s":"foto","l":1},{"n":1006,"a":"die","w":"Antwort","p":"die Antworten","t":"cevap, yanıt","s":"foto","l":1},{"n":1007,"a":"das","w":"Foto","p":"die Fotos","t":"fotoğraf","s":"foto","l":1},{"n":1008,"a":"die","w":"Musik","p":"— (Sg.)","t":"müzik","s":"foto","l":1},{"n":1009,"a":"die","w":"Dame","p":"die Damen","t":"hanımefendi, bayan","s":"foto","l":1},{"n":1010,"a":"die","w":"Frau","p":"die Frauen","t":"kadın; hanım","s":"foto","l":1},{"n":1011,"a":"der","w":"Herr","p":"die Herren","t":"beyefendi, bay","s":"foto","l":1},{"n":1012,"a":"der","w":"Name","p":"die Namen","t":"isim, ad","s":"foto","l":1},{"n":1013,"a":"die","w":"Entschuldigung","p":"die Entschuldigungen","t":"özür; affedersiniz","s":"foto","l":1},{"n":1014,"a":"die","w":"Schweiz","p":"— (Sg.)","t":"İsviçre","s":"C","l":1},{"n":1015,"a":"die","w":"Sprache","p":"die Sprachen","t":"dil","s":"C","l":1},{"n":1016,"a":"der","w":"Buchstabe","p":"die Buchstaben","t":"harf","s":"D","l":1},{"n":1017,"a":"das","w":"Alphabet","p":"— (Sg.)","t":"alfabe","s":"D","l":1},{"n":1018,"a":"der","w":"Moment","p":"die Momente","t":"an, dakika","s":"D","l":1},{"n":1019,"a":"die","w":"Adresse","p":"die Adressen","t":"adres","s":"D","l":1},{"n":1020,"a":"die","w":"Visitenkarte","p":"die Visitenkarten","t":"kartvizit","s":"D","l":1},{"n":1021,"a":"der","w":"Sport","p":"— (Sg.)","t":"spor","s":"E","l":1},{"n":1022,"a":"der","w":"Vorname","p":"die Vornamen","t":"ad, isim","s":"E","l":1},{"n":1023,"a":"der","w":"Familienname","p":"die Familiennamen","t":"soyadı","s":"E","l":1},{"n":1024,"a":"die","w":"Straße","p":"die Straßen","t":"cadde, sokak","s":"E","l":1},{"n":1025,"a":"das","w":"Land","p":"die Länder","t":"ülke","s":"E","l":1},{"n":1026,"a":"das","w":"Telefon","p":"die Telefone","t":"telefon","s":"E","l":1},{"n":1027,"a":"das","w":"Fax","p":"die Faxe","t":"faks","s":"E","l":1},{"n":1028,"a":"das","w":"Formular","p":"die Formulare","t":"form","s":"E","l":1},{"n":1029,"a":"die","w":"Postleitzahl","p":"die Postleitzahlen","t":"posta kodu","s":"E","l":1},{"n":1030,"a":"die","w":"Türkei","p":"— (Sg.)","t":"Türkiye","s":"E","l":1},{"n":1031,"a":"der","w":"Lehrer","p":"die Lehrer","t":"öğretmen (erkek)","s":"foto","l":2},{"n":1032,"a":"die","w":"Lehrerin","p":"die Lehrerinnen","t":"öğretmen (kadın)","s":"foto","l":2},{"n":1033,"a":"die","w":"Pause","p":"die Pausen","t":"mola, teneffüs","s":"foto","l":2},{"n":1034,"a":"der","w":"Park","p":"die Parks","t":"park","s":"foto","l":2},{"n":1035,"a":"der","w":"Vater","p":"die Väter","t":"baba","s":"foto","l":2},{"n":1036,"a":"die","w":"Großeltern","p":"die Großeltern (Pl.)","t":"büyükanne ve büyükbaba","s":"foto","l":2},{"n":1037,"a":"die","w":"Mutter","p":"die Mütter","t":"anne","s":"foto","l":2},{"n":1038,"a":"die","w":"Eltern","p":"die Eltern (Pl.)","t":"anne-baba, ebeveyn","s":"foto","l":2},{"n":1039,"a":"der","w":"Bruder","p":"die Brüder","t":"erkek kardeş","s":"foto","l":2},{"n":1040,"a":"die","w":"Geschwister","p":"die Geschwister (Pl.)","t":"kardeşler","s":"foto","l":2},{"n":1041,"a":"der","w":"Enkel","p":"die Enkel","t":"torun (erkek)","s":"B","l":2},{"n":1042,"a":"die","w":"Enkelin","p":"die Enkelinnen","t":"torun (kız)","s":"B","l":2},{"n":1043,"a":"die","w":"Tochter","p":"die Töchter","t":"kız evlat","s":"B","l":2},{"n":1044,"a":"der","w":"Sohn","p":"die Söhne","t":"erkek evlat, oğul","s":"B","l":2},{"n":1045,"a":"das","w":"Kind","p":"die Kinder","t":"çocuk","s":"B","l":2},{"n":1046,"a":"die","w":"Schwester","p":"die Schwestern","t":"kız kardeş","s":"B","l":2},{"n":1047,"a":"die","w":"Oma","p":"die Omas","t":"büyükanne, nine","s":"B","l":2},{"n":1048,"a":"die","w":"Großmutter","p":"die Großmütter","t":"büyükanne","s":"B","l":2},{"n":1049,"a":"der","w":"Mann","p":"die Männer","t":"erkek; koca","s":"B","l":2},{"n":1050,"a":"der","w":"Opa","p":"die Opas","t":"büyükbaba, dede","s":"B","l":2},{"n":1051,"a":"der","w":"Großvater","p":"die Großväter","t":"büyükbaba","s":"B","l":2},{"n":1052,"a":"der","w":"Ehemann","p":"die Ehemänner","t":"koca, eş (erkek)","s":"B","l":2},{"n":1053,"a":"die","w":"Ehefrau","p":"die Ehefrauen","t":"eş (kadın), karı","s":"B","l":2},{"n":1054,"a":"die","w":"Liste","p":"die Listen","t":"liste","s":"B","l":2},{"n":1055,"a":"die","w":"Zahl","p":"die Zahlen","t":"sayı","s":"C","l":2},{"n":1056,"a":"die","w":"Null","p":"die Nullen","t":"sıfır","s":"C","l":2},{"n":1057,"a":"die","w":"Nummer","p":"die Nummern","t":"numara","s":"C","l":2},{"n":1058,"a":"der","w":"Geburtsort","p":"die Geburtsorte","t":"doğum yeri","s":"C","l":2},{"n":1059,"a":"der","w":"Wohnort","p":"die Wohnorte","t":"oturduğu yer, ikametgâh","s":"C","l":2},{"n":1060,"a":"der","w":"Familienstand","p":"— (Sg.)","t":"medeni hal","s":"D","l":2},{"n":1061,"a":"das","w":"Alter","p":"die Alter","t":"yaş","s":"D","l":2},{"n":1062,"a":"die","w":"Hauptstadt","p":"die Hauptstädte","t":"başkent","s":"E","l":2},{"n":1063,"a":"die","w":"Polizei","p":"— (Sg.)","t":"polis","s":"E","l":2},{"n":1064,"a":"der","w":"Partner","p":"die Partner","t":"partner, eş (erkek)","s":"E","l":2},{"n":1065,"a":"die","w":"Partnerin","p":"die Partnerinnen","t":"partner, eş (kadın)","s":"E","l":2},{"n":1066,"a":"die","w":"Banane","p":"die Bananen","t":"muz","s":"foto","l":3},{"n":1067,"a":"die","w":"Butter","p":"— (Sg.)","t":"tereyağı","s":"foto","l":3},{"n":1068,"a":"das","w":"Ei","p":"die Eier","t":"yumurta","s":"foto","l":3},{"n":1069,"a":"das","w":"Mehl","p":"— (Sg.)","t":"un","s":"foto","l":3},{"n":1070,"a":"die","w":"Milch","p":"— (Sg.)","t":"süt","s":"foto","l":3},{"n":1071,"a":"der","w":"Zucker","p":"— (Sg.)","t":"şeker","s":"foto","l":3},{"n":1072,"a":"der","w":"Pfannkuchen","p":"die Pfannkuchen","t":"pankek, krep","s":"foto","l":3},{"n":1073,"a":"die","w":"Schokolade","p":"— (Sg.)","t":"çikolata","s":"foto","l":3},{"n":1074,"a":"der","w":"Apfel","p":"die Äpfel","t":"elma","s":"A","l":3},{"n":1075,"a":"die","w":"Orange","p":"die Orangen","t":"portakal","s":"A","l":3},{"n":1076,"a":"der","w":"Kuchen","p":"die Kuchen","t":"kek, pasta","s":"A","l":3},{"n":1077,"a":"der","w":"Kaffee","p":"die Kaffees","t":"kahve","s":"A","l":3},{"n":1078,"a":"der","w":"Saft","p":"die Säfte","t":"meyve suyu","s":"A","l":3},{"n":1079,"a":"das","w":"Brötchen","p":"die Brötchen","t":"küçük ekmek, sandviç ekmeği","s":"A","l":3},{"n":1080,"a":"das","w":"Würstchen","p":"die Würstchen","t":"sosis, küçük sosis","s":"A","l":3},{"n":1081,"a":"die","w":"Birne","p":"die Birnen","t":"armut","s":"A","l":3},{"n":1082,"a":"die","w":"Tomate","p":"die Tomaten","t":"domates","s":"A","l":3},{"n":1083,"a":"das","w":"Brot","p":"die Brote","t":"ekmek","s":"B","l":3},{"n":1084,"a":"die","w":"Kartoffel","p":"die Kartoffeln","t":"patates","s":"B","l":3},{"n":1085,"a":"der / das","w":"Joghurt","p":"die Joghurts","t":"yoğurt","s":"B","l":3},{"n":1086,"a":"die","w":"Zwiebel","p":"die Zwiebeln","t":"soğan","s":"B","l":3},{"n":1087,"a":"der","w":"Fisch","p":"die Fische","t":"balık","s":"B","l":3},{"n":1088,"a":"das","w":"Regal","p":"die Regale","t":"raf","s":"B","l":3},{"n":1089,"a":"der","w":"Käse","p":"— (Sg.)","t":"peynir","s":"C","l":3},{"n":1090,"a":"das","w":"Salz","p":"— (Sg.)","t":"tuz","s":"C","l":3},{"n":1091,"a":"der","w":"Tee","p":"die Tees","t":"çay","s":"C","l":3},{"n":1092,"a":"das","w":"Mineralwasser","p":"— (Sg.)","t":"maden suyu","s":"C","l":3},{"n":1093,"a":"das","w":"Wasser","p":"— (Sg.)","t":"su","s":"C","l":3},{"n":1094,"a":"das","w":"Fleisch","p":"— (Sg.)","t":"et","s":"C","l":3},{"n":1095,"a":"der","w":"Reis","p":"— (Sg.)","t":"pirinç, pilav","s":"C","l":3},{"n":1096,"a":"der","w":"Wein","p":"die Weine","t":"şarap","s":"C","l":3},{"n":1097,"a":"das","w":"Bier","p":"die Biere","t":"bira","s":"C","l":3},{"n":1098,"a":"der","w":"Preis","p":"die Preise","t":"fiyat","s":"D","l":3},{"n":1099,"a":"der","w":"Cent","p":"— (Sg.)","t":"sent","s":"D","l":3},{"n":1100,"a":"der","w":"Prospekt","p":"die Prospekte","t":"broşür, katalog","s":"D","l":3},{"n":1101,"a":"das","w":"Sonderangebot","p":"die Sonderangebote","t":"özel indirim, kampanya","s":"D","l":3},{"n":1102,"a":"das","w":"Lebensmittel","p":"die Lebensmittel","t":"gıda maddesi","s":"D","l":3},{"n":1103,"a":"die","w":"Wurst","p":"die Würste","t":"sosis, salam","s":"D","l":3},{"n":1104,"a":"das","w":"Hackfleisch","p":"— (Sg.)","t":"kıyma","s":"D","l":3},{"n":1105,"a":"das","w":"Öl","p":"die Öle","t":"yağ, sıvı yağ","s":"D","l":3},{"n":1106,"a":"das","w":"Kilo","p":"— (Sg.)","t":"kilo","s":"D","l":3},{"n":1107,"a":"das","w":"Gramm","p":"— (Sg.)","t":"gram","s":"D","l":3},{"n":1108,"a":"das","w":"Pfund","p":"— (Sg.)","t":"yarım kilo (500 g)","s":"D","l":3},{"n":1109,"a":"der","w":"Liter","p":"die Liter","t":"litre","s":"D","l":3},{"n":1110,"a":"die","w":"Flasche","p":"die Flaschen","t":"şişe","s":"E","l":3},{"n":1111,"a":"die","w":"Dose","p":"die Dosen","t":"kutu, konserve","s":"E","l":3},{"n":1112,"a":"die","w":"Sahne","p":"— (Sg.)","t":"krema","s":"E","l":3},{"n":1113,"a":"die","w":"Mensa","p":"die Mensen","t":"yemekhane","s":"E","l":3},{"n":1114,"a":"das","w":"Steak","p":"die Steaks","t":"biftek","s":"E","l":3},{"n":1115,"a":"der","w":"Salat","p":"die Salate","t":"salata","s":"E","l":3},{"n":1116,"a":"die","w":"Soße","p":"die Soßen","t":"sos","s":"E","l":3},{"n":1117,"a":"das","w":"Hähnchen","p":"die Hähnchen","t":"piliç, tavuk","s":"E","l":3},{"n":1118,"a":"die","w":"Pommes frites","p":"die Pommes frites (Pl.)","t":"patates kızartması","s":"E","l":3},{"n":1119,"a":"die","w":"Pizza","p":"die Pizzen","t":"pizza","s":"E","l":3},{"n":1120,"a":"das / die","w":"Cola","p":"die Colas","t":"kola","s":"E","l":3},{"n":1121,"a":"der","w":"Durst","p":"— (Sg.)","t":"susuzluk","s":"E","l":3},{"n":1122,"a":"das","w":"Essen","p":"die Essen","t":"yemek","s":"E","l":3},{"n":1123,"a":"das","w":"Rezept","p":"die Rezepte","t":"tarif","s":"E","l":3},{"n":1124,"a":"die","w":"Portion","p":"die Portionen","t":"porsiyon","s":"E","l":3},{"n":1125,"a":"das","w":"Glas","p":"die Gläser","t":"bardak, cam","s":"E","l":3},{"n":1126,"a":"die","w":"Suppe","p":"die Suppen","t":"çorba","s":"E","l":3},{"n":1127,"a":"der","w":"Pfeffer","p":"— (Sg.)","t":"karabiber","s":"E","l":3},{"n":1128,"a":"der","w":"Tag","p":"die Tage","t":"gün","s":"E","l":3},{"n":1129,"a":"das","w":"Getränk","p":"die Getränke","t":"içecek","s":"E","l":3},{"n":1130,"a":"die","w":"Wohnung","p":"die Wohnungen","t":"daire, konut","s":"foto","l":4},{"n":1131,"a":"die","w":"Lampe","p":"die Lampen","t":"lamba","s":"foto","l":4},{"n":1132,"a":"das","w":"Zimmer","p":"die Zimmer","t":"oda","s":"foto","l":4},{"n":1133,"a":"die","w":"Küche","p":"die Küchen","t":"mutfak","s":"foto","l":4},{"n":1134,"a":"das","w":"Bad","p":"die Bäder","t":"banyo","s":"foto","l":4},{"n":1135,"a":"der","w":"Flur","p":"die Flure","t":"koridor, hol","s":"A","l":4},{"n":1136,"a":"die","w":"Toilette","p":"die Toiletten","t":"tuvalet","s":"A","l":4},{"n":1137,"a":"der","w":"Balkon","p":"die Balkone","t":"balkon","s":"A","l":4},{"n":1138,"a":"das","w":"Wohnzimmer","p":"die Wohnzimmer","t":"oturma odası","s":"A","l":4},{"n":1139,"a":"das","w":"Haus","p":"die Häuser","t":"ev","s":"A","l":4},{"n":1140,"a":"das","w":"Beispiel","p":"die Beispiele","t":"örnek","s":"B","l":4},{"n":1141,"a":"der","w":"Schrank","p":"die Schränke","t":"dolap","s":"C","l":4},{"n":1142,"a":"der","w":"Kühlschrank","p":"die Kühlschränke","t":"buzdolabı","s":"C","l":4},{"n":1143,"a":"das","w":"Sofa","p":"die Sofas","t":"kanepe","s":"C","l":4},{"n":1144,"a":"der","w":"Tisch","p":"die Tische","t":"masa","s":"C","l":4},{"n":1145,"a":"der","w":"Stuhl","p":"die Stühle","t":"sandalye","s":"C","l":4},{"n":1146,"a":"das","w":"Bett","p":"die Betten","t":"yatak","s":"C","l":4},{"n":1147,"a":"der","w":"Fernseher","p":"die Fernseher","t":"televizyon","s":"C","l":4},{"n":1148,"a":"die","w":"Dusche","p":"die Duschen","t":"duş","s":"C","l":4},{"n":1149,"a":"der","w":"Herd","p":"die Herde","t":"ocak","s":"C","l":4},{"n":1150,"a":"die","w":"Badewanne","p":"die Badewannen","t":"küvet","s":"C","l":4},{"n":1151,"a":"der","w":"Teppich","p":"die Teppiche","t":"halı","s":"C","l":4},{"n":1152,"a":"der","w":"Sessel","p":"die Sessel","t":"koltuk","s":"C","l":4},{"n":1153,"a":"die","w":"Möbel","p":"die Möbel (Pl.)","t":"mobilya","s":"C","l":4},{"n":1154,"a":"das","w":"Gerät","p":"die Geräte","t":"cihaz, alet","s":"C","l":4},{"n":1155,"a":"die","w":"Farbe","p":"die Farben","t":"renk","s":"C","l":4},{"n":1156,"a":"der","w":"Zentimeter","p":"die Zentimeter","t":"santimetre","s":"C","l":4},{"n":1157,"a":"das","w":"Handy","p":"die Handys","t":"cep telefonu","s":"C","l":4},{"n":1158,"a":"die","w":"Anzeige","p":"die Anzeigen","t":"ilan","s":"D","l":4},{"n":1159,"a":"das","w":"Ehepaar","p":"die Ehepaare","t":"evli çift","s":"D","l":4},{"n":1160,"a":"der","w":"Garten","p":"die Gärten","t":"bahçe","s":"D","l":4},{"n":1161,"a":"das","w":"Apartment","p":"die Apartments","t":"daire","s":"D","l":4},{"n":1162,"a":"der","w":"Raum","p":"die Räume","t":"oda, mekân","s":"D","l":4},{"n":1163,"a":"der","w":"Stock","p":"— (Sg.)","t":"kat","s":"D","l":4},{"n":1164,"a":"der","w":"Anruf","p":"die Anrufe","t":"telefon araması","s":"D","l":4},{"n":1165,"a":"das","w":"TV","p":"— (Sg.)","t":"televizyon","s":"D","l":4},{"n":1166,"a":"die","w":"Garage","p":"die Garagen","t":"garaj","s":"D","l":4},{"n":1167,"a":"der","w":"Quadratmeter","p":"die Quadratmeter","t":"metrekare","s":"D","l":4},{"n":1168,"a":"die","w":"Miete","p":"die Mieten","t":"kira","s":"D","l":4},{"n":1169,"a":"das","w":"Buch","p":"die Bücher","t":"kitap","s":"E","l":4},{"n":1170,"a":"der","w":"Stift","p":"die Stifte","t":"kalem","s":"E","l":4},{"n":1171,"a":"der","w":"Schreibtisch","p":"die Schreibtische","t":"çalışma masası","s":"E","l":4},{"n":1172,"a":"das","w":"Holz","p":"die Hölzer","t":"ahşap, odun","s":"E","l":4},{"n":1173,"a":"der","w":"Meter","p":"die Meter","t":"metre","s":"E","l":4},{"n":1174,"a":"der","w":"Platz","p":"— (Sg.)","t":"yer, alan","s":"E","l":4},{"n":1175,"a":"der","w":"Computer","p":"die Computer","t":"bilgisayar","s":"E","l":4},{"n":1176,"a":"das","w":"Heft","p":"die Hefte","t":"defter","s":"E","l":4},{"n":1177,"a":"die","w":"Hausaufgabe","p":"die Hausaufgaben","t":"ev ödevi","s":"E","l":4},{"n":1178,"a":"die","w":"Präsentation","p":"die Präsentationen","t":"sunum","s":"foto","l":5},{"n":1179,"a":"der","w":"Supermarkt","p":"die Supermärkte","t":"süpermarket","s":"A","l":5},{"n":1180,"a":"das","w":"Viertel","p":"die Viertel","t":"çeyrek","s":"A","l":5},{"n":1181,"a":"die","w":"Uhr","p":"die Uhren","t":"saat","s":"A","l":5},{"n":1182,"a":"der","w":"Intensivkurs","p":"die Intensivkurse","t":"yoğun kurs","s":"C","l":5},{"n":1183,"a":"die","w":"Party","p":"die Partys","t":"parti","s":"C","l":5},{"n":1184,"a":"die","w":"Zeit","p":"— (Sg.)","t":"zaman","s":"C","l":5},{"n":1185,"a":"der","w":"Fußball","p":"— (Sg.)","t":"futbol","s":"C","l":5},{"n":1186,"a":"der","w":"Montag","p":"die Montage","t":"pazartesi","s":"C","l":5},{"n":1187,"a":"der","w":"Dienstag","p":"die Dienstage","t":"salı","s":"C","l":5},{"n":1188,"a":"der","w":"Mittwoch","p":"die Mittwoche","t":"çarşamba","s":"C","l":5},{"n":1189,"a":"der","w":"Donnerstag","p":"die Donnerstage","t":"perşembe","s":"C","l":5},{"n":1190,"a":"der","w":"Freitag","p":"die Freitage","t":"cuma","s":"C","l":5},{"n":1191,"a":"der","w":"Samstag","p":"die Samstage","t":"cumartesi","s":"C","l":5},{"n":1192,"a":"der","w":"Sonnabend","p":"die Sonnabende","t":"cumartesi","s":"C","l":5},{"n":1193,"a":"der","w":"Sonntag","p":"die Sonntage","t":"pazar","s":"C","l":5},{"n":1194,"a":"das","w":"Wochenende","p":"die Wochenenden","t":"hafta sonu","s":"C","l":5},{"n":1195,"a":"die","w":"Mama","p":"die Mamas","t":"anne (konuşma dilinde)","s":"C","l":5},{"n":1196,"a":"der","w":"Termin","p":"die Termine","t":"randevu","s":"C","l":5},{"n":1197,"a":"der","w":"Terminkalender","p":"die Terminkalender","t":"ajanda, randevu takvimi","s":"C","l":5},{"n":1198,"a":"der","w":"Morgen","p":"die Morgen","t":"sabah","s":"D","l":5},{"n":1199,"a":"der","w":"Vormittag","p":"die Vormittage","t":"öğleden önce","s":"D","l":5},{"n":1200,"a":"der","w":"Mittag","p":"die Mittage","t":"öğle","s":"D","l":5},{"n":1201,"a":"der","w":"Nachmittag","p":"die Nachmittage","t":"öğleden sonra","s":"D","l":5},{"n":1202,"a":"der","w":"Abend","p":"die Abende","t":"akşam","s":"D","l":5},{"n":1203,"a":"die","w":"Nacht","p":"die Nächte","t":"gece","s":"D","l":5},{"n":1204,"a":"das","w":"Kino","p":"die Kinos","t":"sinema","s":"D","l":5},{"n":1205,"a":"das","w":"Fahrrad","p":"die Fahrräder","t":"bisiklet","s":"E","l":5},{"n":1206,"a":"die","w":"Bibliothek","p":"die Bibliotheken","t":"kütüphane","s":"E","l":5},{"n":1207,"a":"der","w":"Feiertag","p":"die Feiertage","t":"resmî tatil","s":"E","l":5},{"n":1208,"a":"die","w":"Ansage","p":"die Ansagen","t":"anons, duyuru","s":"E","l":5},{"n":1209,"a":"das","w":"Museum","p":"die Museen","t":"müze","s":"E","l":5},{"n":1210,"a":"das","w":"Schiff","p":"die Schiffe","t":"gemi","s":"E","l":5},{"n":1211,"a":"die","w":"Tour","p":"die Touren","t":"tur, gezi","s":"E","l":5},{"n":1212,"a":"das","w":"Kaufhaus","p":"die Kaufhäuser","t":"büyük mağaza","s":"E","l":5},{"n":1213,"a":"das","w":"Europa","p":"— (Sg.)","t":"Avrupa","s":"E","l":5},{"n":1214,"a":"die","w":"Abfahrt","p":"die Abfahrten","t":"kalkış, hareket saati","s":"E","l":5},{"n":1215,"a":"der","w":"Erwachsene","p":"die Erwachsenen","t":"yetişkin","s":"E","l":5},{"n":1216,"a":"der","w":"Plan","p":"die Pläne","t":"plan","s":"E","l":5},{"n":1217,"a":"der","w":"Ausflug","p":"die Ausflüge","t":"gezi, kır gezintisi","s":"foto","l":6},{"n":1218,"a":"das","w":"Auto","p":"die Autos","t":"araba","s":"foto","l":6},{"n":1219,"a":"das","w":"Picknick","p":"die Picknicks","t":"piknik","s":"foto","l":6},{"n":1220,"a":"die","w":"Gitarre","p":"die Gitarren","t":"gitar","s":"foto","l":6},{"n":1221,"a":"die","w":"Sonne","p":"— (Sg.)","t":"güneş","s":"foto","l":6},{"n":1222,"a":"die","w":"Wolke","p":"die Wolken","t":"bulut","s":"foto","l":6},{"n":1223,"a":"das","w":"Wetter","p":"— (Sg.)","t":"hava durumu","s":"foto","l":6},{"n":1224,"a":"das","w":"Grad","p":"— (Sg.)","t":"derece","s":"A","l":6},{"n":1225,"a":"der","w":"Norden","p":"— (Sg.)","t":"kuzey","s":"A","l":6},{"n":1226,"a":"der","w":"Osten","p":"— (Sg.)","t":"doğu","s":"A","l":6},{"n":1227,"a":"der","w":"Süden","p":"— (Sg.)","t":"güney","s":"A","l":6},{"n":1228,"a":"der","w":"Westen","p":"— (Sg.)","t":"batı","s":"A","l":6},{"n":1229,"a":"der","w":"Wetterbericht","p":"die Wetterberichte","t":"hava durumu raporu","s":"A","l":6},{"n":1230,"a":"das","w":"Radio","p":"die Radios","t":"radyo","s":"A","l":6},{"n":1231,"a":"das","w":"Internet","p":"— (Sg.)","t":"internet","s":"A","l":6},{"n":1232,"a":"die","w":"Temperatur","p":"die Temperaturen","t":"sıcaklık","s":"A","l":6},{"n":1233,"a":"der","w":"Regen","p":"— (Sg.)","t":"yağmur","s":"A","l":6},{"n":1234,"a":"der","w":"Schnee","p":"— (Sg.)","t":"kar","s":"A","l":6},{"n":1235,"a":"die","w":"Speisekarte","p":"die Speisekarten","t":"menü","s":"B","l":6},{"n":1236,"a":"die","w":"Speise","p":"die Speisen","t":"yemek (çeşidi)","s":"B","l":6},{"n":1237,"a":"der / das","w":"Ketchup","p":"die Ketchups","t":"ketçap","s":"B","l":6},{"n":1238,"a":"der","w":"Hamburger","p":"die Hamburger","t":"hamburger","s":"B","l":6},{"n":1239,"a":"der","w":"Schinken","p":"die Schinken","t":"jambon","s":"B","l":6},{"n":1240,"a":"das","w":"Dessert","p":"die Desserts","t":"tatlı","s":"B","l":6},{"n":1241,"a":"der","w":"Papa","p":"die Papas","t":"baba (konuşma dilinde)","s":"C","l":6},{"n":1242,"a":"der","w":"Freund","p":"die Freunde","t":"arkadaş; erkek sevgili","s":"C","l":6},{"n":1243,"a":"die","w":"Freundin","p":"die Freundinnen","t":"kız arkadaş; kız sevgili","s":"C","l":6},{"n":1244,"a":"die","w":"Idee","p":"die Ideen","t":"fikir","s":"C","l":6},{"n":1245,"a":"das","w":"Problem","p":"die Probleme","t":"sorun, problem","s":"C","l":6},{"n":1246,"a":"der","w":"Hund","p":"die Hunde","t":"köpek","s":"C","l":6},{"n":1247,"a":"die","w":"Freizeit","p":"— (Sg.)","t":"boş zaman","s":"D","l":6},{"n":1248,"a":"die","w":"Berge","p":"die Berge (Pl.)","t":"dağlar","s":"D","l":6},{"n":1249,"a":"der","w":"Ski","p":"die Skier","t":"kayak","s":"D","l":6},{"n":1250,"a":"der","w":"Klub","p":"die Klubs","t":"kulüp","s":"D","l":6},{"n":1251,"a":"der","w":"Krimi","p":"die Krimis","t":"polisiye","s":"E","l":6},{"n":1252,"a":"der","w":"Herbst","p":"die Herbste","t":"sonbahar","s":"E","l":6},{"n":1253,"a":"der","w":"Winter","p":"die Winter","t":"kış","s":"E","l":6},{"n":1254,"a":"der","w":"Sommer","p":"die Sommer","t":"yaz","s":"E","l":6},{"n":1255,"a":"der","w":"Frühling","p":"die Frühlinge","t":"ilkbahar","s":"E","l":6},{"n":1256,"a":"das","w":"Frühjahr","p":"die Frühjahre","t":"ilkbahar","s":"E","l":6},{"n":1257,"a":"der","w":"Urlaub","p":"die Urlaube","t":"tatil","s":"E","l":6},{"n":1258,"a":"die","w":"Natur","p":"— (Sg.)","t":"doğa","s":"E","l":6},{"n":1259,"a":"das","w":"Programm","p":"die Programme","t":"program","s":"E","l":6},{"n":1260,"a":"die","w":"Mitte","p":"— (Sg.)","t":"orta, merkez","s":"E","l":6},{"n":1261,"a":"die","w":"Möglichkeit","p":"die Möglichkeiten","t":"imkân, olanak","s":"E","l":6},{"n":1262,"a":"das","w":"Angebot","p":"die Angebote","t":"teklif, fırsat","s":"E","l":6},{"n":1263,"a":"das","w":"Mountainbike","p":"die Mountainbikes","t":"dağ bisikleti","s":"E","l":6},{"n":1264,"a":"der","w":"Wind","p":"die Winde","t":"rüzgâr","s":"E","l":6},{"n":1265,"a":"die","w":"Insel","p":"die Inseln","t":"ada","s":"E","l":6},{"n":1266,"a":"der","w":"Reifen","p":"die Reifen","t":"lastik","s":"foto","l":7},{"n":1267,"a":"der","w":"Kommentar","p":"die Kommentare","t":"yorum","s":"foto","l":7},{"n":1268,"a":"der","w":"Tipp","p":"die Tipps","t":"ipucu, tavsiye","s":"foto","l":7},{"n":1269,"a":"das","w":"Tennis","p":"— (Sg.)","t":"tenis","s":"foto","l":7},{"n":1270,"a":"das","w":"Klavier","p":"die Klaviere","t":"piyano","s":"foto","l":7},{"n":1271,"a":"die","w":"Kommunikation","p":"— (Sg.)","t":"iletişim","s":"B","l":7},{"n":1272,"a":"das","w":"Training","p":"die Trainings","t":"antrenman, eğitim","s":"B","l":7},{"n":1273,"a":"die","w":"Psychologie","p":"— (Sg.)","t":"psikoloji","s":"B","l":7},{"n":1274,"a":"das","w":"Theater","p":"die Theater","t":"tiyatro","s":"B","l":7},{"n":1275,"a":"die","w":"Produktion","p":"die Produktionen","t":"prodüksiyon, yapım","s":"B","l":7},{"n":1276,"a":"die","w":"Mathematik","p":"— (Sg.)","t":"matematik","s":"B","l":7},{"n":1277,"a":"die","w":"Ferien","p":"die Ferien (Pl.)","t":"okul tatili","s":"B","l":7},{"n":1278,"a":"der","w":"Bus","p":"die Busse","t":"otobüs","s":"E","l":7},{"n":1279,"a":"das","w":"Plakat","p":"die Plakate","t":"afiş","s":"E","l":7},{"n":1280,"a":"der","w":"Comic","p":"die Comics","t":"çizgi roman","s":"E","l":7}];
+const VERBS = [{"v":"arbeiten","m":"çalışmak","r":[["arbeite","arbeitete","habe gearbeitet"],["arbeitest","arbeitetest","hast gearbeitet"],["arbeitet","arbeitete","hat gearbeitet"],["arbeiten","arbeiteten","haben gearbeitet"],["arbeitet","arbeitetet","habt gearbeitet"],["arbeiten","arbeiteten","haben gearbeitet"]],"l":8},{"v":"sein","m":"olmak","r":[["bin","war","bin gewesen"],["bist","warst","bist gewesen"],["ist","war","ist gewesen"],["sind","waren","sind gewesen"],["seid","wart","seid gewesen"],["sind","waren","sind gewesen"]],"l":8},{"v":"haben","m":"sahip olmak, -i olmak","r":[["habe","hatte","habe gehabt"],["hast","hattest","hast gehabt"],["hat","hatte","hat gehabt"],["haben","hatten","haben gehabt"],["habt","hattet","habt gehabt"],["haben","hatten","haben gehabt"]],"l":8},{"v":"studieren","m":"üniversitede okumak","r":[["studiere","studierte","habe studiert"],["studierst","studiertest","hast studiert"],["studiert","studierte","hat studiert"],["studieren","studierten","haben studiert"],["studiert","studiertet","habt studiert"],["studieren","studierten","haben studiert"]],"l":8},{"v":"leben","m":"yaşamak","r":[["lebe","lebte","habe gelebt"],["lebst","lebtest","hast gelebt"],["lebt","lebte","hat gelebt"],["leben","lebten","haben gelebt"],["lebt","lebtet","habt gelebt"],["leben","lebten","haben gelebt"]],"l":8},{"v":"heiraten","m":"evlenmek","r":[["heirate","heiratete","habe geheiratet"],["heiratest","heiratetest","hast geheiratet"],["heiratet","heiratete","hat geheiratet"],["heiraten","heirateten","haben geheiratet"],["heiratet","heiratetet","habt geheiratet"],["heiraten","heirateten","haben geheiratet"]],"l":8},{"v":"zeigen","m":"göstermek","r":[["zeige","zeigte","habe gezeigt"],["zeigst","zeigtest","hast gezeigt"],["zeigt","zeigte","hat gezeigt"],["zeigen","zeigten","haben gezeigt"],["zeigt","zeigtet","habt gezeigt"],["zeigen","zeigten","haben gezeigt"]],"l":8},{"v":"dauern","m":"sürmek","r":[["dauere","dauerte","habe gedauert"],["dauerst","dauertest","hast gedauert"],["dauert","dauerte","hat gedauert"],["dauern","dauerten","haben gedauert"],["dauert","dauertet","habt gedauert"],["dauern","dauerten","haben gedauert"]],"l":8},{"v":"anbieten","m":"sunmak, teklif etmek","r":[["biete an","bot an","habe angeboten"],["bietest an","botst an","hast angeboten"],["bietet an","bot an","hat angeboten"],["bieten an","boten an","haben angeboten"],["bietet an","botet an","habt angeboten"],["bieten an","boten an","haben angeboten"]],"l":8},{"v":"bekommen","m":"almak, edinmek","r":[["bekomme","bekam","habe bekommen"],["bekommst","bekamst","hast bekommen"],["bekommt","bekam","hat bekommen"],["bekommen","bekamen","haben bekommen"],["bekommt","bekamt","habt bekommen"],["bekommen","bekamen","haben bekommen"]],"l":8},{"v":"zahlen","m":"ödemek","r":[["zahle","zahlte","habe gezahlt"],["zahlst","zahltest","hast gezahlt"],["zahlt","zahlte","hat gezahlt"],["zahlen","zahlten","haben gezahlt"],["zahlt","zahltet","habt gezahlt"],["zahlen","zahlten","haben gezahlt"]],"l":8},{"v":"machen","m":"yapmak","r":[["mache","machte","habe gemacht"],["machst","machtest","hast gemacht"],["macht","machte","hat gemacht"],["machen","machten","haben gemacht"],["macht","machtet","habt gemacht"],["machen","machten","haben gemacht"]],"l":8},{"v":"heißen","m":"adı olmak","r":[["heiße","hieß","habe geheißen"],["heißt","hießt","hast geheißen"],["heißt","hieß","hat geheißen"],["heißen","hießen","haben geheißen"],["heißt","hießt","habt geheißen"],["heißen","hießen","haben geheißen"]],"l":1},{"v":"kommen","m":"gelmek","r":[["komme","kam","bin gekommen"],["kommst","kamst","bist gekommen"],["kommt","kam","ist gekommen"],["kommen","kamen","sind gekommen"],["kommt","kamt","seid gekommen"],["kommen","kamen","sind gekommen"]],"l":1},{"v":"sprechen","m":"konuşmak","r":[["spreche","sprach","habe gesprochen"],["sprichst","sprachst","hast gesprochen"],["spricht","sprach","hat gesprochen"],["sprechen","sprachen","haben gesprochen"],["sprecht","spracht","habt gesprochen"],["sprechen","sprachen","haben gesprochen"]],"l":1},{"v":"schreiben","m":"yazmak","r":[["schreibe","schrieb","habe geschrieben"],["schreibst","schriebst","hast geschrieben"],["schreibt","schrieb","hat geschrieben"],["schreiben","schrieben","haben geschrieben"],["schreibt","schriebt","habt geschrieben"],["schreiben","schrieben","haben geschrieben"]],"l":1},{"v":"wissen","m":"bilmek","r":[["weiß","wusste","habe gewusst"],["weißt","wusstest","hast gewusst"],["weiß","wusste","hat gewusst"],["wissen","wussten","haben gewusst"],["wisst","wusstet","habt gewusst"],["wissen","wussten","haben gewusst"]],"l":1},{"v":"lernen","m":"öğrenmek","r":[["lerne","lernte","habe gelernt"],["lernst","lerntest","hast gelernt"],["lernt","lernte","hat gelernt"],["lernen","lernten","haben gelernt"],["lernt","lerntet","habt gelernt"],["lernen","lernten","haben gelernt"]],"l":2},{"v":"wohnen","m":"oturmak, ikamet etmek","r":[["wohne","wohnte","habe gewohnt"],["wohnst","wohntest","hast gewohnt"],["wohnt","wohnte","hat gewohnt"],["wohnen","wohnten","haben gewohnt"],["wohnt","wohntet","habt gewohnt"],["wohnen","wohnten","haben gewohnt"]],"l":2},{"v":"kennen","m":"tanımak, bilmek","r":[["kenne","kannte","habe gekannt"],["kennst","kanntest","hast gekannt"],["kennt","kannte","hat gekannt"],["kennen","kannten","haben gekannt"],["kennt","kanntet","habt gekannt"],["kennen","kannten","haben gekannt"]],"l":2},{"v":"kaufen","m":"satın almak","r":[["kaufe","kaufte","habe gekauft"],["kaufst","kauftest","hast gekauft"],["kauft","kaufte","hat gekauft"],["kaufen","kauften","haben gekauft"],["kauft","kauftet","habt gekauft"],["kaufen","kauften","haben gekauft"]],"l":3},{"v":"brauchen","m":"ihtiyaç duymak","r":[["brauche","brauchte","habe gebraucht"],["brauchst","brauchtest","hast gebraucht"],["braucht","brauchte","hat gebraucht"],["brauchen","brauchten","haben gebraucht"],["braucht","brauchtet","habt gebraucht"],["brauchen","brauchten","haben gebraucht"]],"l":3},{"v":"essen","m":"yemek yemek","r":[["esse","aß","habe gegessen"],["isst","aßest","hast gegessen"],["isst","aß","hat gegessen"],["essen","aßen","haben gegessen"],["esst","aßt","habt gegessen"],["essen","aßen","haben gegessen"]],"l":3},{"v":"trinken","m":"içmek","r":[["trinke","trank","habe getrunken"],["trinkst","trankst","hast getrunken"],["trinkt","trank","hat getrunken"],["trinken","tranken","haben getrunken"],["trinkt","trankt","habt getrunken"],["trinken","tranken","haben getrunken"]],"l":3},{"v":"helfen","m":"yardım etmek","r":[["helfe","half","habe geholfen"],["hilfst","halfst","hast geholfen"],["hilft","half","hat geholfen"],["helfen","halfen","haben geholfen"],["helft","halft","habt geholfen"],["helfen","halfen","haben geholfen"]],"l":3},{"v":"finden","m":"bulmak","r":[["finde","fand","habe gefunden"],["findest","fandest","hast gefunden"],["findet","fand","hat gefunden"],["finden","fanden","haben gefunden"],["findet","fandet","habt gefunden"],["finden","fanden","haben gefunden"]],"l":4},{"v":"bezahlen","m":"ödemek","r":[["bezahle","bezahlte","habe bezahlt"],["bezahlst","bezahltest","hast bezahlt"],["bezahlt","bezahlte","hat bezahlt"],["bezahlen","bezahlten","haben bezahlt"],["bezahlt","bezahltet","habt bezahlt"],["bezahlen","bezahlten","haben bezahlt"]],"l":4},{"v":"aufstehen","m":"kalkmak, ayağa kalkmak","r":[["stehe auf","stand auf","bin aufgestanden"],["stehst auf","standest auf","bist aufgestanden"],["steht auf","stand auf","ist aufgestanden"],["stehen auf","standen auf","sind aufgestanden"],["steht auf","standet auf","seid aufgestanden"],["stehen auf","standen auf","sind aufgestanden"]],"l":5},{"v":"anfangen","m":"başlamak","r":[["fange an","fing an","habe angefangen"],["fängst an","fingst an","hast angefangen"],["fängt an","fing an","hat angefangen"],["fangen an","fingen an","haben angefangen"],["fangt an","fingt an","habt angefangen"],["fangen an","fingen an","haben angefangen"]],"l":5},{"v":"fernsehen","m":"televizyon izlemek","r":[["sehe fern","sah fern","habe ferngesehen"],["siehst fern","sahst fern","hast ferngesehen"],["sieht fern","sah fern","hat ferngesehen"],["sehen fern","sahen fern","haben ferngesehen"],["seht fern","saht fern","habt ferngesehen"],["sehen fern","sahen fern","haben ferngesehen"]],"l":5},{"v":"schlafen","m":"uyumak","r":[["schlafe","schlief","habe geschlafen"],["schläfst","schliefst","hast geschlafen"],["schläft","schlief","hat geschlafen"],["schlafen","schliefen","haben geschlafen"],["schlaft","schlieft","habt geschlafen"],["schlafen","schliefen","haben geschlafen"]],"l":5},{"v":"anrufen","m":"telefon etmek, aramak","r":[["rufe an","rief an","habe angerufen"],["rufst an","riefst an","hast angerufen"],["ruft an","rief an","hat angerufen"],["rufen an","riefen an","haben angerufen"],["ruft an","rieft an","habt angerufen"],["rufen an","riefen an","haben angerufen"]],"l":5},{"v":"fahren","m":"sürmek, gitmek","r":[["fahre","fuhr","bin gefahren"],["fährst","fuhrst","bist gefahren"],["fährt","fuhr","ist gefahren"],["fahren","fuhren","sind gefahren"],["fahrt","fuhrt","seid gefahren"],["fahren","fuhren","sind gefahren"]],"l":6},{"v":"nehmen","m":"almak","r":[["nehme","nahm","habe genommen"],["nimmst","nahmst","hast genommen"],["nimmt","nahm","hat genommen"],["nehmen","nahmen","haben genommen"],["nehmt","nahmt","habt genommen"],["nehmen","nahmen","haben genommen"]],"l":6},{"v":"sehen","m":"görmek","r":[["sehe","sah","habe gesehen"],["siehst","sahst","hast gesehen"],["sieht","sah","hat gesehen"],["sehen","sahen","haben gesehen"],["seht","saht","habt gesehen"],["sehen","sahen","haben gesehen"]],"l":6},{"v":"lesen","m":"okumak","r":[["lese","las","habe gelesen"],["liest","lasest","hast gelesen"],["liest","las","hat gelesen"],["lesen","lasen","haben gelesen"],["lest","last","habt gelesen"],["lesen","lasen","haben gelesen"]],"l":6},{"v":"treffen","m":"buluşmak, karşılaşmak","r":[["treffe","traf","habe getroffen"],["triffst","trafst","hast getroffen"],["trifft","traf","hat getroffen"],["treffen","trafen","haben getroffen"],["trefft","traft","habt getroffen"],["treffen","trafen","haben getroffen"]],"l":6},{"v":"schwimmen","m":"yüzmek","r":[["schwimme","schwamm","bin geschwommen"],["schwimmst","schwammst","bist geschwommen"],["schwimmt","schwamm","ist geschwommen"],["schwimmen","schwammen","sind geschwommen"],["schwimmt","schwammt","seid geschwommen"],["schwimmen","schwammen","sind geschwommen"]],"l":6},{"v":"können","m":"-ebilmek, yapabilmek","r":[["kann","konnte","habe gekonnt"],["kannst","konntest","hast gekonnt"],["kann","konnte","hat gekonnt"],["können","konnten","haben gekonnt"],["könnt","konntet","habt gekonnt"],["können","konnten","haben gekonnt"]],"l":7},{"v":"wollen","m":"istemek","r":[["will","wollte","habe gewollt"],["willst","wolltest","hast gewollt"],["will","wollte","hat gewollt"],["wollen","wollten","haben gewollt"],["wollt","wolltet","habt gewollt"],["wollen","wollten","haben gewollt"]],"l":7},{"v":"backen","m":"fırında pişirmek","r":[["backe","backte","habe gebacken"],["backst","backtest","hast gebacken"],["backt","backte","hat gebacken"],["backen","backten","haben gebacken"],["backt","backtet","habt gebacken"],["backen","backten","haben gebacken"]],"l":7},{"v":"singen","m":"şarkı söylemek","r":[["singe","sang","habe gesungen"],["singst","sangst","hast gesungen"],["singt","sang","hat gesungen"],["singen","sangen","haben gesungen"],["singt","sangt","habt gesungen"],["singen","sangen","haben gesungen"]],"l":7}];
 const PERSONS = ["ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"];
+const LESSONS = [[1, "Guten Tag. Mein Name ist …"], [2, "Meine Familie"], [3, "Essen und Trinken"], [4, "Meine Wohnung"], [5, "Mein Tag"], [6, "Freizeit"], [7, "Lernen – ein Leben lang"], [8, "Beruf und Arbeit"]];
 </script>
 <script>
 'use strict';
@@ -1017,27 +1175,41 @@ function fmtTime(ms) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-const SECTION_DEFS = [
-  ['all', 'Tümü'],
-  ['foto', 'Foto-Hörgeschichte'],
-  ['A', 'A · Berufe'],
-  ['B', 'B · Ausbildung & Bewerbung'],
-  ['C', 'C · Früher / heute'],
-  ['D', 'D · Praktikums- und Jobbörse'],
-  ['E', 'E · Telefon / Bewerbung'],
-  ['lesen', 'Zwischendurch / Lesen']
-];
-const SECTION_TITLE = Object.fromEntries(SECTION_DEFS);
-const SECTIONS = SECTION_DEFS.map(([id, label]) => ({
-  id,
-  label: `${label} · ${id === 'all' ? NOUNS.length : NOUNS.filter(w => w.s === id).length}`
-}));
+const LESSON_TITLE = Object.fromEntries(LESSONS.map(([n, t]) => [String(n), t]));
+const SECTION_LABELS = {
+  foto: 'Foto-Hörgeschichte',
+  A: 'Bölüm A',
+  B: 'Bölüm B',
+  C: 'Bölüm C',
+  D: 'Bölüm D',
+  E: 'Bölüm E',
+  lesen: 'Okuma / Zwischendurch'
+};
+const SECTION_ORDER = ['foto', 'A', 'B', 'C', 'D', 'E', 'lesen'];
+const PLURAL_DIRS = [['mixed', 'Karışık yön'], ['toPlural', 'Tekil → Çoğul'], ['toSingular', 'Çoğul → Tekil']];
 const PLURAL_POOL = NOUNS.filter(hasRealPlural);
 const TENSE_LABEL = { praesens: 'Präsens', praeteritum: 'Präteritum', perfekt: 'Perfekt' };
 const TENSE_INDEX = { praesens: 0, praeteritum: 1, perfekt: 2 };
+const WORD_IDS = new Set(NOUNS.map(w => w.n));
 
-function sectionPool(sec) {
-  return sec === 'all' ? NOUNS : NOUNS.filter(w => w.s === sec);
+function lessonPool(lesson = state.lesson) {
+  return String(lesson) === 'all' ? NOUNS : NOUNS.filter(w => String(w.l) === String(lesson));
+}
+function availableSections(lesson = state.lesson) {
+  const pool = lessonPool(lesson);
+  return SECTION_ORDER.filter(sec => pool.some(w => w.s === sec));
+}
+function poolWords() {
+  const pool = lessonPool();
+  return state.section === 'all' ? pool : pool.filter(w => w.s === state.section);
+}
+function verbPool() {
+  return String(state.lesson) === 'all' ? VERBS : VERBS.filter(v => String(v.l) === String(state.lesson));
+}
+function masteredIn(pool) {
+  let c = 0;
+  for (const w of pool) if ((save.words[w.n] || {}).level >= 2) c++;
+  return c;
 }
 
 /* ---------- Persistence ---------- */
@@ -1110,7 +1282,7 @@ function markWord(nr, ok, kind) {
 }
 function masteredCount() {
   let c = 0;
-  for (const k in save.words) if (save.words[k].level >= 2) c++;
+  for (const k in save.words) if (WORD_IDS.has(Number(k)) && save.words[k].level >= 2) c++;
   return c;
 }
 function refreshHeader() {
@@ -1124,6 +1296,26 @@ function refreshHeader() {
     sb.classList.toggle('is-muted', !save.sound);
     sb.setAttribute('aria-label', save.sound ? 'Sesi kapat' : 'Sesi aç');
   }
+  refreshPoolNote();
+}
+function poolNoteHTML(kind) {
+  if (kind === 'verbs') {
+    const n = verbPool().length;
+    return `<span class="pool-note" id="poolNote">Bu derste <b>${n}</b> fiil</span>`;
+  }
+  const pool = kind === 'plural' ? poolWords().filter(hasRealPlural) : poolWords();
+  return `<span class="pool-note" id="poolNote">Bu havuzda <b>${masteredIn(pool)}/${pool.length}</b> öğrenildi</span>`;
+}
+function refreshPoolNote(kind) {
+  const el = $('#poolNote');
+  if (!el) return;
+  const k = kind || (state.quiz && state.quiz.kind) || state.mode;
+  if (k === 'verbs') {
+    el.innerHTML = `Bu derste <b>${verbPool().length}</b> fiil`;
+    return;
+  }
+  const pool = k === 'plural' ? poolWords().filter(hasRealPlural) : poolWords();
+  el.innerHTML = `Bu havuzda <b>${masteredIn(pool)}/${pool.length}</b> öğrenildi`;
 }
 function addPoints(n) {
   if (!n) return;
@@ -1241,8 +1433,10 @@ function burstConfetti() {
 /* ---------- App state & helpers ---------- */
 const state = {
   mode: 'match',
+  lesson: 'all',
   section: 'all',
   tense: 'all',
+  pluralDir: 'mixed',
   match: null,
   quiz: null,
   lastBoard: new Set(),
@@ -1275,7 +1469,7 @@ const MODES = {
   },
   plural: {
     title: 'Çoğul',
-    desc: 'Tekil ismi gör, doğru çoğulu seç. Yalnızca tekil ya da yalnızca çoğul olan kelimeler bu turda yer almaz.'
+    desc: 'Tekil ya da çoğul ismi gör, karşı formunu yaz. Harf harf geri bildirimle öğren; yalnızca tekil ya da yalnızca çoğul kelimeler sorulmaz.'
   },
   verbs: {
     title: 'Fiil Çekimi',
@@ -1283,8 +1477,20 @@ const MODES = {
   }
 };
 
+function lessonSelect() {
+  const opts = `<option value="all"${String(state.lesson) === 'all' ? ' selected' : ''}>Tüm dersler</option>`
+    + LESSONS.map(([n, t]) => `<option value="${n}"${String(state.lesson) === String(n) ? ' selected' : ''}>L${n} · ${esc(t)}</option>`).join('');
+  return `<select data-ctrl="lesson" aria-label="Ders">${opts}</select>`;
+}
 function sectionSelect() {
-  return `<select data-ctrl="section" aria-label="Bölüm">${SECTIONS.map(s => `<option value="${s.id}"${s.id === state.section ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}</select>`;
+  const secs = availableSections();
+  if (state.section !== 'all' && !secs.includes(state.section)) state.section = 'all';
+  const opts = `<option value="all"${state.section === 'all' ? ' selected' : ''}>Tüm bölümler</option>`
+    + secs.map(id => `<option value="${id}"${id === state.section ? ' selected' : ''}>${esc(SECTION_LABELS[id] || id)}</option>`).join('');
+  return `<select data-ctrl="section" aria-label="Bölüm">${opts}</select>`;
+}
+function pluralDirSelect() {
+  return `<select data-ctrl="pluralDir" aria-label="Soru yönü">${PLURAL_DIRS.map(([v, l]) => `<option value="${v}"${v === state.pluralDir ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
 }
 function tenseSelect() {
   const opts = [['all', 'Tüm zamanlar'], ['praesens', 'Präsens'], ['praeteritum', 'Präteritum'], ['perfekt', 'Perfekt']];
@@ -1300,8 +1506,15 @@ function modeHeadHTML(kind, controls) {
 function bindChangeControls() {
   $$('#stage select[data-ctrl]').forEach(sel => {
     sel.addEventListener('change', () => {
-      if (sel.dataset.ctrl === 'section') state.section = sel.value;
-      else if (sel.dataset.ctrl === 'tense') state.tense = sel.value;
+      const k = sel.dataset.ctrl;
+      if (k === 'lesson') {
+        state.lesson = sel.value;
+        if (state.section !== 'all' && !availableSections(state.lesson).includes(state.section)) {
+          state.section = 'all';
+        }
+      } else if (k === 'section') state.section = sel.value;
+      else if (k === 'tense') state.tense = sel.value;
+      else if (k === 'pluralDir') state.pluralDir = sel.value;
       startCurrentMode();
     });
   });
@@ -1371,7 +1584,7 @@ function startMatch() {
   stopMatchTimer();
   stopConfetti();
   state.quiz = null;
-  const pool = sectionPool(state.section);
+  const pool = poolWords();
   const words = sampleWeighted(pool, 6);
   const byNr = new Map(words.map(w => [w.n, w]));
   const deck = [];
@@ -1405,7 +1618,8 @@ function startMatch() {
 
   const slots = words.map((_, i) => `<span class="chain-slot" data-slot="${i}">${i + 1}</span>`).join('');
   $('#stage').innerHTML = `<section class="mode" aria-labelledby="modeTitle">
-    ${modeHeadHTML('match', `<label class="field">${sectionSelect()}</label><button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`)}
+    ${modeHeadHTML('match', `<label class="field">${lessonSelect()}</label><label class="field">${sectionSelect()}</label><button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`)}
+    ${poolNoteHTML('match')}
     <div id="matchArea">
       <div class="round-meta">
         <div class="chips">
@@ -1558,7 +1772,7 @@ function renderRecallQuestion() {
   const idx = m.recallIdx;
   if (idx >= m.chain.length) { finishMatch(); return; }
   const w = m.byNr.get(m.chain[idx]);
-  let base = sectionPool(state.section).filter(x => x.n !== w.n);
+  let base = poolWords().filter(x => x.n !== w.n);
   if (base.length < 3) base = NOUNS.filter(x => x.n !== w.n);
   m.recallOptions = shuffle([w, ...shuffle(base).slice(0, 3)]);
   const track = $('#chainTrack');
@@ -1653,7 +1867,7 @@ function finishMatch() {
 const QUIZ_KICKER = { artikel: 'Artikel', plural: 'Çoğul', verbs: 'Fiil çekimi' };
 
 function buildQuizQuestions(kind) {
-  const pool = kind === 'plural' ? sectionPool(state.section).filter(hasRealPlural) : sectionPool(state.section);
+  const pool = kind === 'plural' ? poolWords().filter(hasRealPlural) : poolWords();
   const picked = sampleWeighted(pool, QUIZ_SIZE);
   return picked.map(w => {
     if (kind === 'artikel') {
@@ -1661,7 +1875,7 @@ function buildQuizQuestions(kind) {
         qid: `a${w.n}`,
         kind,
         w,
-        options: w.a.includes('/') ? ['der', 'die'] : ['der', 'die', 'das']
+        options: w.a.includes('/') ? w.a.split('/').map(s => s.trim()) : ['der', 'die', 'das']
       };
     }
     const answer = w.p;
@@ -1672,19 +1886,21 @@ function buildQuizQuestions(kind) {
 }
 
 function buildVerbQuestions() {
+  const vlist = verbPool();
   const tenses = state.tense === 'all' ? ['praesens', 'praeteritum', 'perfekt'] : [state.tense];
   const combos = [];
-  VERBS.forEach((v, vi) => PERSONS.forEach((_, pi) => tenses.forEach(t => combos.push({ vi, pi, t }))));
+  vlist.forEach((v, vi) => PERSONS.forEach((_, pi) => tenses.forEach(t => combos.push({ v, vi, pi, t }))));
   const picked = [];
   const perVerb = {};
   for (const c of shuffle(combos)) {
     if (picked.length >= QUIZ_SIZE) break;
-    if ((perVerb[c.vi] || 0) >= 2) continue;
+    const cap = vlist.length <= 4 ? 4 : 2;
+    if ((perVerb[c.vi] || 0) >= cap) continue;
     picked.push(c);
     perVerb[c.vi] = (perVerb[c.vi] || 0) + 1;
   }
   return picked.map(c => {
-    const v = VERBS[c.vi];
+    const v = c.v;
     const idx = TENSE_INDEX[c.t];
     const answer = v.r[c.pi][idx];
     const pool = [];
@@ -1700,9 +1916,9 @@ function buildVerbQuestions() {
       distractors = distractors.concat(shuffle(more).slice(0, 3 - distractors.length));
     }
     return {
-      qid: `v${c.vi}-${c.pi}-${c.t}`,
+      qid: `v-${v.v}-${c.pi}-${c.t}`,
       kind: 'verbs',
-      vi: c.vi,
+      v,
       pi: c.pi,
       t: c.t,
       answer,
@@ -1748,21 +1964,25 @@ function startQuiz(kind) {
   };
   state.quiz = q;
   const field = kind === 'verbs'
-    ? `<label class="field">${tenseSelect()}</label>`
-    : `<label class="field">${sectionSelect()}</label>`;
+    ? `<label class="field">${lessonSelect()}</label><label class="field">${tenseSelect()}</label>`
+    : `<label class="field">${lessonSelect()}</label><label class="field">${sectionSelect()}</label>`;
   $('#stage').innerHTML = `<section class="mode" aria-labelledby="modeTitle">
     ${modeHeadHTML(kind, `${field}<button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`)}
-    <div class="quiz-status">
-      <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
-      <div class="quiz-meta"><span id="quizCount"></span><span id="quizScore"></span></div>
-    </div>
-    <div id="quizArea"></div>
+    ${poolNoteHTML(kind)}
+    ${questions.length === 0
+      ? `<div class="empty-pool"><h3>Bu filtrede soru yok.</h3><p>Başka bir ders veya bölüm seç.</p></div>`
+      : `<div class="quiz-status">
+          <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+          <div class="quiz-meta"><span id="quizCount"></span><span id="quizScore"></span></div>
+        </div>
+        <div id="quizArea"></div>`}
   </section>`;
   bindChangeControls();
-  showQuestion();
+  if (questions.length > 0) showQuestion();
 }
 
 function updateQuizMeta() {
+  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q) return;
   const score = $('#quizScore');
@@ -1772,6 +1992,7 @@ function updateQuizMeta() {
 }
 
 function showQuestion() {
+  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q || q.done) return;
   const item = q.queue[0];
@@ -1787,8 +2008,8 @@ function showQuestion() {
   if (item.kind === 'artikel') {
     const w = item.w;
     prompt = `<div class="quiz-word${w.w.length >= 16 ? ' sz-s' : ''}"><span class="blank" aria-hidden="true">___</span>${esc(w.w)}</div>`;
-    sub = `<p class="quiz-sub">${esc(w.t)}</p>`;
-    optionsClass = 'options options-artikel';
+    sub = `<p class="quiz-sub">${esc(w.t)} <span class="dot">·</span> Lektion ${w.l}</p>`;
+    optionsClass = item.options.length === 2 ? 'options options-artikel options-2' : 'options options-artikel';
     optionsHTML = vary.map((opt, i) => `<button class="opt opt-artikel" type="button" data-action="opt" data-idx="${i}"><span class="opt-text"><span class="art art-${esc(opt)}">${esc(opt)}</span></span></button>`).join('');
   } else if (item.kind === 'plural') {
     const w = item.w;
@@ -1796,9 +2017,9 @@ function showQuestion() {
     sub = `<p class="quiz-sub">${esc(w.t)}</p>`;
     optionsHTML = vary.map((opt, i) => `<button class="opt" type="button" data-action="opt" data-idx="${i}"><kbd>${i + 1}</kbd><span class="opt-text">${pluralHTML(opt)}</span></button>`).join('');
   } else {
-    const v = VERBS[item.vi];
+    const v = item.v;
     prompt = `<div class="quiz-word verb-prompt"><span class="tense-chip">${TENSE_LABEL[item.t]}</span><div style="margin-top:6px">${esc(PERSONS[item.pi])} <span class="blank" aria-hidden="true">___</span></div></div>`;
-    sub = `<p class="quiz-sub">${esc(v.v)} <span class="dot">·</span> ${esc(v.m)}</p>`;
+    sub = `<p class="quiz-sub">${esc(v.v)} <span class="dot">·</span> ${esc(v.m)} <span class="dot">·</span> Lektion ${v.l}</p>`;
     optionsHTML = vary.map((opt, i) => `<button class="opt" type="button" data-action="opt" data-idx="${i}"><kbd>${i + 1}</kbd><span class="opt-text">${esc(opt)}</span></button>`).join('');
   }
 
@@ -1817,6 +2038,7 @@ function showQuestion() {
 }
 
 function onQuizOpt(btn) {
+  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q || q.done || q.locked || !q.rendered) return;
   const { item, vary, isFirst } = q.rendered;
@@ -1864,6 +2086,7 @@ function onQuizOpt(btn) {
 }
 
 function afterQuizAnswer() {
+  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q) return;
   if (q.queue.length === 0) { finishQuiz(); return; }
@@ -1871,6 +2094,7 @@ function afterQuizAnswer() {
 }
 
 function finishQuiz() {
+  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q || q.done) return;
   q.done = true;
@@ -1907,6 +2131,7 @@ function finishQuiz() {
 
 function startCurrentMode() {
   if (state.mode === 'match') startMatch();
+  else if (state.mode === 'plural') startPluralQuiz();
   else startQuiz(state.mode);
 }
 
@@ -1920,6 +2145,9 @@ $('#stage').addEventListener('click', e => {
   else if (act === 'card') onCardClick(btn.dataset.uid);
   else if (act === 'opt') onQuizOpt(btn);
   else if (act === 'recall-opt') onRecallOpt(btn);
+  else if (act === 'umlaut') insertUmlaut(btn.dataset.ch);
+  else if (act === 'plural-hint') onPluralHint();
+  else if (act === 'plural-next') onPluralNext();
 });
 
 $('#tabs').addEventListener('click', e => {
@@ -1948,6 +2176,7 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
+  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (q && !q.done && !q.locked) {
     const btn = $(`#quizOptions .opt[data-idx="${n - 1}"]`);
@@ -1957,6 +2186,431 @@ document.addEventListener('keydown', e => {
 
 refreshHeader();
 startMatch();
+
+'use strict';
+
+/* ---------- Plural typing mode (with letter-by-letter feedback) ---------- */
+function splitPluralForm(p) {
+  const m = String(p).match(/^(der|die|das)\s+(.*)$/);
+  return m ? { art: m[1], word: m[2] } : { art: '', word: String(p).trim() };
+}
+
+function cleanSpaces(s) {
+  return String(s || '').trim().replace(/\s+/g, ' ');
+}
+
+function normalizeTokenText(s) {
+  return cleanSpaces(s).toLowerCase();
+}
+
+const ASCII_UMLAUT_PAIRS = [
+  ['ae', 'ä'],
+  ['oe', 'ö'],
+  ['ue', 'ü'],
+  ['ss', 'ß']
+];
+
+function tokenizeMatch(str) {
+  const s = normalizeTokenText(str);
+  const out = [];
+  for (let i = 0; i < s.length; i++) out.push(s[i]);
+  return out;
+}
+
+/* Align user input against target text, treating ae/oe/ue/ss as equivalent to ä/ö/ü/ß. */
+function alignGerman(inputRaw, targetRaw) {
+  const inp = cleanSpaces(inputRaw);
+  const tgt = cleanSpaces(targetRaw);
+  const a = inp.toLowerCase();
+  const b = tgt.toLowerCase();
+  const m = a.length;
+  const n = b.length;
+
+  const INF = 1e9;
+  const dp = Array.from({ length: m + 1 }, () => new Float64Array(n + 1).fill(INF));
+  const bt = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(null));
+  dp[0][0] = 0;
+
+  for (let i = 0; i <= m; i++) {
+    for (let j = 0; j <= n; j++) {
+      const cur = dp[i][j];
+      if (cur >= INF) continue;
+
+      if (i < m && j < n) {
+        const eq = a[i] === b[j];
+        const cost = eq ? 0 : 1.05;
+        if (cur + cost < dp[i + 1][j + 1]) {
+          dp[i + 1][j + 1] = cur + cost;
+          bt[i + 1][j + 1] = { pi: i, pj: j, op: eq ? 'ok' : 'sub', disp: eq ? tgt[j] : inp[i], alts: false };
+        }
+      }
+
+      if (i + 1 < m && j < n) {
+        const di = a.slice(i, i + 2);
+        const ch = b[j];
+        for (const [asc, um] of ASCII_UMLAUT_PAIRS) {
+          if (di === asc && ch === um) {
+            if (cur < dp[i + 2][j + 1]) {
+              dp[i + 2][j + 1] = cur;
+              bt[i + 2][j + 1] = { pi: i, pj: j, op: 'ok', disp: inp.slice(i, i + 2), alts: true };
+            }
+          }
+        }
+      }
+
+      if (i < m && cur + 1 < dp[i + 1][j]) {
+        dp[i + 1][j] = cur + 1;
+        bt[i + 1][j] = { pi: i, pj: j, op: 'del', disp: inp[i] };
+      }
+
+      if (j < n && cur + 1 < dp[i][j + 1]) {
+        dp[i][j + 1] = cur + 1;
+        bt[i][j + 1] = { pi: i, pj: j, op: 'ins', disp: tgt[j] };
+      }
+    }
+  }
+
+  const tiles = [];
+  let i = m, j = n;
+  let exact = true;
+  while (i > 0 || j > 0) {
+    const step = bt[i][j];
+    if (!step) break;
+    if (step.op !== 'ok') exact = false;
+    tiles.push(step);
+    i = step.pi;
+    j = step.pj;
+  }
+  tiles.reverse();
+  return { exact, score: dp[m][n], tiles };
+}
+
+function pluralCandidates(item) {
+  const pf = splitPluralForm(item.w.p);
+  if (item.dir === 'toPlural') {
+    const cands = [pf.word];
+    if (pf.art) cands.push(`${pf.art} ${pf.word}`);
+    return cands;
+  }
+  const arts = item.w.a.split('/').map(s => s.trim()).filter(Boolean);
+  const cands = arts.map(art => `${art} ${item.w.w}`);
+  if (arts.length > 1) cands.push(`${arts.join(' / ')} ${item.w.w}`);
+  return cands;
+}
+
+function evaluatePluralAnswer(item, rawInput) {
+  const cleaned = cleanSpaces(rawInput);
+  const cands = pluralCandidates(item);
+  let best = null;
+
+  for (const cand of cands) {
+    const res = alignGerman(cleaned, cand);
+    if (!best || (res.exact && !best.exact) || (res.exact === best.exact && res.score < best.score)) {
+      best = Object.assign({ target: cand }, res);
+    }
+  }
+
+  if (item.dir === 'toPlural' && best && !best.exact && !/^(der|die|das)\s+/i.test(cleaned)) {
+    const pf = splitPluralForm(item.w.p);
+    const bare = alignGerman(cleaned, pf.word);
+    if (bare.score <= best.score) best = Object.assign({ target: pf.word }, bare);
+  }
+
+  return best;
+}
+
+function maskHintWord(word) {
+  const chars = Array.from(word);
+  let shown = false;
+  return chars.map(ch => {
+    if (/\s/.test(ch)) return '   ';
+    if (ch === '-' || ch === '/') return ch;
+    if (!shown) { shown = true; return ch; }
+    return '_';
+  }).join(' ');
+}
+
+function pluralHintText(item) {
+  if (item.dir === 'toPlural') {
+    const pf = splitPluralForm(item.w.p);
+    const len = Array.from(pf.word.replace(/[\s-]/g, '')).length;
+    return `${pf.art ? pf.art + ' ' : ''}${maskHintWord(pf.word)}  (${len} harf)`;
+  }
+  const arts = item.w.a.split('/').map(s => s.trim()).filter(Boolean);
+  const artHint = arts.map(a => a[0] + ' _ _').join(' / ');
+  const len = Array.from(item.w.w.replace(/[\s-]/g, '')).length;
+  return `${artHint}  ${maskHintWord(item.w.w)}  (${len} harf)`;
+}
+
+function renderDiffTiles(tiles) {
+  return tiles.map(t => {
+    if (t.disp === ' ') return `<span class="lc-space" aria-hidden="true"></span>`;
+    if (t.op === 'ok') return `<span class="lc lc-ok${t.alts ? ' lc-alt' : ''}">${esc(t.disp)}</span>`;
+    if (t.op === 'ins') return `<span class="lc lc-miss" title="Eksik harf">${esc(t.disp)}</span>`;
+    return `<span class="lc lc-bad" title="${t.op === 'del' ? 'Fazla harf' : 'Yanlış harf'}">${esc(t.disp)}</span>`;
+  }).join('');
+}
+
+function buildPluralQuestions() {
+  const pool = poolWords().filter(hasRealPlural);
+  const picked = sampleWeighted(pool, QUIZ_SIZE);
+  return picked.map((w, i) => {
+    let dir = state.pluralDir;
+    if (dir === 'mixed') dir = (i % 2 === 0 ? 'toPlural' : 'toSingular');
+    if (state.pluralDir === 'mixed' && picked.length > 1) {
+      dir = Math.random() < 0.5 ? 'toPlural' : 'toSingular';
+    }
+    return {
+      qid: `p${w.n}-${dir}`,
+      kind: 'plural',
+      w,
+      dir
+    };
+  });
+}
+
+function startPluralQuiz() {
+  clearTimers();
+  stopMatchTimer();
+  stopConfetti();
+  state.match = null;
+
+  const questions = buildPluralQuestions();
+  const q = {
+    kind: 'plural',
+    total: questions.length,
+    queue: questions,
+    seen: new Set(),
+    retryIds: new Set(),
+    started: 0,
+    completed: 0,
+    correctFirst: 0,
+    points: 0,
+    startedAt: Date.now(),
+    locked: false,
+    answered: false,
+    hintUsed: false,
+    current: null,
+    done: false
+  };
+  state.quiz = q;
+
+  const controls = `<label class="field">${lessonSelect()}</label>`
+    + `<label class="field">${sectionSelect()}</label>`
+    + `<label class="field">${pluralDirSelect()}</label>`
+    + `<button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`;
+
+  $('#stage').innerHTML = `<section class="mode" aria-labelledby="modeTitle">
+    ${modeHeadHTML('plural', controls)}
+    ${poolNoteHTML('plural')}
+    ${questions.length === 0
+      ? `<div class="empty-pool"><h3>Bu filtrede çoğul sorusu yok.</h3><p>Yalnızca tekil ya da yalnızca çoğul olan kelimeler bu modda sorulmaz. Başka bir ders veya bölüm seç.</p></div>`
+      : `<div class="quiz-status">
+          <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+          <div class="quiz-meta"><span id="quizCount"></span><span id="quizScore"></span></div>
+        </div>
+        <div id="quizArea"></div>`}
+  </section>`;
+
+  bindChangeControls();
+  if (questions.length > 0) showPluralQuestion();
+}
+
+function showPluralQuestion() {
+  const q = state.quiz;
+  if (!q || q.done) return;
+  const item = q.queue[0];
+  const isFirst = !q.seen.has(item.qid);
+  if (isFirst) {
+    q.seen.add(item.qid);
+    q.started++;
+  }
+  q.current = { item, isFirst };
+  q.locked = false;
+  q.answered = false;
+  q.hintUsed = false;
+
+  const w = item.w;
+  const isToPlural = item.dir === 'toPlural';
+  const dirLabel = isToPlural ? 'Tekil → Çoğul' : 'Çoğul → Tekil';
+  const promptMain = isToPlural
+    ? `${artHTML(w.a)} ${esc(w.w)}`
+    : pluralHTML(w.p);
+  const placeholder = isToPlural
+    ? 'ör. Häuser / die Häuser'
+    : 'ör. das Haus';
+
+  const area = $('#quizArea');
+  if (!area) return;
+  area.innerHTML = `<div class="quiz-card plural-card" id="quizCard">
+    <div class="quiz-head">
+      <p class="kicker">${isFirst ? 'Çoğul yazma' : 'Tekrar sorusu'}</p>
+      <span class="dir-badge">${dirLabel}</span>
+    </div>
+    <div class="quiz-prompt">
+      <div class="quiz-word${(isToPlural ? w.w : w.p).length >= 16 ? ' sz-s' : ''}">${promptMain}</div>
+      <p class="quiz-sub">${esc(w.t)} <span class="dot">·</span> Lektion ${w.l}</p>
+    </div>
+    <form class="typing-form" id="pluralForm" autocomplete="off">
+      <input
+        id="pluralInput"
+        class="typing-input"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="done"
+        placeholder="${placeholder}"
+        aria-label="${dirLabel} cevabı"
+      >
+      <div class="umlaut-bar" aria-label="Almanca özel harfler">
+        <button class="umlaut-key" type="button" data-action="umlaut" data-ch="ä">ä</button>
+        <button class="umlaut-key" type="button" data-action="umlaut" data-ch="ö">ö</button>
+        <button class="umlaut-key" type="button" data-action="umlaut" data-ch="ü">ü</button>
+        <button class="umlaut-key" type="button" data-action="umlaut" data-ch="ß">ß</button>
+        <span class="umlaut-tip">ae/oe/ue/ss de kabul</span>
+      </div>
+      <div class="hint-box" id="pluralHint" hidden></div>
+      <div class="letter-diff" id="pluralDiff" hidden></div>
+      <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+      <div class="plural-actions" id="pluralActions">
+        <button class="btn btn-primary" type="submit" id="pluralCheckBtn">Kontrol et</button>
+        <button class="btn btn-ghost" type="button" data-action="plural-hint" id="pluralHintBtn">İpucu (6 puan)</button>
+      </div>
+    </form>
+  </div>`;
+
+  const count = $('#quizCount');
+  if (count) count.textContent = isFirst ? `Soru ${q.started} / ${q.total}` : 'Tekrar sorusu';
+  updateQuizMeta();
+
+  const form = $('#pluralForm');
+  const inp = $('#pluralInput');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (q.answered) onPluralNext();
+      else onPluralCheck();
+    });
+  }
+  $$('#pluralForm .umlaut-key').forEach(btn => {
+    btn.addEventListener('mousedown', e => e.preventDefault());
+  });
+  if (inp) {
+    setTimeout(() => { try { inp.focus(); } catch (e) { /* ignore */ } }, 40);
+  }
+}
+
+function insertUmlaut(ch) {
+  const q = state.quiz;
+  if (!q || q.kind !== 'plural' || q.answered) return;
+  const inp = $('#pluralInput');
+  if (!inp || inp.disabled) return;
+  const start = inp.selectionStart != null ? inp.selectionStart : inp.value.length;
+  const end = inp.selectionEnd != null ? inp.selectionEnd : inp.value.length;
+  inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+  const pos = start + ch.length;
+  try { inp.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+  inp.focus();
+}
+
+function onPluralHint() {
+  const q = state.quiz;
+  if (!q || q.kind !== 'plural' || q.answered || !q.current) return;
+  q.hintUsed = true;
+  const box = $('#pluralHint');
+  if (box) {
+    box.textContent = pluralHintText(q.current.item);
+    box.hidden = false;
+  }
+  const btn = $('#pluralHintBtn');
+  if (btn) btn.disabled = true;
+  const inp = $('#pluralInput');
+  if (inp) inp.focus();
+}
+
+function onPluralCheck() {
+  const q = state.quiz;
+  if (!q || q.kind !== 'plural' || q.done || q.locked || q.answered || !q.current) return;
+  const inp = $('#pluralInput');
+  if (!inp) return;
+  const raw = cleanSpaces(inp.value);
+  if (!raw) {
+    const fb = $('#quizFeedback');
+    if (fb) { fb.className = 'quiz-feedback bad'; fb.textContent = 'Önce bir cevap yaz.'; }
+    inp.focus();
+    return;
+  }
+
+  const { item, isFirst } = q.current;
+  const res = evaluatePluralAnswer(item, raw);
+  q.answered = true;
+  touchDaily();
+
+  inp.disabled = true;
+  $$('#pluralForm .umlaut-key').forEach(b => { b.disabled = true; });
+  const hintBtn = $('#pluralHintBtn');
+  if (hintBtn) hintBtn.disabled = true;
+
+  const diff = $('#pluralDiff');
+  if (diff && res && res.tiles.length) {
+    diff.innerHTML = renderDiffTiles(res.tiles);
+    diff.hidden = false;
+  }
+
+  const fb = $('#quizFeedback');
+  const acts = $('#pluralActions');
+  const correctHTML = item.dir === 'toPlural'
+    ? pluralHTML(item.w.p)
+    : `${artHTML(item.w.a)} <b>${esc(item.w.w)}</b>`;
+
+  if (res && res.exact) {
+    inp.classList.add('is-good');
+    q.completed++;
+    const gain = isFirst ? (q.hintUsed ? 6 : 12) : 4;
+    if (isFirst) q.correctFirst++;
+    q.points += gain;
+    addPoints(gain);
+    q.queue.shift();
+    markWord(item.w.n, true, 'quiz');
+    const usedAscii = res.tiles.some(t => t.alts);
+    if (fb) {
+      fb.className = 'quiz-feedback good';
+      fb.innerHTML = (isFirst ? (q.hintUsed ? 'Doğru! (ipucuyla +6)' : 'Doğru! (+12)') : 'Doğru, tekrar pekişti. (+4)')
+        + (usedAscii ? ` · ${correctHTML}` : '');
+    }
+    if (acts) acts.innerHTML = `<button class="btn btn-primary" type="button" data-action="plural-next">Sonraki</button>`;
+    sfx.correct();
+    updateQuizMeta();
+    setTimer(() => { if (q.answered && !q.done) onPluralNext(); }, isFirst ? 860 : 760);
+  } else {
+    inp.classList.add('is-bad');
+    markWord(item.w.n, false, 'quiz');
+    if (fb) {
+      fb.className = 'quiz-feedback bad';
+      fb.innerHTML = `Doğrusu: ${correctHTML}`;
+    }
+    if (acts) {
+      acts.innerHTML = `<button class="btn btn-primary" type="button" data-action="plural-next">Sonraki (Enter)</button>`;
+      const nextBtn = acts.querySelector('[data-action="plural-next"]');
+      if (nextBtn) setTimeout(() => { try { nextBtn.focus(); } catch (e) { /* ignore */ } }, 40);
+    }
+    sfx.incorrect();
+    if (isFirst) q.retryIds.add(item.qid);
+    q.queue.push(q.queue.shift());
+  }
+}
+
+function onPluralNext() {
+  const q = state.quiz;
+  if (!q || q.kind !== 'plural' || !q.answered || q.done) return;
+  clearTimers();
+  q.answered = false;
+  if (q.queue.length === 0) { finishQuiz(); return; }
+  showPluralQuestion();
+}
 
 'use strict';
 
@@ -1990,7 +2644,7 @@ function validateBackup(obj) {
   const words = {};
   for (const k in obj.words) {
     const nr = Number(k), s = obj.words[k];
-    if (!Number.isInteger(nr) || nr < 1 || nr > 156 || !s || typeof s !== 'object') continue;
+    if (!Number.isInteger(nr) || !WORD_IDS.has(nr) || !s || typeof s !== 'object') continue;
     words[nr] = { seen: num(s.seen), correct: num(s.correct), wrong: num(s.wrong), level: Math.max(0, Math.min(3, Math.round(Number(s.level) || 0))) };
   }
   let streak = Math.max(0, Math.round(Number(obj.streak) || 0));
@@ -2043,15 +2697,24 @@ function renderBackup(mode) {
   if (mode === 'export') {
     title.textContent = 'İlerleme yedeği';
     desc.textContent = 'Puanın, serin ve kelime istatistiklerin bu metnin içinde. Kopyalayıp Notlar’a ya da kendine bir mesaja kaydet; başka bir cihazda “Yedekten geri yükle” ile geri yükle.';
+    ta.hidden = false;
     ta.readOnly = true;
     ta.value = JSON.stringify(save);
     acts.innerHTML = '<button class="btn btn-primary" type="button" data-baction="copy">Kopyala</button>'
       + (navigator.share ? '<button class="btn btn-ghost" type="button" data-baction="share">Paylaş</button>' : '')
       + '<button class="btn btn-ghost" type="button" data-baction="to-import">Yedekten geri yükle</button>'
+      + '<button class="btn btn-ghost btn-danger-ghost" type="button" data-baction="to-reset">İlerlemeyi sıfırla</button>'
       + '<button class="btn btn-ghost" type="button" data-baction="close">Kapat</button>';
+  } else if (mode === 'reset') {
+    title.textContent = 'İlerlemeyi sıfırla?';
+    desc.textContent = 'Bu cihazdaki tüm puan, günlük seri ve kelime istatistikleri silinir. Önce yedek almak istersen vazgeçip Kopyala’ya basabilirsin.';
+    ta.hidden = true;
+    acts.innerHTML = '<button class="btn btn-danger" type="button" data-baction="reset-confirm">Evet, sıfırla</button>'
+      + '<button class="btn btn-ghost" type="button" data-baction="to-export">Vazgeç</button>';
   } else {
     title.textContent = 'Yedeği geri yükle';
     desc.textContent = 'Daha önce kopyaladığın yedek metnini aşağıya yapıştır. Mevcut ilerlemen bu yedekle değiştirilir.';
+    ta.hidden = false;
     ta.readOnly = false;
     ta.value = '';
     ta.placeholder = 'Yedek metnini buraya yapıştır…';
@@ -2097,6 +2760,16 @@ async function onBackupClick(e) {
   if (act === 'close') { closeBackup(); return; }
   if (act === 'to-import') { renderBackup('import'); try { ta.focus(); } catch (err) { /* ignore */ } return; }
   if (act === 'to-export') { renderBackup('export'); return; }
+  if (act === 'to-reset') { renderBackup('reset'); return; }
+  if (act === 'reset-confirm') {
+    save = defaultSave();
+    persist();
+    refreshHeader();
+    startCurrentMode();
+    renderBackup('export');
+    setBackupMsg('İlerleme sıfırlandı.', 'good');
+    return;
+  }
   if (act === 'copy') {
     const ok = await copyBackupText(ta.value, ta);
     setBackupMsg(ok ? 'Yedek panoya kopyalandı.' : 'Kopyalanamadı; metni uzun basıp elle seçebilirsin.', ok ? 'good' : 'bad');
