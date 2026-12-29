@@ -1,0 +1,27 @@
+{
+  "name": "Wortkette – Lektion 8",
+  "short_name": "Wortkette",
+  "description": "Lektion 8 kelimeleriyle hafıza kartı, artikel, çoğul ve fiil çekimi oyunu.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3eee3",
+  "theme_color": "#f3eee3",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

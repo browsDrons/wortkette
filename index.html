@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wortkette · Lektion 8 – Beruf und Arbeit</title>
+<meta name="description" content="Lektion 8 kelimeleriyle hafıza kartı, artikel, çoğul ve fiil çekimi oyunu.">
+<meta name="theme-color" content="#f3eee3">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Wortkette">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231c2b33'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' font-weight='700' fill='%23fdf8ee' text-anchor='middle'%3EW%3C/text%3E%3Crect x='46' y='44' width='10' height='10' rx='2' fill='%23e0a83c'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f3eee3;
+  --paper-2: #e8e0d0;
+  --card: #fffdf8;
+  --ink: #1c2b33;
+  --ink-soft: #56666d;
+  --line: #d6ccb9;
+  --line-strong: #b9ac95;
+  --accent: #c8553d;
+  --accent-dark: #a4402b;
+  --accent-soft: #f7e5df;
+  --gold: #e0a83c;
+  --der: #1f5f9e;
+  --die: #b53a2e;
+  --das: #1a7a54;
+  --ok: #1a7a54;
+  --ok-soft: #e6f4ed;
+  --bad: #b53a2e;
+  --bad-soft: #fbeae7;
+  --shadow: 0 1px 0 rgba(28, 43, 51, .05), 0 18px 36px -22px rgba(28, 43, 51, .38);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(28, 43, 51, .085) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button, a, select, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.card, .opt, .btn, .mode-tabs button, .icon-btn, .backup-link {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+input, textarea { -webkit-user-select: text; user-select: text; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Shell ---------- */
+.app {
+  width: min(100% - 32px, 1080px);
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(48px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+}
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand-badge {
+  width: 50px; height: 50px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  background: var(--ink);
+  color: #fdf8ee;
+  border-radius: 14px 14px 14px 4px;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 4px 4px 0 var(--gold);
+}
+.eyebrow {
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.brand h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.stats {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 106px;
+  padding: 8px 14px;
+  background: rgba(255, 253, 248, .72);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: .68rem; color: var(--ink-soft); font-weight: 600; letter-spacing: .02em; }
+.icon-btn {
+  width: 46px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 253, 248, .72);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink-soft);
+  transition: background .15s, color .15s, border-color .15s;
+}
+@media (hover: hover) {
+  .icon-btn:hover { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn .icon-off { display: none; }
+.icon-btn.is-muted .icon-on { display: none; }
+.icon-btn.is-muted .icon-off { display: block; }
+
+.mastery-track {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  overflow: hidden;
+  margin-top: 14px;
+}
+.mastery-track span {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+  border-radius: inherit;
+  transition: width .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Tabs ---------- */
+.tabs-wrap { overflow-x: auto; margin: 28px 0 26px; padding-bottom: 2px; scrollbar-width: none; }
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.mode-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  max-width: 100%;
+}
+.mode-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-weight: 650;
+  font-size: .92rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: background .18s, color .18s, box-shadow .18s;
+}
+@media (hover: hover) {
+  .mode-tabs button:hover { color: var(--ink); }
+  .mode-tabs button[aria-selected="true"]:hover { color: #fdf8ee; }
+}
+.mode-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fdf8ee;
+  box-shadow: 0 6px 14px -8px rgba(28, 43, 51, .8);
+}
+
+/* ---------- Mode header & controls ---------- */
+.mode-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 26px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.mode-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.05rem);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+.mode-head p {
+  margin-top: 6px;
+  max-width: 56ch;
+  color: var(--ink-soft);
+  font-size: .95rem;
+}
+.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 36px 10px 13px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 280px;
+  min-height: 44px;
+  transition: border-color .15s;
+}
+@media (hover: hover) {
+  .field select:hover { border-color: var(--line-strong); }
+}
+.field::after {
+  content: "";
+  position: absolute;
+  right: 13px; top: 50%;
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: .92rem;
+  transition: transform .12s, background .15s, box-shadow .15s, border-color .15s;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--accent);
+  color: #fffaf3;
+  box-shadow: 0 8px 16px -10px rgba(168, 64, 43, .9);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost:hover { background: var(--card); border-color: var(--ink-soft); }
+}
+
+:focus-visible { outline: 3px solid rgba(200, 85, 61, .55); outline-offset: 3px; }
+
+/* ---------- Memory board ---------- */
+.round-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  color: var(--ink-soft);
+  font-size: .86rem;
+  font-weight: 600;
+}
+.round-meta .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: rgba(255, 253, 248, .75);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.chip b { color: var(--ink); font-weight: 700; }
+.chip-accent { background: var(--accent-soft); border-color: #e9c7bc; color: var(--accent-dark); }
+.chip-accent b { color: var(--accent-dark); }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.card {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  aspect-ratio: 1.42;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+  animation: deal .42s cubic-bezier(.2, .75, .25, 1) both;
+  animation-delay: calc(var(--i, 0) * 38ms);
+}
+.card-inner {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .48s cubic-bezier(.2, .75, .2, 1);
+}
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  padding: 14px 12px;
+}
+.face-back {
+  background-color: var(--ink);
+  background-image: repeating-linear-gradient(135deg, rgba(253, 248, 238, .06) 0 2px, transparent 2px 11px);
+  color: #fdf8ee;
+  border: 1px solid #101b22;
+  box-shadow: 0 12px 22px -16px rgba(28, 43, 51, .9), inset 0 0 0 1px rgba(255, 255, 255, .05);
+  transition: transform .18s, box-shadow .18s;
+}
+@media (hover: hover) {
+  .card:hover:not(.matched):not(.flipped) .face-back { transform: translateY(-3px); box-shadow: 0 18px 26px -16px rgba(28, 43, 51, .95); }
+}
+.card:active:not(.matched) .card-inner { transition-duration: .18s; }
+.back-mark {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(253, 248, 238, .38);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: rgba(253, 248, 238, .92);
+}
+.face-front {
+  transform: rotateY(180deg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+  flex-direction: column;
+  gap: 4px;
+}
+.lang-tag {
+  position: absolute;
+  top: 9px; left: 11px;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--ink-soft);
+  opacity: .55;
+}
+.word-face .word-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 7px;
+  line-height: 1.08;
+}
+.art { font-weight: 800; }
+.art-der { color: var(--der); }
+.art-die { color: var(--die); }
+.art-das { color: var(--das); }
+.art-slash { color: var(--ink-soft); font-weight: 600; }
+.word-face .art { font-size: .92rem; letter-spacing: .01em; }
+.word-face .noun {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.36rem;
+  overflow-wrap: anywhere;
+}
+.word-face .noun.sz-s { font-size: 1.18rem; }
+.word-face .noun.sz-xs { font-size: 1rem; }
+.meaning-face {
+  font-weight: 650;
+  font-size: 1.06rem;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.meaning-face span { display: block; }
+.meaning-face .m-long { font-size: .95rem; }
+.meaning-face .m-xlong { font-size: .86rem; }
+
+.card.matched { pointer-events: none; }
+.card.matched .face-front {
+  border-color: var(--ok);
+  background: #f4faf6;
+  box-shadow: 0 0 0 2px rgba(26, 122, 84, .16), 0 14px 24px -20px rgba(28, 43, 51, .6);
+  animation: pop .34s cubic-bezier(.2, .8, .3, 1.2);
+}
+.card.matched .face-front::after {
+  content: "";
+  position: absolute;
+  top: 9px; right: 10px;
+  width: 15px; height: 15px;
+  background: var(--ok);
+  border-radius: 50%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.6 10.4 4.2 8l-1 1 3.4 3.4 6.2-6.2-1-1z' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.6 10.4 4.2 8l-1 1 3.4 3.4 6.2-6.2-1-1z' fill='%23000'/%3E%3C/svg%3E") center / contain no-repeat;
+  background-color: var(--ok);
+  opacity: .9;
+}
+.card.wrong .face-front {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 2px rgba(181, 58, 46, .18);
+  animation: shake .38s;
+}
+
+.chain-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+}
+.chain-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin-right: 2px;
+}
+.chain-slots { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; }
+.chain-slot {
+  min-width: 32px; height: 32px;
+  padding: 0 9px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-strong);
+  font-size: .78rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.chain-slot.filled {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  animation: pop .34s cubic-bezier(.2, .8, .3, 1.15);
+}
+.chain-slot.filled .art { font-weight: 800; }
+
+/* ---------- Quiz / recall ---------- */
+.quiz-status { display: flex; align-items: center; gap: 12px 18px; margin-bottom: 20px; flex-wrap: wrap; }
+.quiz-progress {
+  flex: 1 1 180px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.quiz-progress span {
+  display: block; height: 100%; width: 0%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width .35s cubic-bezier(.2, .7, .2, 1);
+}
+.quiz-meta {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  font-size: .84rem; font-weight: 650; color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.quiz-meta b { color: var(--ink); }
+
+.quiz-card, .result, .recall {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.quiz-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 36px);
+}
+.recall { padding: clamp(20px, 4vw, 36px); }
+.recall .quiz-card {
+  box-shadow: none;
+  border: 1px dashed var(--line-strong);
+  background: #fbf8f1;
+  max-width: 640px;
+}
+.kicker {
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+.quiz-card h3, .recall h3, .result h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  margin-top: 4px;
+}
+.quiz-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.quiz-count { font-size: .82rem; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quiz-prompt { text-align: center; margin: clamp(20px, 4vw, 32px) 0 8px; }
+.quiz-word {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.quiz-word .art { font-size: .72em; }
+.quiz-word .blank {
+  display: inline-block;
+  min-width: 2.6em;
+  border-bottom: 3px solid var(--accent);
+  color: var(--accent);
+  letter-spacing: .04em;
+  margin-right: .18em;
+  line-height: 1;
+}
+.quiz-word.sz-s { font-size: clamp(1.4rem, 3.4vw, 2rem); }
+.quiz-word.verb-prompt { font-family: var(--font-body); font-weight: 700; font-size: clamp(1.35rem, 3vw, 1.9rem); }
+.quiz-sub {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.quiz-sub .dot { opacity: .55; margin: 0 4px; }
+.tense-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  margin-bottom: 8px;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.options-artikel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  font-weight: 650;
+  font-size: 1.02rem;
+  line-height: 1.25;
+  transition: transform .12s, border-color .15s, background .15s, box-shadow .15s;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .opt:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 18px -14px rgba(28, 43, 51, .65); }
+}
+.opt:disabled { cursor: default; }
+.opt kbd {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  border-radius: 7px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.opt .opt-text { flex: 1; min-width: 0; }
+.opt .art { font-weight: 800; margin-right: 3px; }
+.opt-artikel { justify-content: center; text-align: center; font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 700; min-height: 72px; }
+.opt-artikel kbd { position: absolute; margin: 0; opacity: .0; pointer-events: none; }
+.opt-artikel .art { margin: 0; font-size: 1em; }
+.opt.correct {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: #0f583c;
+  box-shadow: 0 0 0 2px rgba(26, 122, 84, .12);
+}
+.opt.correct kbd { background: var(--ok); border-color: var(--ok); color: #fff; }
+.opt.wrong {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+  color: #8a2a21;
+  animation: shake .36s;
+}
+.opt.wrong kbd { background: var(--bad); border-color: var(--bad); color: #fff; }
+.opt.dim { opacity: .55; }
+.quiz-feedback {
+  min-height: 1.6rem;
+  margin-top: 16px;
+  text-align: center;
+  font-weight: 650;
+  font-size: .94rem;
+}
+.quiz-feedback.good { color: #146a49; }
+.quiz-feedback.bad { color: var(--bad); }
+.quiz-feedback .art { font-weight: 800; margin: 0 2px; }
+
+/* recall chain track */
+.chain-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 22px auto 24px;
+  max-width: 560px;
+}
+.chain-node {
+  flex: 0 0 auto;
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+  transition: background .25s, border-color .25s, color .25s, box-shadow .25s, transform .25s;
+}
+.chain-node.current {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  box-shadow: 0 0 0 5px rgba(200, 85, 61, .14);
+  transform: scale(1.06);
+}
+.chain-node.done {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.chain-node.missed { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+.chain-link { flex: 1 1 18px; height: 2px; min-width: 10px; background: var(--line); transition: background .25s; }
+.chain-link.done { background: var(--ok); }
+.recall-head { text-align: center; max-width: 620px; margin: 0 auto; }
+
+/* ---------- Result ---------- */
+.result {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: clamp(24px, 4.5vw, 40px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.result::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--der) 0 33.3%, var(--die) 33.3% 66.6%, var(--das) 66.6% 100%);
+}
+.result-head { max-width: 48ch; margin: 10px auto 0; color: var(--ink-soft); font-size: .96rem; }
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+.result-stats.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.result-stat {
+  padding: 14px 10px;
+  border-radius: 14px;
+  background: #f8f4ea;
+  border: 1px solid var(--line);
+}
+.result-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.result-stat span { display: block; margin-top: 2px; font-size: .76rem; font-weight: 600; color: var(--ink-soft); }
+.result-note {
+  font-size: .86rem;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin: 0 auto;
+}
+.result-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+/* ---------- Storage notice & backup ---------- */
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: #fff4e0;
+  border: 1px solid #e3c389;
+  color: #6f450c;
+  font-size: .86rem;
+  line-height: 1.45;
+}
+.notice b { font-weight: 750; }
+.backup-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(28, 43, 51, .48);
+}
+.modal-sheet {
+  width: min(100%, 540px);
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 30px 60px -22px rgba(28, 43, 51, .55);
+}
+.modal-sheet h3 {
+  font-family: var(--font-display);
+  font-size: 1.42rem;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+.modal-sheet p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+.modal-sheet textarea {
+  display: block;
+  width: 100%;
+  min-height: 118px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: #fbf8f1;
+  color: var(--ink);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.35;
+  resize: vertical;
+}
+.modal-sheet textarea[readonly] { color: var(--ink-soft); font-size: .78rem; }
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.modal-msg { min-height: 1.35em; margin-top: 10px; font-size: .86rem; font-weight: 650; }
+.modal-msg.good { color: #146a49; }
+.modal-msg.bad { color: var(--bad); }
+@media (min-width: 640px) {
+  .modal-backdrop { align-items: center; padding-top: 24px; }
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: .78rem;
+  color: var(--ink-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+}
+
+#confetti {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ---------- Motion ---------- */
+@keyframes deal {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  55% { transform: translateX(4px); }
+  80% { transform: translateX(-2px); }
+}
+.score-bump { animation: bump .35s ease; }
+@keyframes bump { 50% { transform: scale(1.12); color: var(--accent-dark); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .topbar { align-items: flex-start; }
+  .stats { width: 100%; }
+  .stat { flex: 1 1 0; min-width: 0; padding: 8px 10px; }
+  .stat-label { font-size: .64rem; }
+  .icon-btn { flex: 0 0 44px; width: 44px; }
+}
+@media (max-width: 760px) {
+  .app { padding-top: calc(18px + env(safe-area-inset-top)); }
+  .mode-head { align-items: stretch; margin-bottom: 18px; }
+  .controls { width: 100%; }
+  .field { flex: 1 1 180px; }
+  .field select { width: 100%; max-width: none; font-size: 16px; min-height: 46px; }
+  .btn { min-height: 46px; padding: 11px 18px; }
+  .mode-tabs button { min-height: 44px; }
+  .board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .card { aspect-ratio: 1 / 1.02; }
+  .face { padding: 10px 8px; border-radius: 11px; }
+  .back-mark { width: 34px; height: 34px; font-size: 1.15rem; }
+  .lang-tag { top: 7px; left: 8px; font-size: .54rem; }
+  .word-face .noun { font-size: 1.08rem; }
+  .word-face .art { font-size: .8rem; }
+  .word-face .noun.sz-s { font-size: .98rem; }
+  .word-face .noun.sz-xs { font-size: .84rem; }
+  .meaning-face { font-size: .9rem; }
+  .meaning-face .m-long { font-size: .82rem; }
+  .meaning-face .m-xlong { font-size: .75rem; }
+  .card.matched .face-front::after { top: 6px; right: 6px; width: 12px; height: 12px; }
+  .chain-slot { font-size: .72rem; padding: 0 8px; height: 29px; min-width: 28px; }
+  .opt { min-height: 54px; padding: 11px 13px; font-size: .97rem; }
+  .opt kbd { display: none; }
+  .options { gap: 8px; }
+  .result-stats { gap: 8px; }
+  .result-stat { padding: 12px 6px; }
+}
+@media (max-width: 560px) {
+  .options:not(.options-artikel) { grid-template-columns: 1fr; }
+  .brand-badge { width: 44px; height: 44px; font-size: 1.6rem; box-shadow: 3px 3px 0 var(--gold); }
+  .stat-value { font-size: 1.12rem; }
+  .tabs-wrap { margin: 22px 0 20px; }
+  .mode-tabs button { padding: 9px 13px; font-size: .88rem; }
+  .chain-node { width: 32px; height: 32px; font-size: .78rem; }
+  .result-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .result-stats.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .app { padding-top: calc(10px + env(safe-area-inset-top)); }
+  .topbar { padding-bottom: 8px; }
+  .brand-badge { width: 40px; height: 40px; font-size: 1.45rem; }
+  .brand h1 { font-size: 1.5rem; }
+  .tabs-wrap { margin: 14px 0 14px; }
+  .mode-head { margin-bottom: 12px; }
+  .mode-head p { display: none; }
+  .chain-bar { margin-top: 12px; padding-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .card-inner { transition: none; }
+}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">W</div>
+      <div>
+        <p class="eyebrow">Lektion 8 · Beruf und Arbeit</p>
+        <h1>Wortkette</h1>
+      </div>
+    </div>
+    <div class="stats" aria-label="İlerleme">
+      <div class="stat" title="Art arda oynadığın gün sayısı">
+        <span class="stat-value" id="statStreak">0</span>
+        <span class="stat-label">günlük seri</span>
+      </div>
+      <div class="stat" title="İki kez doğru hatırlanan kelimeler">
+        <span class="stat-value" id="statMastered">0/156</span>
+        <span class="stat-label">öğrenilen kelime</span>
+      </div>
+      <div class="stat" title="Toplam puan">
+        <span class="stat-value" id="statPoints">0</span>
+        <span class="stat-label">puan</span>
+      </div>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Sesi kapat" title="Sesi aç / kapat">
+        <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="mastery-track" aria-hidden="true"><span id="masteryBar"></span></div>
+  <div class="notice" id="storageNotice" role="status" hidden></div>
+
+  <div class="tabs-wrap">
+    <nav class="mode-tabs" role="tablist" aria-label="Oyun modları" id="tabs">
+      <button type="button" role="tab" data-mode="match" aria-selected="true">Kelime Zinciri</button>
+      <button type="button" role="tab" data-mode="artikel" aria-selected="false">Artikel</button>
+      <button type="button" role="tab" data-mode="plural" aria-selected="false">Çoğul</button>
+      <button type="button" role="tab" data-mode="verbs" aria-selected="false">Fiil Çekimi</button>
+    </nav>
+  </div>
+
+  <main id="stage"></main>
+
+  <footer class="foot">
+    <span>Kaynak: Lektion 8 Wortliste · 156 isim, 12 fiil</span>
+    <span>İlerleme bu cihazda saklanır · <button class="backup-link" id="backupBtn" type="button">Yedekle / geri yükle</button></span>
+  </footer>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+const NOUNS = [{"n":1,"a":"die","w":"Geschichte","p":"die Geschichten","t":"hikâye, öykü","s":"foto"},{"n":2,"a":"die","w":"Praxis","p":"die Praxen","t":"muayenehane, klinik","s":"foto"},{"n":3,"a":"das","w":"Krankenhaus","p":"die Krankenhäuser","t":"hastane","s":"foto"},{"n":4,"a":"das","w":"Interview","p":"die Interviews","t":"röportaj, mülakat","s":"foto"},{"n":5,"a":"die","w":"Ausbildung","p":"die Ausbildungen","t":"eğitim; meslek eğitimi","s":"foto"},{"n":6,"a":"der","w":"Beruf","p":"die Berufe","t":"meslek","s":"foto"},{"n":7,"a":"der","w":"Chef","p":"die Chefs","t":"patron, şef (erkek)","s":"foto"},{"n":8,"a":"die","w":"Chefin","p":"die Chefinnen","t":"patron, şef (kadın)","s":"foto"},{"n":9,"a":"der","w":"Patient","p":"die Patienten","t":"hasta (erkek)","s":"foto"},{"n":10,"a":"die","w":"Patientin","p":"die Patientinnen","t":"hasta (kadın)","s":"foto"},{"n":11,"a":"der","w":"Journalist","p":"die Journalisten","t":"gazeteci (erkek)","s":"foto"},{"n":12,"a":"die","w":"Journalistin","p":"die Journalistinnen","t":"gazeteci (kadın)","s":"foto"},{"n":13,"a":"der","w":"Hausmeister","p":"die Hausmeister","t":"apartman görevlisi, bina yöneticisi","s":"foto"},{"n":14,"a":"die","w":"Hausmeisterin","p":"die Hausmeisterinnen","t":"apartman görevlisi (kadın)","s":"foto"},{"n":15,"a":"das","w":"Thema","p":"die Themen","t":"konu","s":"foto"},{"n":16,"a":"die","w":"Physiotherapeutin","p":"die Physiotherapeutinnen","t":"fizyoterapist (kadın)","s":"foto"},{"n":17,"a":"die","w":"Arzthelferin","p":"die Arzthelferinnen","t":"doktor yardımcısı (kadın)","s":"foto"},{"n":18,"a":"der","w":"Deutschkurs","p":"die Deutschkurse","t":"Almanca kursu","s":"foto"},{"n":19,"a":"die","w":"Zeitung","p":"die Zeitungen","t":"gazete","s":"foto"},{"n":20,"a":"das","w":"Fernsehen","p":"— (Sg.)","t":"televizyon","s":"foto"},{"n":21,"a":"die","w":"Familie","p":"die Familien","t":"aile","s":"foto"},{"n":22,"a":"der","w":"Arzt","p":"die Ärzte","t":"doktor (erkek)","s":"A"},{"n":23,"a":"die","w":"Ärztin","p":"die Ärztinnen","t":"doktor (kadın)","s":"A"},{"n":24,"a":"der","w":"Ingenieur","p":"die Ingenieure","t":"mühendis (erkek)","s":"A"},{"n":25,"a":"die","w":"Ingenieurin","p":"die Ingenieurinnen","t":"mühendis (kadın)","s":"A"},{"n":26,"a":"der","w":"Hausmann","p":"die Hausmänner","t":"ev erkeği","s":"A"},{"n":27,"a":"die","w":"Hausfrau","p":"die Hausfrauen","t":"ev hanımı","s":"A"},{"n":28,"a":"der","w":"Polizist","p":"die Polizisten","t":"polis (erkek)","s":"A"},{"n":29,"a":"die","w":"Polizistin","p":"die Polizistinnen","t":"polis (kadın)","s":"A"},{"n":30,"a":"der","w":"Krankenpfleger","p":"die Krankenpfleger","t":"hastabakıcı, erkek hemşire","s":"A"},{"n":31,"a":"die","w":"Krankenschwester","p":"die Krankenschwestern","t":"hemşire (kadın)","s":"A"},{"n":32,"a":"der","w":"Schüler","p":"die Schüler","t":"öğrenci (okul, erkek)","s":"A"},{"n":33,"a":"die","w":"Schülerin","p":"die Schülerinnen","t":"öğrenci (okul, kadın)","s":"A"},{"n":34,"a":"der","w":"Student","p":"die Studenten","t":"üniversite öğrencisi (erkek)","s":"A"},{"n":35,"a":"die","w":"Studentin","p":"die Studentinnen","t":"üniversite öğrencisi (kadın)","s":"A"},{"n":36,"a":"der","w":"Job","p":"die Jobs","t":"iş, ufak iş","s":"A"},{"n":37,"a":"die","w":"Stelle","p":"die Stellen","t":"iş yeri, pozisyon","s":"A"},{"n":38,"a":"die","w":"Arbeitsstelle","p":"die Arbeitsstellen","t":"iş yeri","s":"A"},{"n":39,"a":"der","w":"Babysitter","p":"die Babysitter","t":"bebek bakıcısı (erkek)","s":"A"},{"n":40,"a":"die","w":"Babysitterin","p":"die Babysitterinnen","t":"bebek bakıcısı (kadın)","s":"A"},{"n":41,"a":"die","w":"Firma","p":"die Firmen","t":"firma","s":"A"},{"n":42,"a":"die","w":"Bewerbung","p":"die Bewerbungen","t":"başvuru","s":"B"},{"n":43,"a":"das","w":"Praktikum","p":"die Praktika","t":"staj","s":"B"},{"n":44,"a":"der","w":"Leiter","p":"die Leiter","t":"müdür, yönetici (erkek)","s":"B"},{"n":45,"a":"die","w":"Leiterin","p":"die Leiterinnen","t":"müdür, yönetici (kadın)","s":"B"},{"n":46,"a":"der","w":"Abteilungsleiter","p":"die Abteilungsleiter","t":"departman müdürü (erkek)","s":"B"},{"n":47,"a":"die","w":"Abteilungsleiterin","p":"die Abteilungsleiterinnen","t":"departman müdürü (kadın)","s":"B"},{"n":48,"a":"die","w":"Abteilung","p":"die Abteilungen","t":"departman, bölüm","s":"B"},{"n":49,"a":"die","w":"Frage","p":"die Fragen","t":"soru","s":"B"},{"n":50,"a":"die","w":"Wirtschaft","p":"— (Sg.)","t":"ekonomi","s":"B"},{"n":51,"a":"das","w":"Diplom","p":"die Diplome","t":"diploma","s":"B"},{"n":52,"a":"das","w":"Büro","p":"die Büros","t":"ofis, büro","s":"B"},{"n":53,"a":"die","w":"Information","p":"die Informationen","t":"bilgi","s":"B"},{"n":54,"a":"der","w":"Gruß","p":"die Grüße","t":"selam, saygılar","s":"B"},{"n":55,"a":"das","w":"Telefongespräch","p":"die Telefongespräche","t":"telefon görüşmesi","s":"B"},{"n":56,"a":"das","w":"Marketing","p":"— (Sg.)","t":"pazarlama","s":"B"},{"n":57,"a":"die","w":"E-Mail","p":"die E-Mails","t":"e-posta","s":"B"},{"n":58,"a":"das","w":"Hobby","p":"die Hobbys","t":"hobi","s":"B"},{"n":59,"a":"das","w":"Album","p":"die Alben","t":"albüm","s":"B"},{"n":60,"a":"die","w":"Internetseite","p":"die Internetseiten","t":"internet sitesi","s":"B"},{"n":61,"a":"der","w":"Reiseführer","p":"die Reiseführer","t":"tur rehberi (erkek)","s":"B"},{"n":62,"a":"die","w":"Reiseführerin","p":"die Reiseführerinnen","t":"tur rehberi (kadın)","s":"B"},{"n":63,"a":"der","w":"Tourist","p":"die Touristen","t":"turist (erkek)","s":"B"},{"n":64,"a":"die","w":"Touristin","p":"die Touristinnen","t":"turist (kadın)","s":"B"},{"n":65,"a":"die","w":"Stadt","p":"die Städte","t":"şehir","s":"B"},{"n":66,"a":"der","w":"Tourismus","p":"— (Sg.)","t":"turizm","s":"B"},{"n":67,"a":"der","w":"Kontakt","p":"die Kontakte","t":"iletişim, irtibat","s":"B"},{"n":68,"a":"das","w":"Team","p":"die Teams","t":"ekip, takım","s":"B"},{"n":69,"a":"das","w":"Konzert","p":"die Konzerte","t":"konser","s":"B"},{"n":70,"a":"die","w":"Agentur","p":"die Agenturen","t":"ajans","s":"B"},{"n":71,"a":"das","w":"Studium","p":"die Studien","t":"üniversite eğitimi","s":"B"},{"n":72,"a":"der","w":"Service","p":"die Services","t":"servis, hizmet","s":"B"},{"n":73,"a":"die","w":"Kenntnisse","p":"die Kenntnisse (Pl.)","t":"bilgiler (ör. dil bilgisi)","s":"B"},{"n":74,"a":"die","w":"Unterlagen","p":"die Unterlagen (Pl.)","t":"belgeler","s":"B"},{"n":75,"a":"der / die","w":"Auszubildende","p":"die Auszubildenden","t":"stajyer, çırak","s":"B"},{"n":76,"a":"das","w":"Kursmitglied","p":"die Kursmitglieder","t":"kurs üyesi","s":"B"},{"n":77,"a":"die","w":"Berufserfahrung","p":"— (Sg.)","t":"meslek deneyimi","s":"C"},{"n":78,"a":"der","w":"Kellner","p":"die Kellner","t":"garson (erkek)","s":"C"},{"n":79,"a":"die","w":"Kellnerin","p":"die Kellnerinnen","t":"garson (kadın)","s":"C"},{"n":80,"a":"das","w":"Café","p":"die Cafés","t":"kafe","s":"C"},{"n":81,"a":"das","w":"Restaurant","p":"die Restaurants","t":"restoran","s":"C"},{"n":82,"a":"der","w":"Kunde","p":"die Kunden","t":"müşteri","s":"C"},{"n":83,"a":"die","w":"Arbeit","p":"die Arbeiten","t":"iş, çalışma","s":"C"},{"n":84,"a":"der","w":"Stress","p":"— (Sg.)","t":"stres","s":"C"},{"n":85,"a":"der","w":"Kollege","p":"die Kollegen","t":"iş arkadaşı (erkek)","s":"C"},{"n":86,"a":"die","w":"Kollegin","p":"die Kolleginnen","t":"iş arkadaşı (kadın)","s":"C"},{"n":87,"a":"der","w":"Spaß","p":"die Späße","t":"eğlence, zevk","s":"C"},{"n":88,"a":"der","w":"Blog","p":"die Blogs","t":"blog","s":"C"},{"n":89,"a":"der","w":"Architekt","p":"die Architekten","t":"mimar (erkek)","s":"C"},{"n":90,"a":"die","w":"Architektin","p":"die Architektinnen","t":"mimar (kadın)","s":"C"},{"n":91,"a":"der","w":"Arbeiter","p":"die Arbeiter","t":"işçi (erkek)","s":"C"},{"n":92,"a":"die","w":"Arbeiterin","p":"die Arbeiterinnen","t":"işçi (kadın)","s":"C"},{"n":93,"a":"das","w":"Semester","p":"die Semester","t":"dönem, sömestir","s":"C"},{"n":94,"a":"die","w":"Jobbörse","p":"die Jobbörsen","t":"iş borsası","s":"D"},{"n":95,"a":"der","w":"Koch","p":"die Köche","t":"aşçı (erkek)","s":"D"},{"n":96,"a":"die","w":"Köchin","p":"die Köchinnen","t":"aşçı (kadın)","s":"D"},{"n":97,"a":"die","w":"Gastronomie","p":"— (Sg.)","t":"gastronomi, lokantacılık","s":"D"},{"n":98,"a":"die","w":"Semesterferien","p":"die Semesterferien (Pl.)","t":"sömestr tatili","s":"D"},{"n":99,"a":"die","w":"Universität","p":"die Universitäten","t":"üniversite","s":"D"},{"n":100,"a":"die","w":"Informatik","p":"— (Sg.)","t":"bilgisayar bilimi","s":"D"},{"n":101,"a":"die","w":"Praktikumsstelle","p":"die Praktikumsstellen","t":"staj yeri","s":"D"},{"n":102,"a":"die","w":"Bewerbungsunterlagen","p":"die Bewerbungsunterlagen (Pl.)","t":"başvuru belgeleri","s":"D"},{"n":103,"a":"die","w":"Konzertagentur","p":"die Konzertagenturen","t":"konser ajansı","s":"D"},{"n":104,"a":"das","w":"Eventmanagement","p":"— (Sg.)","t":"etkinlik yönetimi","s":"D"},{"n":105,"a":"die","w":"Englischkenntnisse","p":"die Englischkenntnisse (Pl.)","t":"İngilizce bilgisi","s":"D"},{"n":106,"a":"die","w":"Medien","p":"die Medien (Pl.)","t":"medya","s":"D"},{"n":107,"a":"der","w":"Journalismus","p":"— (Sg.)","t":"gazetecilik","s":"D"},{"n":108,"a":"die","w":"IT-Branche","p":"die IT-Branchen","t":"bilişim sektörü","s":"D"},{"n":109,"a":"der","w":"Praktikumsplatz","p":"die Praktikumsplätze","t":"staj yeri (yer)","s":"D"},{"n":110,"a":"der","w":"Arbeitsalltag","p":"die Arbeitsalltage","t":"iş günlüğü, çalışma hayatı","s":"D"},{"n":111,"a":"der","w":"Lieblingsladen","p":"die Lieblingsläden","t":"en sevilen dükkân","s":"D"},{"n":112,"a":"der","w":"Laden","p":"die Läden","t":"dükkân, mağaza","s":"D"},{"n":113,"a":"das","w":"Obst","p":"— (Sg.)","t":"meyve","s":"D"},{"n":114,"a":"das","w":"Gemüse","p":"— (Sg.)","t":"sebze","s":"D"},{"n":115,"a":"die","w":"Großmarkthalle","p":"die Großmarkthallen","t":"toptancı hali","s":"D"},{"n":116,"a":"die","w":"Stellenanzeige","p":"die Stellenanzeigen","t":"iş ilanı","s":"E"},{"n":117,"a":"das","w":"Modehaus","p":"die Modehäuser","t":"moda evi","s":"E"},{"n":118,"a":"die","w":"Mode","p":"die Moden","t":"moda","s":"E"},{"n":119,"a":"der","w":"Handel","p":"— (Sg.)","t":"ticaret","s":"E"},{"n":120,"a":"das","w":"Gewerbe","p":"die Gewerbe","t":"zanaat, ticaret kolu","s":"E"},{"n":121,"a":"die","w":"Schule","p":"die Schulen","t":"okul","s":"E"},{"n":122,"a":"der","w":"Traumjob","p":"die Traumjobs","t":"hayalindeki meslek","s":"E"},{"n":123,"a":"der","w":"Traum","p":"die Träume","t":"hayal, rüya","s":"E"},{"n":124,"a":"der","w":"Bereich","p":"die Bereiche","t":"alan, bölüm","s":"E"},{"n":125,"a":"der","w":"Praktikant","p":"die Praktikanten","t":"stajyer (erkek)","s":"E"},{"n":126,"a":"die","w":"Praktikantin","p":"die Praktikantinnen","t":"stajyer (kadın)","s":"E"},{"n":127,"a":"die","w":"Praktikumsdauer","p":"— (Sg.)","t":"staj süresi","s":"E"},{"n":128,"a":"die","w":"Dauer","p":"— (Sg.)","t":"süre","s":"E"},{"n":129,"a":"die","w":"Arbeitszeit","p":"die Arbeitszeiten","t":"çalışma saati","s":"E"},{"n":130,"a":"die","w":"Vergütung","p":"die Vergütungen","t":"ücret, ödeme","s":"E"},{"n":131,"a":"das","w":"Geld","p":"— (Sg.)","t":"para","s":"E"},{"n":132,"a":"die","w":"Stunde","p":"die Stunden","t":"saat","s":"E"},{"n":133,"a":"der","w":"Monat","p":"die Monate","t":"ay","s":"E"},{"n":134,"a":"die","w":"Woche","p":"die Wochen","t":"hafta","s":"E"},{"n":135,"a":"das","w":"Jahr","p":"die Jahre","t":"yıl","s":"E"},{"n":136,"a":"die","w":"Uni","p":"die Unis","t":"üniversite (kısa)","s":"E"},{"n":137,"a":"die","w":"Alm","p":"die Almen","t":"yayla, dağ otlağı","s":"lesen"},{"n":138,"a":"die","w":"Almhütte","p":"die Almhütten","t":"yayla evi, dağ kulübesi","s":"lesen"},{"n":139,"a":"der","w":"Senner","p":"die Senner","t":"yayla çobanı (erkek)","s":"lesen"},{"n":140,"a":"die","w":"Sennerin","p":"die Sennerinnen","t":"yayla çobanı (kadın)","s":"lesen"},{"n":141,"a":"die","w":"Kuh","p":"die Kühe","t":"inek","s":"lesen"},{"n":142,"a":"das","w":"Kalb","p":"die Kälber","t":"buzağı","s":"lesen"},{"n":143,"a":"das","w":"Gras","p":"die Gräser","t":"ot, çim","s":"lesen"},{"n":144,"a":"der","w":"Berg","p":"die Berge","t":"dağ","s":"lesen"},{"n":145,"a":"der","w":"Bauernhof","p":"die Bauernhöfe","t":"çiftlik","s":"lesen"},{"n":146,"a":"der","w":"Bauer","p":"die Bauern","t":"çiftçi (erkek)","s":"lesen"},{"n":147,"a":"die","w":"Bäuerin","p":"die Bäuerinnen","t":"çiftçi (kadın)","s":"lesen"},{"n":148,"a":"die","w":"Landwirtschaftsmeisterin","p":"die Landwirtschaftsmeisterinnen","t":"tarım ustası (kadın)","s":"lesen"},{"n":149,"a":"der","w":"Pilot","p":"die Piloten","t":"pilot","s":"lesen"},{"n":150,"a":"die","w":"Fluglinie","p":"die Fluglinien","t":"hava yolu şirketi","s":"lesen"},{"n":151,"a":"der","w":"Regisseur","p":"die Regisseure","t":"yönetmen","s":"lesen"},{"n":152,"a":"der","w":"Dokumentarfilm","p":"die Dokumentarfilme","t":"belgesel film","s":"lesen"},{"n":153,"a":"der","w":"Film","p":"die Filme","t":"film","s":"lesen"},{"n":154,"a":"die","w":"Welt","p":"die Welten","t":"dünya","s":"lesen"},{"n":155,"a":"das","w":"Leben","p":"die Leben","t":"hayat, yaşam","s":"lesen"},{"n":156,"a":"die","w":"Reise","p":"die Reisen","t":"seyahat","s":"lesen"}];
+const VERBS = [{"v":"arbeiten","m":"çalışmak","r":[["arbeite","arbeitete","habe gearbeitet"],["arbeitest","arbeitetest","hast gearbeitet"],["arbeitet","arbeitete","hat gearbeitet"],["arbeiten","arbeiteten","haben gearbeitet"],["arbeitet","arbeitetet","habt gearbeitet"],["arbeiten","arbeiteten","haben gearbeitet"]]},{"v":"sein","m":"olmak","r":[["bin","war","bin gewesen"],["bist","warst","bist gewesen"],["ist","war","ist gewesen"],["sind","waren","sind gewesen"],["seid","wart","seid gewesen"],["sind","waren","sind gewesen"]]},{"v":"haben","m":"sahip olmak, -i olmak","r":[["habe","hatte","habe gehabt"],["hast","hattest","hast gehabt"],["hat","hatte","hat gehabt"],["haben","hatten","haben gehabt"],["habt","hattet","habt gehabt"],["haben","hatten","haben gehabt"]]},{"v":"studieren","m":"üniversitede okumak","r":[["studiere","studierte","habe studiert"],["studierst","studiertest","hast studiert"],["studiert","studierte","hat studiert"],["studieren","studierten","haben studiert"],["studiert","studiertet","habt studiert"],["studieren","studierten","haben studiert"]]},{"v":"leben","m":"yaşamak","r":[["lebe","lebte","habe gelebt"],["lebst","lebtest","hast gelebt"],["lebt","lebte","hat gelebt"],["leben","lebten","haben gelebt"],["lebt","lebtet","habt gelebt"],["leben","lebten","haben gelebt"]]},{"v":"heiraten","m":"evlenmek","r":[["heirate","heiratete","habe geheiratet"],["heiratest","heiratetest","hast geheiratet"],["heiratet","heiratete","hat geheiratet"],["heiraten","heirateten","haben geheiratet"],["heiratet","heiratetet","habt geheiratet"],["heiraten","heirateten","haben geheiratet"]]},{"v":"zeigen","m":"göstermek","r":[["zeige","zeigte","habe gezeigt"],["zeigst","zeigtest","hast gezeigt"],["zeigt","zeigte","hat gezeigt"],["zeigen","zeigten","haben gezeigt"],["zeigt","zeigtet","habt gezeigt"],["zeigen","zeigten","haben gezeigt"]]},{"v":"dauern","m":"sürmek","r":[["dauere","dauerte","habe gedauert"],["dauerst","dauertest","hast gedauert"],["dauert","dauerte","hat gedauert"],["dauern","dauerten","haben gedauert"],["dauert","dauertet","habt gedauert"],["dauern","dauerten","haben gedauert"]]},{"v":"anbieten","m":"sunmak, teklif etmek","r":[["biete an","bot an","habe angeboten"],["bietest an","botst an","hast angeboten"],["bietet an","bot an","hat angeboten"],["bieten an","boten an","haben angeboten"],["bietet an","botet an","habt angeboten"],["bieten an","boten an","haben angeboten"]]},{"v":"bekommen","m":"almak, edinmek","r":[["bekomme","bekam","habe bekommen"],["bekommst","bekamst","hast bekommen"],["bekommt","bekam","hat bekommen"],["bekommen","bekamen","haben bekommen"],["bekommt","bekamt","habt bekommen"],["bekommen","bekamen","haben bekommen"]]},{"v":"zahlen","m":"ödemek","r":[["zahle","zahlte","habe gezahlt"],["zahlst","zahltest","hast gezahlt"],["zahlt","zahlte","hat gezahlt"],["zahlen","zahlten","haben gezahlt"],["zahlt","zahltet","habt gezahlt"],["zahlen","zahlten","haben gezahlt"]]},{"v":"machen","m":"yapmak","r":[["mache","machte","habe gemacht"],["machst","machtest","hast gemacht"],["macht","machte","hat gemacht"],["machen","machten","haben gemacht"],["macht","machtet","habt gemacht"],["machen","machten","haben gemacht"]]}];
+const PERSONS = ["ich", "du", "er / sie / es", "wir", "ihr", "sie / Sie"];
+</script>
+<script>
+'use strict';
+
+/* ---------- Basics ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const STORE_KEY = 'wortkette-l8-v1';
+const QUIZ_SIZE = 10;
+let storageOk = true;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function artHTML(a) {
+  return String(a).split('/').map(s => s.trim()).filter(Boolean)
+    .map(x => `<span class="art art-${esc(x)}">${esc(x)}</span>`)
+    .join(' <span class="art-slash">/</span> ');
+}
+function szClass(s) { return s.length >= 19 ? 'sz-xs' : s.length >= 13 ? 'sz-s' : ''; }
+function mClass(t) { return t.length > 24 ? 'm-xlong' : t.length > 16 ? 'm-long' : ''; }
+function pluralHTML(p) {
+  const m = String(p).match(/^(der|die|das)\s+(.*)$/);
+  if (!m) return esc(p);
+  return `<span class="art art-${m[1]}">${m[1]}</span> ${esc(m[2])}`;
+}
+function hasRealPlural(w) {
+  return !!w.p && w.p !== '— (Sg.)' && !w.p.includes('(Pl.)');
+}
+function fmtTime(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+const SECTION_DEFS = [
+  ['all', 'Tümü'],
+  ['foto', 'Foto-Hörgeschichte'],
+  ['A', 'A · Berufe'],
+  ['B', 'B · Ausbildung & Bewerbung'],
+  ['C', 'C · Früher / heute'],
+  ['D', 'D · Praktikums- und Jobbörse'],
+  ['E', 'E · Telefon / Bewerbung'],
+  ['lesen', 'Zwischendurch / Lesen']
+];
+const SECTION_TITLE = Object.fromEntries(SECTION_DEFS);
+const SECTIONS = SECTION_DEFS.map(([id, label]) => ({
+  id,
+  label: `${label} · ${id === 'all' ? NOUNS.length : NOUNS.filter(w => w.s === id).length}`
+}));
+const PLURAL_POOL = NOUNS.filter(hasRealPlural);
+const TENSE_LABEL = { praesens: 'Präsens', praeteritum: 'Präteritum', perfekt: 'Perfekt' };
+const TENSE_INDEX = { praesens: 0, praeteritum: 1, perfekt: 2 };
+
+function sectionPool(sec) {
+  return sec === 'all' ? NOUNS : NOUNS.filter(w => w.s === sec);
+}
+
+/* ---------- Persistence ---------- */
+function defaultSave() {
+  return { words: {}, points: 0, streak: 0, lastDay: null, sound: true };
+}
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return Object.assign(defaultSave(), p, { words: p && p.words && typeof p.words === 'object' ? p.words : {} });
+    }
+  } catch (e) { /* storage unavailable */ }
+  return defaultSave();
+}
+let save = loadSave();
+function persist() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(save));
+    storageOk = true;
+  } catch (e) {
+    storageOk = false;
+    if (typeof showStorageNotice === 'function') showStorageNotice();
+  }
+}
+function dayStr(d = new Date()) {
+  const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function dayNumber(s) {
+  const [y, m, d] = s.split('-').map(Number);
+  return Math.round(new Date(y, m - 1, d).getTime() / 86400000);
+}
+(function normalizeStreak() {
+  if (!save.lastDay) { save.streak = 0; return; }
+  if (dayNumber(dayStr()) - dayNumber(save.lastDay) > 1) save.streak = 0;
+})();
+function touchDaily() {
+  const today = dayStr();
+  if (save.lastDay === today) {
+    if (!save.streak) { save.streak = 1; persist(); refreshHeader(); }
+    return;
+  }
+  const diff = save.lastDay ? dayNumber(today) - dayNumber(save.lastDay) : null;
+  save.streak = diff === 1 ? save.streak + 1 : 1;
+  save.lastDay = today;
+  persist();
+  refreshHeader();
+}
+
+function statsFor(nr) {
+  return save.words[nr] || { seen: 0, correct: 0, wrong: 0, level: 0 };
+}
+function markWord(nr, ok, kind) {
+  const s = save.words[nr] || (save.words[nr] = { seen: 0, correct: 0, wrong: 0, level: 0 });
+  s.seen++;
+  if (kind === 'match') {
+    if (ok) { s.correct++; s.level = Math.max(s.level, 1); }
+    else { s.wrong++; }
+  } else if (ok) {
+    s.correct++;
+    s.level = Math.min(3, s.level + 1);
+  } else {
+    s.wrong++;
+    s.level = Math.max(0, s.level - 1);
+  }
+  persist();
+  refreshHeader();
+}
+function masteredCount() {
+  let c = 0;
+  for (const k in save.words) if (save.words[k].level >= 2) c++;
+  return c;
+}
+function refreshHeader() {
+  const st = $('#statStreak'); if (st) st.textContent = save.streak;
+  const sm = $('#statMastered'); if (sm) sm.textContent = `${masteredCount()}/${NOUNS.length}`;
+  const sp = $('#statPoints'); if (sp) sp.textContent = save.points;
+  const bar = $('#masteryBar');
+  if (bar) bar.style.width = `${Math.max(0, Math.min(100, masteredCount() / NOUNS.length * 100))}%`;
+  const sb = $('#soundBtn');
+  if (sb) {
+    sb.classList.toggle('is-muted', !save.sound);
+    sb.setAttribute('aria-label', save.sound ? 'Sesi kapat' : 'Sesi aç');
+  }
+}
+function addPoints(n) {
+  if (!n) return;
+  save.points += n;
+  persist();
+  refreshHeader();
+  const el = $('#statPoints');
+  if (el) {
+    el.classList.remove('score-bump');
+    void el.offsetWidth;
+    el.classList.add('score-bump');
+  }
+}
+
+/* ---------- Sound ---------- */
+let audioCtx = null;
+function beep(freq, dur = 0.08, type = 'sine', gain = 0.035, delay = 0) {
+  if (!save.sound) return;
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime + delay;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start(t);
+    o.stop(t + dur + 0.03);
+  } catch (e) { /* audio unavailable */ }
+}
+const sfx = {
+  flip: () => beep(300, 0.05, 'triangle', 0.025),
+  match: () => { beep(523, 0.08, 'sine', 0.035); beep(659, 0.11, 'sine', 0.035, 0.07); },
+  wrong: () => beep(155, 0.16, 'sawtooth', 0.02),
+  correct: () => { beep(659, 0.07, 'sine', 0.035); beep(880, 0.12, 'sine', 0.035, 0.06); },
+  incorrect: () => { beep(220, 0.11, 'square', 0.016); beep(165, 0.16, 'square', 0.016, 0.1); },
+  win: () => { [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.18, 'sine', 0.035, i * 0.09)); }
+};
+
+/* ---------- Confetti ---------- */
+let confettiAnim = null;
+function stopConfetti() {
+  if (confettiAnim) { cancelAnimationFrame(confettiAnim); confettiAnim = null; }
+  const canvas = $('#confetti');
+  const ctx = canvas && canvas.getContext('2d');
+  if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+function burstConfetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = $('#confetti');
+  if (!canvas) return;
+  if (confettiAnim) cancelAnimationFrame(confettiAnim);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = window.innerWidth, H = window.innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colors = ['#1f5f9e', '#b53a2e', '#1a7a54', '#e0a83c', '#c8553d', '#1c2b33', '#fffdf8'];
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: W / 2 + (Math.random() - 0.5) * W * 0.5,
+    y: H * 0.38 + (Math.random() - 0.5) * 40,
+    vx: (Math.random() - 0.5) * 300,
+    vy: -160 - Math.random() * 260,
+    rot: Math.random() * Math.PI,
+    vr: (Math.random() - 0.5) * 8,
+    w: 6 + Math.random() * 6,
+    h: 4 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    shape: Math.random() < 0.35 ? 'circle' : 'rect'
+  }));
+  const start = performance.now();
+  const DUR = 1900;
+  function frame(now) {
+    const elapsed = now - start;
+    const t = Math.min(1, elapsed / DUR);
+    ctx.clearRect(0, 0, W, H);
+    const dt = Math.min(32, elapsed > 0 ? 16.7 : 16.7);
+    for (const p of pieces) {
+      p.vy += 0.55 * (dt / 16.7);
+      p.vx *= 0.992;
+      p.x += p.vx * dt / 1000 * 1.25;
+      p.y += p.vy * dt / 1000 * 1.25;
+      p.rot += p.vr * dt / 1000 * 1.25;
+      ctx.save();
+      ctx.globalAlpha = t > 0.7 ? Math.max(0, 1 - (t - 0.7) / 0.3) : 1;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      if (p.shape === 'circle') {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.h * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      }
+      ctx.restore();
+    }
+    if (t < 1) confettiAnim = requestAnimationFrame(frame);
+    else { ctx.clearRect(0, 0, W, H); confettiAnim = null; }
+  }
+  confettiAnim = requestAnimationFrame(frame);
+}
+
+/* ---------- App state & helpers ---------- */
+const state = {
+  mode: 'match',
+  section: 'all',
+  tense: 'all',
+  match: null,
+  quiz: null,
+  lastBoard: new Set(),
+  timers: new Set()
+};
+function setTimer(fn, ms) {
+  const id = setTimeout(() => { state.timers.delete(id); fn(); }, ms);
+  state.timers.add(id);
+  return id;
+}
+function clearTimers() {
+  for (const id of state.timers) clearTimeout(id);
+  state.timers.clear();
+}
+function stopMatchTimer() {
+  if (state.match && state.match.intervalId) {
+    clearInterval(state.match.intervalId);
+    state.match.intervalId = null;
+  }
+}
+
+const MODES = {
+  match: {
+    title: 'Kelime Zinciri',
+    desc: 'Almanca kelimeyi Türkçe anlamıyla eşleştir. Tur bitince zinciri tamamlamak için kelimeleri tekrar hatırla.'
+  },
+  artikel: {
+    title: 'Artikel',
+    desc: 'Boşluğa doğru tanımlığı koy: der, die ya da das. Yanlış bildiğin kelime turun sonunda yeniden gelir.'
+  },
+  plural: {
+    title: 'Çoğul',
+    desc: 'Tekil ismi gör, doğru çoğulu seç. Yalnızca tekil ya da yalnızca çoğul olan kelimeler bu turda yer almaz.'
+  },
+  verbs: {
+    title: 'Fiil Çekimi',
+    desc: 'Kişiye ve zamana göre doğru fiil formunu seç. Yanlış bildiğin soru turun sonunda yeniden gelir.'
+  }
+};
+
+function sectionSelect() {
+  return `<select data-ctrl="section" aria-label="Bölüm">${SECTIONS.map(s => `<option value="${s.id}"${s.id === state.section ? ' selected' : ''}>${esc(s.label)}</option>`).join('')}</select>`;
+}
+function tenseSelect() {
+  const opts = [['all', 'Tüm zamanlar'], ['praesens', 'Präsens'], ['praeteritum', 'Präteritum'], ['perfekt', 'Perfekt']];
+  return `<select data-ctrl="tense" aria-label="Zaman">${opts.map(([v, l]) => `<option value="${v}"${v === state.tense ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+}
+function modeHeadHTML(kind, controls) {
+  const meta = MODES[kind];
+  return `<div class="mode-head">
+    <div><h2 id="modeTitle">${meta.title}</h2><p>${meta.desc}</p></div>
+    <div class="controls">${controls}</div>
+  </div>`;
+}
+function bindChangeControls() {
+  $$('#stage select[data-ctrl]').forEach(sel => {
+    sel.addEventListener('change', () => {
+      if (sel.dataset.ctrl === 'section') state.section = sel.value;
+      else if (sel.dataset.ctrl === 'tense') state.tense = sel.value;
+      startCurrentMode();
+    });
+  });
+}
+function resultHTML(o) {
+  const cols = o.stats.length === 4 ? ' cols-4' : '';
+  return `<section class="result" role="status">
+    <p class="kicker">${esc(o.kicker)}</p>
+    <h3>${esc(o.title)}</h3>
+    <p class="result-head">${o.note}</p>
+    <div class="result-stats${cols}">${o.stats.map(([v, l]) => `<div class="result-stat"><strong>${esc(String(v))}</strong><span>${esc(l)}</span></div>`).join('')}</div>
+    <p class="result-note">${esc(o.hint || 'Zayıf kelimeler sonraki turlarda daha sık önüne çıkar.')}</p>
+    <div class="result-actions">
+      <button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>
+      ${o.hideSwitch ? '' : '<button class="btn btn-ghost" type="button" data-action="to-match">Kelime Zinciri</button>'}
+    </div>
+  </section>`;
+}
+function setMode(mode) {
+  if (mode === state.mode) return;
+  clearTimers();
+  stopMatchTimer();
+  state.mode = mode;
+  state.match = null;
+  state.quiz = null;
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
+  startCurrentMode();
+}
+
+/* ---------- Weighted picking ---------- */
+function weightOf(w) {
+  const s = statsFor(w.n);
+  let wt = 1.2;
+  if (!s.seen) wt += 2.0;
+  else {
+    wt += Math.min(3, s.wrong) * 0.85;
+    if (s.correct > s.wrong) wt -= Math.min(1.0, (s.correct - s.wrong) * 0.15);
+    if (s.level >= 3) wt *= 0.45;
+    else if (s.level === 2) wt *= 0.7;
+  }
+  if (state.lastBoard.has(w.n)) wt *= 0.3;
+  return Math.max(0.12, wt);
+}
+function sampleWeighted(pool, n) {
+  const avail = pool.slice();
+  const out = [];
+  const count = Math.min(n, avail.length);
+  while (out.length < count) {
+    let total = 0;
+    const weights = avail.map(weightOf);
+    for (const w of weights) total += w;
+    let r = Math.random() * total;
+    let idx = 0;
+    for (; idx < weights.length; idx++) {
+      r -= weights[idx];
+      if (r <= 0) break;
+    }
+    if (idx >= avail.length) idx = avail.length - 1;
+    out.push(avail.splice(idx, 1)[0]);
+  }
+  return out;
+}
+
+/* ---------- Kelime Zinciri (memory) ---------- */
+function startMatch() {
+  clearTimers();
+  stopMatchTimer();
+  stopConfetti();
+  state.quiz = null;
+  const pool = sectionPool(state.section);
+  const words = sampleWeighted(pool, 6);
+  const byNr = new Map(words.map(w => [w.n, w]));
+  const deck = [];
+  words.forEach(w => {
+    deck.push({ uid: `w${w.n}`, key: w.n, type: 'word' });
+    deck.push({ uid: `m${w.n}`, key: w.n, type: 'meaning' });
+  });
+  const m = {
+    words, byNr, deck: shuffle(deck), flipped: [], matched: 0, moves: 0, combo: 0, bestCombo: 0,
+    points: 0, startedAt: Date.now(), endedAt: 0, busy: false, phase: 'board', chain: [],
+    recallIdx: 0, recallCorrect: 0, recallMissed: new Set(), recallOptions: [], recallLocked: false,
+    intervalId: null
+  };
+  state.match = m;
+  state.lastBoard = new Set(words.map(w => w.n));
+
+  const cardHTML = (c, i) => {
+    const w = byNr.get(c.key);
+    const common = `class="card" type="button" data-action="card" data-uid="${c.uid}" style="--i:${i}" aria-label="Kapalı kart"`;
+    if (c.type === 'word') {
+      return `<button ${common}><span class="card-inner">
+        <span class="face face-back"><span class="back-mark" aria-hidden="true">W</span></span>
+        <span class="face face-front word-face"><span class="lang-tag" aria-hidden="true">DE</span><span class="word-line">${artHTML(w.a)}<span class="noun ${szClass(w.w)}">${esc(w.w)}</span></span></span>
+      </span></button>`;
+    }
+    return `<button ${common}><span class="card-inner">
+      <span class="face face-back"><span class="back-mark" aria-hidden="true">W</span></span>
+      <span class="face face-front meaning-face"><span class="lang-tag" aria-hidden="true">TR</span><span class="${mClass(w.t)}">${esc(w.t)}</span></span>
+    </span></button>`;
+  };
+
+  const slots = words.map((_, i) => `<span class="chain-slot" data-slot="${i}">${i + 1}</span>`).join('');
+  $('#stage').innerHTML = `<section class="mode" aria-labelledby="modeTitle">
+    ${modeHeadHTML('match', `<label class="field">${sectionSelect()}</label><button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`)}
+    <div id="matchArea">
+      <div class="round-meta">
+        <div class="chips">
+          <span class="chip">Kalan çift <b id="matchLeft">${words.length}</b></span>
+          <span class="chip">Hamle <b id="matchMoves">0</b></span>
+          <span class="chip">Süre <b id="matchTime">0:00</b></span>
+        </div>
+        <div class="chips"><span class="chip chip-accent" id="matchCombo" hidden></span></div>
+      </div>
+      <div class="board" id="board">${m.deck.map(cardHTML).join('')}</div>
+      <div class="chain-bar"><span class="chain-label">Zincir</span><div class="chain-slots" id="chainSlots">${slots}</div></div>
+    </div>
+  </section>`;
+  bindChangeControls();
+  updateMatchMeta(m);
+  m.intervalId = setInterval(() => updateMatchTimer(m), 250);
+}
+
+function cardLabel(card) {
+  const m = state.match;
+  if (!m) return '';
+  const w = m.byNr.get(card.key);
+  return card.type === 'word' ? `${w.a.replace(/\s+/g, ' ')} ${w.w}` : w.t;
+}
+function updateMatchMeta(m) {
+  const left = $('#matchLeft');
+  if (!left) return;
+  left.textContent = m.words.length - m.matched;
+  const mv = $('#matchMoves'); if (mv) mv.textContent = m.moves;
+  const combo = $('#matchCombo');
+  if (combo) {
+    if (m.combo >= 2) {
+      combo.hidden = false;
+      combo.innerHTML = `Seri ×<b>${m.combo}</b>`;
+    } else combo.hidden = true;
+  }
+  updateMatchTimer(m);
+}
+function updateMatchTimer(m) {
+  const el = $('#matchTime');
+  if (!el) return;
+  el.textContent = fmtTime((m.endedAt || Date.now()) - m.startedAt);
+}
+
+function onCardClick(uid) {
+  const m = state.match;
+  if (!m || m.phase !== 'board' || m.busy) return;
+  const card = m.deck.find(c => c.uid === uid);
+  if (!card || m.flipped.some(c => c.uid === uid)) return;
+  const el = $(`#board [data-uid="${uid}"]`);
+  if (!el || el.classList.contains('matched')) return;
+  touchDaily();
+  sfx.flip();
+  el.classList.add('flipped');
+  el.setAttribute('aria-label', cardLabel(card));
+  m.flipped.push(card);
+  if (m.flipped.length < 2) return;
+
+  m.moves++;
+  const [a, b] = m.flipped;
+  if (a.key === b.key) {
+    m.combo++;
+    m.bestCombo = Math.max(m.bestCombo, m.combo);
+    const bonus = m.combo >= 2 ? Math.min(12, (m.combo - 1) * 4) : 0;
+    const gain = 10 + bonus;
+    m.points += gain;
+    addPoints(gain);
+    const w = m.byNr.get(a.key);
+    markWord(a.key, true, 'match');
+    m.chain.push(a.key);
+    m.matched++;
+    [a, b].forEach(c => {
+      const e = $(`#board [data-uid="${c.uid}"]`);
+      if (e) { e.classList.add('matched'); e.disabled = true; }
+    });
+    const slot = $(`#chainSlots [data-slot="${m.chain.length - 1}"]`);
+    if (slot) {
+      slot.classList.add('filled');
+      slot.innerHTML = `${artHTML(w.a)}<span>${esc(w.w)}</span>`;
+    }
+    m.flipped = [];
+    sfx.match();
+    updateMatchMeta(m);
+    if (m.matched === m.words.length) {
+      m.endedAt = Date.now();
+      stopMatchTimer();
+      m.phase = 'recall';
+      m.busy = true;
+      updateMatchTimer(m);
+      setTimer(() => beginRecall(), 780);
+    } else {
+      m.busy = true;
+      setTimer(() => { m.busy = false; }, 260);
+    }
+  } else {
+    m.combo = 0;
+    markWord(a.key, false, 'match');
+    markWord(b.key, false, 'match');
+    [a, b].forEach(c => $(`#board [data-uid="${c.uid}"]`)?.classList.add('wrong'));
+    m.busy = true;
+    sfx.wrong();
+    updateMatchMeta(m);
+    setTimer(() => {
+      [a, b].forEach(c => {
+        const e = $(`#board [data-uid="${c.uid}"]`);
+        if (e) { e.classList.remove('flipped', 'wrong'); e.setAttribute('aria-label', 'Kapalı kart'); }
+      });
+      m.flipped = [];
+      m.busy = false;
+    }, 950);
+  }
+}
+
+function beginRecall() {
+  const m = state.match;
+  if (!m) return;
+  m.recallIdx = 0;
+  m.recallCorrect = 0;
+  m.recallMissed = new Set();
+  m.recallOptions = [];
+  m.recallLocked = false;
+  m.busy = false;
+  const area = $('#matchArea');
+  if (!area) return;
+  area.innerHTML = `<section class="recall" aria-labelledby="recallTitle">
+    <div class="recall-head"><p class="kicker">Zinciri tamamla</p><h3 id="recallTitle">Şimdi kelimeleri tekrar hatırla.</h3></div>
+    <div class="chain-track" id="chainTrack" aria-hidden="true"></div>
+    <div id="recallArea"></div>
+  </section>`;
+  renderRecallQuestion();
+}
+
+function chainTrackHTML(m) {
+  const parts = [];
+  m.chain.forEach((nr, i) => {
+    if (i > 0) parts.push(`<span class="chain-link${i <= m.recallIdx ? ' done' : ''}"></span>`);
+    let cls = '', text = String(i + 1);
+    if (i < m.recallIdx) {
+      if (m.recallMissed.has(nr)) { cls = ' missed'; text = '!'; }
+      else { cls = ' done'; text = '✓'; }
+    } else if (i === m.recallIdx) cls = ' current';
+    parts.push(`<span class="chain-node${cls}">${text}</span>`);
+  });
+  return parts.join('');
+}
+
+function renderRecallQuestion() {
+  const m = state.match;
+  if (!m) return;
+  const idx = m.recallIdx;
+  if (idx >= m.chain.length) { finishMatch(); return; }
+  const w = m.byNr.get(m.chain[idx]);
+  let base = sectionPool(state.section).filter(x => x.n !== w.n);
+  if (base.length < 3) base = NOUNS.filter(x => x.n !== w.n);
+  m.recallOptions = shuffle([w, ...shuffle(base).slice(0, 3)]);
+  const track = $('#chainTrack');
+  if (track) track.innerHTML = chainTrackHTML(m);
+  const area = $('#recallArea');
+  if (!area) return;
+  area.innerHTML = `<div class="quiz-card">
+    <div class="quiz-head"><p class="kicker">Hatırlama</p><span class="quiz-count">${idx + 1} / ${m.chain.length}</span></div>
+    <div class="quiz-prompt">
+      <p class="quiz-sub" style="margin-top:0">Türkçesi</p>
+      <div class="quiz-word${w.t.length >= 22 ? ' sz-s' : ''}">${esc(w.t)}</div>
+    </div>
+    <div class="options" id="recallOptions">${m.recallOptions.map((o, i) => `<button class="opt" type="button" data-action="recall-opt" data-idx="${i}"><kbd>${i + 1}</kbd><span class="opt-text">${artHTML(o.a)} ${esc(o.w)}</span></button>`).join('')}</div>
+    <div class="quiz-feedback" id="recallFeedback" role="status" aria-live="polite"></div>
+  </div>`;
+}
+
+function onRecallOpt(btn) {
+  const m = state.match;
+  if (!m || m.phase !== 'recall' || m.recallLocked) return;
+  const idx = Number(btn.dataset.idx);
+  const chosen = m.recallOptions[idx];
+  const nr = m.chain[m.recallIdx];
+  const w = m.byNr.get(nr);
+  m.recallLocked = true;
+  touchDaily();
+  const buttons = $$('#recallOptions .opt');
+  const good = chosen.n === nr;
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (Number(b.dataset.idx) === idx) b.classList.add(good ? 'correct' : 'wrong');
+  });
+  const fb = $('#recallFeedback');
+  if (good) {
+    m.recallCorrect++;
+    const gain = 15;
+    m.points += gain;
+    addPoints(gain);
+    markWord(nr, true, 'recall');
+    if (fb) { fb.className = 'quiz-feedback good'; fb.textContent = 'Doğru, zincire eklendi.'; }
+    sfx.correct();
+    setTimer(() => { m.recallIdx++; m.recallLocked = false; advanceRecall(); }, 620);
+  } else {
+    markWord(nr, false, 'recall');
+    m.recallMissed.add(nr);
+    buttons.forEach(b => {
+      const opt = m.recallOptions[Number(b.dataset.idx)];
+      if (opt.n === nr) b.classList.add('correct');
+      else if (!b.classList.contains('wrong')) b.classList.add('dim');
+    });
+    if (fb) { fb.className = 'quiz-feedback bad'; fb.innerHTML = `Doğrusu: ${artHTML(w.a)} <b>${esc(w.w)}</b>`; }
+    sfx.incorrect();
+    setTimer(() => { m.recallIdx++; m.recallLocked = false; advanceRecall(); }, 1550);
+  }
+}
+
+function advanceRecall() {
+  const m = state.match;
+  if (!m) return;
+  if (m.recallIdx >= m.chain.length) finishMatch();
+  else renderRecallQuestion();
+}
+
+function finishMatch() {
+  const m = state.match;
+  if (!m) return;
+  m.phase = 'done';
+  m.busy = true;
+  const total = m.chain.length;
+  const acc = m.recallCorrect / total;
+  const timeMs = m.endedAt - m.startedAt;
+  const title = acc === 1 ? 'Zincir sağlam!' : acc >= 0.6 ? 'Zincir tamamlandı!' : 'Zincir tamam, tekrar pekişir.';
+  const comboNote = m.bestCombo >= 2 ? ` En uzun eşleştirme serin ${m.bestCombo}.` : '';
+  const note = `${total} kelimeden ${m.recallCorrect} tanesini ilk denemede doğru hatırladın.${comboNote}`;
+  const area = $('#matchArea');
+  if (area) {
+    area.innerHTML = resultHTML({
+      kicker: 'Kelime Zinciri bitti',
+      title,
+      note: esc(note),
+      stats: [[`${m.recallCorrect}/${total}`, 'hatırlama'], [m.moves, 'hamle'], [fmtTime(timeMs), 'süre'], [`+${m.points}`, 'puan']],
+      hideSwitch: true
+    });
+  }
+  sfx.win();
+  if (acc >= 0.6) burstConfetti();
+}
+
+'use strict';
+
+/* ---------- Quiz modes: Artikel / Çoğul / Fiil Çekimi ---------- */
+const QUIZ_KICKER = { artikel: 'Artikel', plural: 'Çoğul', verbs: 'Fiil çekimi' };
+
+function buildQuizQuestions(kind) {
+  const pool = kind === 'plural' ? sectionPool(state.section).filter(hasRealPlural) : sectionPool(state.section);
+  const picked = sampleWeighted(pool, QUIZ_SIZE);
+  return picked.map(w => {
+    if (kind === 'artikel') {
+      return {
+        qid: `a${w.n}`,
+        kind,
+        w,
+        options: w.a.includes('/') ? ['der', 'die'] : ['der', 'die', 'das']
+      };
+    }
+    const answer = w.p;
+    const uniq = Array.from(new Set(PLURAL_POOL.map(x => x.p))).filter(p => p !== answer);
+    const distractors = shuffle(uniq).slice(0, 3);
+    return { qid: `p${w.n}`, kind, w, options: shuffle([answer, ...distractors]) };
+  });
+}
+
+function buildVerbQuestions() {
+  const tenses = state.tense === 'all' ? ['praesens', 'praeteritum', 'perfekt'] : [state.tense];
+  const combos = [];
+  VERBS.forEach((v, vi) => PERSONS.forEach((_, pi) => tenses.forEach(t => combos.push({ vi, pi, t }))));
+  const picked = [];
+  const perVerb = {};
+  for (const c of shuffle(combos)) {
+    if (picked.length >= QUIZ_SIZE) break;
+    if ((perVerb[c.vi] || 0) >= 2) continue;
+    picked.push(c);
+    perVerb[c.vi] = (perVerb[c.vi] || 0) + 1;
+  }
+  return picked.map(c => {
+    const v = VERBS[c.vi];
+    const idx = TENSE_INDEX[c.t];
+    const answer = v.r[c.pi][idx];
+    const pool = [];
+    v.r.forEach((row, i) => { if (i !== c.pi) pool.push(row[idx]); });
+    ['praesens', 'praeteritum', 'perfekt'].forEach(tt => {
+      if (tt !== c.t) v.r.forEach(row => pool.push(row[TENSE_INDEX[tt]]));
+    });
+    const uniq = Array.from(new Set(pool.filter(x => x !== answer)));
+    let distractors = shuffle(uniq).slice(0, 3);
+    if (distractors.length < 3) {
+      const more = Array.from(new Set(VERBS.flatMap(o => o.r.map(row => row[idx]))))
+        .filter(x => x !== answer && !distractors.includes(x));
+      distractors = distractors.concat(shuffle(more).slice(0, 3 - distractors.length));
+    }
+    return {
+      qid: `v${c.vi}-${c.pi}-${c.t}`,
+      kind: 'verbs',
+      vi: c.vi,
+      pi: c.pi,
+      t: c.t,
+      answer,
+      options: shuffle([answer, ...distractors])
+    };
+  });
+}
+
+function isQuizCorrect(item, opt) {
+  if (item.kind === 'artikel') {
+    return item.w.a.split('/').map(s => s.trim()).includes(opt);
+  }
+  if (item.kind === 'plural') return opt === item.w.p;
+  return opt === item.answer;
+}
+
+function answerHTML(item) {
+  if (item.kind === 'artikel') return `${artHTML(item.w.a)} <b>${esc(item.w.w)}</b>`;
+  if (item.kind === 'plural') return pluralHTML(item.w.p);
+  return `<b>${esc(item.answer)}</b>`;
+}
+
+function startQuiz(kind) {
+  clearTimers();
+  stopMatchTimer();
+  stopConfetti();
+  state.match = null;
+  const questions = kind === 'verbs' ? buildVerbQuestions() : buildQuizQuestions(kind);
+  const q = {
+    kind,
+    total: questions.length,
+    queue: questions,
+    seen: new Set(),
+    retryIds: new Set(),
+    started: 0,
+    completed: 0,
+    correctFirst: 0,
+    points: 0,
+    startedAt: Date.now(),
+    locked: false,
+    rendered: null,
+    done: false
+  };
+  state.quiz = q;
+  const field = kind === 'verbs'
+    ? `<label class="field">${tenseSelect()}</label>`
+    : `<label class="field">${sectionSelect()}</label>`;
+  $('#stage').innerHTML = `<section class="mode" aria-labelledby="modeTitle">
+    ${modeHeadHTML(kind, `${field}<button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`)}
+    <div class="quiz-status">
+      <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+      <div class="quiz-meta"><span id="quizCount"></span><span id="quizScore"></span></div>
+    </div>
+    <div id="quizArea"></div>
+  </section>`;
+  bindChangeControls();
+  showQuestion();
+}
+
+function updateQuizMeta() {
+  const q = state.quiz;
+  if (!q) return;
+  const score = $('#quizScore');
+  if (score) score.innerHTML = `İlk denemede doğru: <b>${q.correctFirst}</b> · ${q.points} puan`;
+  const bar = $('#quizBar');
+  if (bar) bar.style.width = `${q.total ? q.completed / q.total * 100 : 0}%`;
+}
+
+function showQuestion() {
+  const q = state.quiz;
+  if (!q || q.done) return;
+  const item = q.queue[0];
+  const isFirst = !q.seen.has(item.qid);
+  if (isFirst) {
+    q.seen.add(item.qid);
+    q.started++;
+  }
+  const vary = shuffle(item.options.slice());
+  q.rendered = { item, vary, isFirst };
+
+  let prompt = '', sub = '', optionsClass = 'options', optionsHTML = '';
+  if (item.kind === 'artikel') {
+    const w = item.w;
+    prompt = `<div class="quiz-word${w.w.length >= 16 ? ' sz-s' : ''}"><span class="blank" aria-hidden="true">___</span>${esc(w.w)}</div>`;
+    sub = `<p class="quiz-sub">${esc(w.t)}</p>`;
+    optionsClass = 'options options-artikel';
+    optionsHTML = vary.map((opt, i) => `<button class="opt opt-artikel" type="button" data-action="opt" data-idx="${i}"><span class="opt-text"><span class="art art-${esc(opt)}">${esc(opt)}</span></span></button>`).join('');
+  } else if (item.kind === 'plural') {
+    const w = item.w;
+    prompt = `<div class="quiz-word${w.w.length >= 15 ? ' sz-s' : ''}">${artHTML(w.a)} ${esc(w.w)}</div>`;
+    sub = `<p class="quiz-sub">${esc(w.t)}</p>`;
+    optionsHTML = vary.map((opt, i) => `<button class="opt" type="button" data-action="opt" data-idx="${i}"><kbd>${i + 1}</kbd><span class="opt-text">${pluralHTML(opt)}</span></button>`).join('');
+  } else {
+    const v = VERBS[item.vi];
+    prompt = `<div class="quiz-word verb-prompt"><span class="tense-chip">${TENSE_LABEL[item.t]}</span><div style="margin-top:6px">${esc(PERSONS[item.pi])} <span class="blank" aria-hidden="true">___</span></div></div>`;
+    sub = `<p class="quiz-sub">${esc(v.v)} <span class="dot">·</span> ${esc(v.m)}</p>`;
+    optionsHTML = vary.map((opt, i) => `<button class="opt" type="button" data-action="opt" data-idx="${i}"><kbd>${i + 1}</kbd><span class="opt-text">${esc(opt)}</span></button>`).join('');
+  }
+
+  const area = $('#quizArea');
+  if (!area) return;
+  area.innerHTML = `<div class="quiz-card" id="quizCard">
+    <div class="quiz-head"><p class="kicker">${isFirst ? QUIZ_KICKER[item.kind] : 'Tekrar sorusu'}</p></div>
+    <div class="quiz-prompt">${prompt}${sub}</div>
+    <div class="${optionsClass}" id="quizOptions">${optionsHTML}</div>
+    <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+  </div>`;
+  const count = $('#quizCount');
+  if (count) count.textContent = isFirst ? `Soru ${q.started} / ${q.total}` : 'Tekrar sorusu';
+  updateQuizMeta();
+  q.locked = false;
+}
+
+function onQuizOpt(btn) {
+  const q = state.quiz;
+  if (!q || q.done || q.locked || !q.rendered) return;
+  const { item, vary, isFirst } = q.rendered;
+  const idx = Number(btn.dataset.idx);
+  const chosen = vary[idx];
+  q.locked = true;
+  touchDaily();
+  const good = isQuizCorrect(item, chosen);
+  const buttons = $$('#quizOptions .opt');
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (Number(b.dataset.idx) === idx) b.classList.add(good ? 'correct' : 'wrong');
+  });
+  const fb = $('#quizFeedback');
+  if (good) {
+    q.completed++;
+    if (isFirst) {
+      q.correctFirst++;
+      q.points += 12;
+      addPoints(12);
+    } else {
+      q.points += 4;
+      addPoints(4);
+    }
+    q.queue.shift();
+    if (item.kind !== 'verbs') markWord(item.w.n, true, 'quiz');
+    if (fb) { fb.className = 'quiz-feedback good'; fb.innerHTML = isFirst ? 'Doğru!' : 'Doğru, tekrar pekişti.'; }
+    sfx.correct();
+    updateQuizMeta();
+    setTimer(afterQuizAnswer, isFirst ? 680 : 600);
+  } else {
+    if (item.kind !== 'verbs') markWord(item.w.n, false, 'quiz');
+    buttons.forEach(b => {
+      if (b.classList.contains('wrong')) return;
+      const opt = vary[Number(b.dataset.idx)];
+      if (isQuizCorrect(item, opt)) b.classList.add('correct');
+      else b.classList.add('dim');
+    });
+    if (fb) { fb.className = 'quiz-feedback bad'; fb.innerHTML = `Doğrusu: ${answerHTML(item)}`; }
+    sfx.incorrect();
+    if (isFirst) q.retryIds.add(item.qid);
+    q.queue.push(q.queue.shift());
+    setTimer(afterQuizAnswer, 1650);
+  }
+}
+
+function afterQuizAnswer() {
+  const q = state.quiz;
+  if (!q) return;
+  if (q.queue.length === 0) { finishQuiz(); return; }
+  showQuestion();
+}
+
+function finishQuiz() {
+  const q = state.quiz;
+  if (!q || q.done) return;
+  q.done = true;
+  const dur = Date.now() - q.startedAt;
+  const acc = q.correctFirst / q.total;
+  let title, note;
+  if (acc === 1) {
+    title = 'Hepsi doğru!';
+    note = `${q.total} sorunun tamamını ilk denemede bildin.`;
+  } else if (acc >= 0.7) {
+    title = 'Güzel tur!';
+    note = `${q.total} sorudan ${q.correctFirst} tanesini ilk denemede bildin. Yanlışlar tur içinde tekrar soruldu ve düzeldi.`;
+  } else {
+    title = 'Tekrar iyi gelir.';
+    note = `${q.total} sorudan ${q.correctFirst} tanesini ilk denemede bildin. Yanlışlar tur içinde tekrar soruldu; zayıf sorular sonraki turlarda önce gelir.`;
+  }
+  const kicker = q.kind === 'artikel' ? 'Artikel bitti' : q.kind === 'plural' ? 'Çoğul bitti' : 'Fiil çekimi bitti';
+  const hint = q.kind === 'verbs' ? 'Yanlış yaptığın çekimler sonraki turlarda daha sık çıkar.' : undefined;
+  const status = $('.quiz-status');
+  if (status) status.remove();
+  const area = $('#quizArea');
+  if (area) {
+    area.innerHTML = resultHTML({
+      kicker,
+      title,
+      note: esc(note),
+      hint,
+      stats: [[`${q.correctFirst}/${q.total}`, 'ilk denemede doğru'], [`+${q.points}`, 'puan'], [fmtTime(dur), 'süre']]
+    });
+  }
+  sfx.win();
+  if (acc >= 0.7) burstConfetti();
+}
+
+function startCurrentMode() {
+  if (state.mode === 'match') startMatch();
+  else startQuiz(state.mode);
+}
+
+/* ---------- Events & init ---------- */
+$('#stage').addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const act = btn.dataset.action;
+  if (act === 'new') startCurrentMode();
+  else if (act === 'to-match') setMode('match');
+  else if (act === 'card') onCardClick(btn.dataset.uid);
+  else if (act === 'opt') onQuizOpt(btn);
+  else if (act === 'recall-opt') onRecallOpt(btn);
+});
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-mode]');
+  if (b) setMode(b.dataset.mode);
+});
+
+$('#soundBtn').addEventListener('click', () => {
+  save.sound = !save.sound;
+  persist();
+  refreshHeader();
+  if (save.sound) sfx.flip();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = ((e.target && e.target.tagName) || '').toLowerCase();
+  if (tag === 'select' || tag === 'input' || tag === 'textarea') return;
+  const n = Number(e.key);
+  if (!n || n < 1 || n > 4) return;
+  if (state.mode === 'match') {
+    const m = state.match;
+    if (m && m.phase === 'recall') {
+      const btn = $(`#recallOptions .opt[data-idx="${n - 1}"]`);
+      if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+    }
+    return;
+  }
+  const q = state.quiz;
+  if (q && !q.done && !q.locked) {
+    const btn = $(`#quizOptions .opt[data-idx="${n - 1}"]`);
+    if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+  }
+});
+
+refreshHeader();
+startMatch();
+
+'use strict';
+
+/* ---------- Storage notice ---------- */
+function showStorageNotice() {
+  const el = $('#storageNotice');
+  if (!el || el.hidden === false) return;
+  el.innerHTML = '<span><b>İlerleme bu görünümde kaydedilemiyor.</b> Tarayıcı yerel dosyaya yazma izni vermiyor olabilir. Kaydını kaybetmemek için alttaki <b>Yedekle / geri yükle</b> bağlantısıyla kopyala; kalıcı kayıt için oyunu Safari’de bir bağlantı üzerinden aç.</span>';
+  el.hidden = false;
+}
+(function probeStorage() {
+  try {
+    const k = '__wk_probe__';
+    localStorage.setItem(k, '1');
+    if (localStorage.getItem(k) !== '1') throw new Error('readback');
+    localStorage.removeItem(k);
+  } catch (e) {
+    storageOk = false;
+    showStorageNotice();
+  }
+})();
+
+/* ---------- Progress backup (export / restore) ---------- */
+let backupModal = null;
+let backupMode = 'export';
+
+function validateBackup(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+  if (!obj.words || typeof obj.words !== 'object' || Array.isArray(obj.words)) return null;
+  const num = v => Math.max(0, Math.min(9999, Math.round(Number(v) || 0)));
+  const words = {};
+  for (const k in obj.words) {
+    const nr = Number(k), s = obj.words[k];
+    if (!Number.isInteger(nr) || nr < 1 || nr > 156 || !s || typeof s !== 'object') continue;
+    words[nr] = { seen: num(s.seen), correct: num(s.correct), wrong: num(s.wrong), level: Math.max(0, Math.min(3, Math.round(Number(s.level) || 0))) };
+  }
+  let streak = Math.max(0, Math.round(Number(obj.streak) || 0));
+  const lastDay = typeof obj.lastDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(obj.lastDay) ? obj.lastDay : null;
+  if (lastDay && dayNumber(dayStr()) - dayNumber(lastDay) > 1) streak = 0;
+  return {
+    words,
+    points: Math.max(0, Math.round(Number(obj.points) || 0)),
+    streak,
+    lastDay,
+    sound: obj.sound !== false
+  };
+}
+
+function ensureBackupModal() {
+  if (backupModal) return backupModal;
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-backdrop';
+  wrap.id = 'backupModal';
+  wrap.hidden = true;
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-modal', 'true');
+  wrap.setAttribute('aria-labelledby', 'backupTitle');
+  wrap.innerHTML = `<div class="modal-sheet">
+    <p class="kicker">İlerleme</p>
+    <h3 id="backupTitle"></h3>
+    <p id="backupDesc"></p>
+    <textarea id="backupText" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="İlerleme yedeği"></textarea>
+    <div class="modal-msg" id="backupMsg" role="status" aria-live="polite"></div>
+    <div class="modal-actions" id="backupActions"></div>
+  </div>`;
+  document.body.appendChild(wrap);
+  wrap.addEventListener('click', onBackupClick);
+  backupModal = wrap;
+  return wrap;
+}
+
+function setBackupMsg(text, cls) {
+  const el = $('#backupMsg');
+  if (!el) return;
+  el.className = 'modal-msg' + (cls ? ' ' + cls : '');
+  el.textContent = text || '';
+}
+
+function renderBackup(mode) {
+  const m = ensureBackupModal();
+  backupMode = mode;
+  const title = $('#backupTitle'), desc = $('#backupDesc'), ta = $('#backupText'), acts = $('#backupActions');
+  setBackupMsg('', '');
+  if (mode === 'export') {
+    title.textContent = 'İlerleme yedeği';
+    desc.textContent = 'Puanın, serin ve kelime istatistiklerin bu metnin içinde. Kopyalayıp Notlar’a ya da kendine bir mesaja kaydet; başka bir cihazda “Yedekten geri yükle” ile geri yükle.';
+    ta.readOnly = true;
+    ta.value = JSON.stringify(save);
+    acts.innerHTML = '<button class="btn btn-primary" type="button" data-baction="copy">Kopyala</button>'
+      + (navigator.share ? '<button class="btn btn-ghost" type="button" data-baction="share">Paylaş</button>' : '')
+      + '<button class="btn btn-ghost" type="button" data-baction="to-import">Yedekten geri yükle</button>'
+      + '<button class="btn btn-ghost" type="button" data-baction="close">Kapat</button>';
+  } else {
+    title.textContent = 'Yedeği geri yükle';
+    desc.textContent = 'Daha önce kopyaladığın yedek metnini aşağıya yapıştır. Mevcut ilerlemen bu yedekle değiştirilir.';
+    ta.readOnly = false;
+    ta.value = '';
+    ta.placeholder = 'Yedek metnini buraya yapıştır…';
+    acts.innerHTML = '<button class="btn btn-primary" type="button" data-baction="restore">Geri yükle</button>'
+      + '<button class="btn btn-ghost" type="button" data-baction="to-export">Vazgeç</button>'
+      + '<button class="btn btn-ghost" type="button" data-baction="close">Kapat</button>';
+  }
+}
+
+function openBackup(mode = 'export') {
+  const m = ensureBackupModal();
+  renderBackup(mode);
+  m.hidden = false;
+  const ta = $('#backupText');
+  if (mode === 'import') setTimeout(() => { try { ta.focus(); } catch (e) { /* ignore */ } }, 60);
+  else { const b = m.querySelector('[data-baction="copy"]'); if (b) setTimeout(() => { try { b.focus(); } catch (e) { /* ignore */ } }, 60); }
+}
+function closeBackup() {
+  if (backupModal) backupModal.hidden = true;
+}
+
+async function copyBackupText(text, ta) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* fall through */ }
+  try {
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    return document.execCommand('copy');
+  } catch (e) { return false; }
+}
+
+async function onBackupClick(e) {
+  if (e.target === backupModal) { closeBackup(); return; }
+  const btn = e.target.closest('[data-baction]');
+  if (!btn) return;
+  const act = btn.dataset.baction;
+  const ta = $('#backupText');
+  if (act === 'close') { closeBackup(); return; }
+  if (act === 'to-import') { renderBackup('import'); try { ta.focus(); } catch (err) { /* ignore */ } return; }
+  if (act === 'to-export') { renderBackup('export'); return; }
+  if (act === 'copy') {
+    const ok = await copyBackupText(ta.value, ta);
+    setBackupMsg(ok ? 'Yedek panoya kopyalandı.' : 'Kopyalanamadı; metni uzun basıp elle seçebilirsin.', ok ? 'good' : 'bad');
+    return;
+  }
+  if (act === 'share') {
+    try {
+      await navigator.share({ title: 'Wortkette ilerleme yedeği', text: ta.value });
+    } catch (err) { /* user cancelled */ }
+    return;
+  }
+  if (act === 'restore') {
+    const raw = ta.value.trim();
+    if (!raw) { setBackupMsg('Önce yedek metnini yapıştır.', 'bad'); return; }
+    let parsed = null;
+    try { parsed = JSON.parse(raw); } catch (err) { parsed = null; }
+    const clean = validateBackup(parsed);
+    if (!clean) { setBackupMsg('Bu metin geçerli bir Wortkette yedeği değil.', 'bad'); return; }
+    save = clean;
+    persist();
+    refreshHeader();
+    renderBackup('export');
+    setBackupMsg('İlerleme geri yüklendi.', 'good');
+    if (!storageOk) showStorageNotice();
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && backupModal && !backupModal.hidden) closeBackup();
+});
+
+const backupBtn = $('#backupBtn');
+if (backupBtn) backupBtn.addEventListener('click', () => openBackup('export'));
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
