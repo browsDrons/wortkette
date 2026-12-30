@@ -1091,7 +1091,6 @@ h1, h2, h3, p { margin: 0; }
     </div>
   </header>
   <div class="mastery-track" aria-hidden="true"><span id="masteryBar"></span></div>
-  <div class="notice" id="storageNotice" role="status" hidden></div>
 
   <div class="tabs-wrap">
     <nav class="mode-tabs" role="tablist" aria-label="Oyun modları" id="tabs">
@@ -1216,7 +1215,6 @@ function persist() {
     storageOk = true;
   } catch (e) {
     storageOk = false;
-    if (typeof showStorageNotice === 'function') showStorageNotice();
   }
 }
 function dayStr(d = new Date()) {
@@ -2607,13 +2605,7 @@ function onPluralNext() {
 
 'use strict';
 
-/* ---------- Storage notice ---------- */
-function showStorageNotice() {
-  const el = $('#storageNotice');
-  if (!el || el.hidden === false) return;
-  el.innerHTML = '<span><b>İlerleme bu görünümde kaydedilemiyor.</b> Tarayıcı yerel dosyaya yazma izni vermiyor olabilir. Kaydını kaybetmemek için alttaki <b>Yedekle / geri yükle</b> bağlantısıyla kopyala; kalıcı kayıt için oyunu Safari’de bir bağlantı üzerinden aç.</span>';
-  el.hidden = false;
-}
+/* ---------- Storage probe ---------- */
 (function probeStorage() {
   try {
     const k = '__wk_probe__';
@@ -2622,7 +2614,6 @@ function showStorageNotice() {
     localStorage.removeItem(k);
   } catch (e) {
     storageOk = false;
-    showStorageNotice();
   }
 })();
 
@@ -2786,7 +2777,6 @@ async function onBackupClick(e) {
     refreshHeader();
     renderBackup('export');
     setBackupMsg('İlerleme geri yüklendi.', 'good');
-    if (!storageOk) showStorageNotice();
   }
 }
 

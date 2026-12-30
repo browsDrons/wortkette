@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'wortkette-a11-v3';
+const CACHE = 'wortkette-a11-v4';
 const ASSETS = [
   './',
   './index.html',
