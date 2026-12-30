@@ -1,0 +1,161 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'icon-1024.png'
+      - '.github/workflows/build-ios-ipa.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Prepare Capacitor project
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE"
+          WORK="$RUNNER_TEMP/wk-ios"
+          rm -rf "$WORK"
+          mkdir -p "$WORK/www"
+
+          # Copy self-contained app assets (strip SW registration for native WKWebView bundle)
+          python3 - "$SRC/index.html" "$WORK/www/index.html" <<'PY'
+          import re, sys
+          html = open(sys.argv[1], encoding='utf-8').read()
+          html = re.sub(r"<script>\s*if \('serviceWorker' in navigator\).*?</script>\s*", '', html, flags=re.S)
+          html = html.replace('<link rel="manifest" href="./manifest.webmanifest">\n', '')
+          open(sys.argv[2], 'w', encoding='utf-8', newline='\n').write(html)
+          PY
+
+          cp "$SRC/apple-touch-icon.png" "$WORK/www/"
+          cp "$SRC/icon-192.png" "$WORK/www/"
+          cp "$SRC/icon-512.png" "$WORK/www/"
+
+          cd "$WORK"
+          cat > package.json <<'JSON'
+          {
+            "name": "wortkette-ios",
+            "version": "1.0.0",
+            "private": true
+          }
+          JSON
+
+          npm install --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7
+
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.browsdrons.wortkette",
+            "appName": "Wortkette",
+            "webDir": "www",
+            "ios": {
+              "backgroundColor": "#f3eee3",
+              "contentInset": "never",
+              "allowsLinkPreview": false
+            }
+          }
+          JSON
+
+          npx cap add ios
+          npx cap sync ios
+
+          # Set opaque 1024x1024 app icon
+          ICON_DIR="$WORK/ios/App/App/Assets.xcassets/AppIcon.appiconset"
+          mkdir -p "$ICON_DIR"
+          cp "$SRC/icon-1024.png" "$ICON_DIR/AppIcon-512@2x.png"
+
+          # Update Info.plist display name & status bar style
+          PLIST="$WORK/ios/App/App/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Wortkette" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Wortkette" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :UIStatusBarStyle UIStatusBarStyleDarkContent" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :UIStatusBarStyle string UIStatusBarStyleDarkContent" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.5.0" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${GITHUB_RUN_NUMBER}" "$PLIST"
+
+      - name: Build unsigned iOS Release app
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/wk-ios"
+
+          echo "Xcode version:"
+          xcodebuild -version
+
+          if [ -d "ios/App/App.xcworkspace" ]; then
+            TARGET_ARGS=(-workspace ios/App/App.xcworkspace)
+          else
+            TARGET_ARGS=(-project ios/App/App.xcodeproj)
+          fi
+
+          xcodebuild \
+            "${TARGET_ARGS[@]}" \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            IPHONEOS_DEPLOYMENT_TARGET=15.0 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            DEVELOPMENT_TEAM="" \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
+      - name: Package Wortkette.ipa
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_PATH="$RUNNER_TEMP/wk-ios/build/Build/Products/Release-iphoneos/App.app"
+          test -d "$APP_PATH"
+
+          OUT_DIR="$RUNNER_TEMP/ipa-out"
+          rm -rf "$OUT_DIR"
+          mkdir -p "$OUT_DIR/Payload"
+          cp -R "$APP_PATH" "$OUT_DIR/Payload/"
+          rm -rf "$OUT_DIR/Payload/App.app/_CodeSignature"
+
+          cd "$OUT_DIR"
+          zip -r -y "$GITHUB_WORKSPACE/Wortkette.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/Wortkette.ipa"
+
+      - name: Upload Wortkette.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wortkette-iOS-IPA
+          path: Wortkette.ipa
+          retention-days: 90
+
+      - name: Publish direct download Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="ios-latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$GITHUB_WORKSPACE/Wortkette.ipa" --clobber
+            gh release edit "$TAG" --notes "Wortkette iOS (.ipa) — Schritte A1.1 (Lektionen 1–8), 436 isim, 42 fiil. Build #${GITHUB_RUN_NUMBER}. Sideloadly veya AltStore ile imzasız .ipa olarak kurabilirsin."
+          else
+            gh release create "$TAG" "$GITHUB_WORKSPACE/Wortkette.ipa" \
+              --title "Wortkette iOS (.ipa)" \
+              --notes "Wortkette iOS (.ipa) — Schritte A1.1 (Lektionen 1–8), 436 isim, 42 fiil. Build #${GITHUB_RUN_NUMBER}. Sideloadly veya AltStore ile imzasız .ipa olarak kurabilirsin." \
+              --latest
+          fi
