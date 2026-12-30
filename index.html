@@ -947,6 +947,285 @@ h1, h2, h3, p { margin: 0; }
 .modal-msg { min-height: 1.35em; margin-top: 10px; font-size: .86rem; font-weight: 650; }
 .modal-msg.good { color: #146a49; }
 .modal-msg.bad { color: var(--bad); }
+
+/* ---------- Daily goal strip ---------- */
+.daily-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 9px 14px;
+  background: rgba(255, 253, 248, .72);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.daily-strip.is-done {
+  background: var(--ok-soft);
+  border-color: #b7dec9;
+  color: #146a49;
+}
+.daily-text { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.daily-text b { color: var(--ink); font-weight: 750; }
+.daily-strip.is-done .daily-text b { color: #0f583c; }
+.daily-track {
+  flex: 1 1 100px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--paper-2);
+  overflow: hidden;
+  min-width: 60px;
+}
+.daily-track span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .4s cubic-bezier(.2, .7, .2, 1), background .25s;
+}
+.daily-track.is-done span { background: var(--ok); }
+.daily-dict-btn {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  color: var(--accent-dark);
+  font-size: .8rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+/* ---------- Speak buttons & rule tips ---------- */
+.quiz-head-right { display: flex; align-items: center; gap: 8px; }
+.speak-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #fbf8f1;
+  color: var(--ink-soft);
+  flex: 0 0 auto;
+  transition: background .14s, color .14s, border-color .14s;
+}
+@media (hover: hover) {
+  .speak-btn:hover { background: var(--paper-2); color: var(--ink); border-color: var(--line-strong); }
+}
+.speak-btn:active { transform: scale(.95); }
+.speak-btn svg { width: 17px; height: 17px; }
+.speak-inline {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  margin-left: 5px;
+  border-radius: 8px;
+}
+.speak-inline svg { width: 15px; height: 15px; }
+.speak-sm { width: 32px; height: 32px; border-radius: 8px; }
+.speak-sm svg { width: 15px; height: 15px; }
+.rule-tip {
+  display: block;
+  margin-top: 6px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: #f8f4ea;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  padding: 7px 12px;
+}
+
+/* ---------- Dictionary & Settings modal ---------- */
+.dict-sheet {
+  width: min(100%, 680px);
+  max-height: calc(100dvh - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+}
+.dict-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dict-top .icon-btn { width: 40px; height: 40px; flex: 0 0 40px; }
+.dict-prefs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: #f8f4ea;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.pref-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.pref-toggle input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.pref-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pref-goal select {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 5px 10px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.dict-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  align-self: flex-start;
+}
+.dict-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: .86rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+.dict-tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: #fdf8ee;
+}
+.dict-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dict-search {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line-strong);
+  background: #fffdf8;
+  font: inherit;
+  font-size: 16px;
+}
+.dict-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 85, 61, .16); }
+.dict-sel { flex: 0 1 154px; min-width: 0; }
+.dict-sel select { width: 100%; min-width: 0; min-height: 42px; padding: 8px 32px 8px 10px; font-size: .88rem; }
+.dict-count { font-size: .78rem; font-weight: 650; color: var(--ink-soft); }
+.dict-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fbf8f1;
+  min-height: 180px;
+  max-height: 46dvh;
+}
+.dict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.dict-row:last-child { border-bottom: 0; }
+.dict-main { min-width: 0; flex: 1; }
+.dict-word { font-size: .96rem; line-height: 1.25; overflow-wrap: anywhere; }
+.dict-word b { font-weight: 700; }
+.dict-meaning { color: var(--ink-soft); font-weight: 500; font-size: .88rem; }
+.dict-meta { font-size: .8rem; color: var(--ink-soft); margin-top: 2px; overflow-wrap: anywhere; }
+.dict-side { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+.dict-lesson {
+  font-size: .7rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+.m-dots { display: inline-flex; gap: 3px; align-items: center; }
+.m-dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  opacity: .55;
+}
+.m-dots i.on { background: var(--ok); opacity: 1; }
+.dict-empty { padding: 24px; text-align: center; color: var(--ink-soft); font-size: .9rem; }
+.verb-row { display: block; padding: 0; }
+.dict-row-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 13px; }
+.dict-verb-btn {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.dict-verb-btn .dict-word, .dict-verb-btn .dict-meta { display: block; }
+.verb-table {
+  margin: 0 13px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  overflow-x: auto;
+  font-size: .78rem;
+}
+.vt-head, .vt-row {
+  display: grid;
+  grid-template-columns: 82px repeat(3, minmax(84px, 1fr));
+  gap: 6px;
+  padding: 6px 9px;
+  min-width: 0;
+}
+.vt-head {
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: #f5efe3;
+  border-bottom: 1px solid var(--line);
+}
+.vt-row { border-bottom: 1px solid #ece4d5; }
+.vt-row:last-child { border-bottom: 0; }
+.vt-row span:first-child { font-weight: 700; color: var(--ink-soft); }
+
+@media (max-width: 560px) {
+  .dict-sheet { padding: 16px; }
+  .dict-sel { flex: 1 1 130px; }
+  .dict-sel select { font-size: 16px; }
+  .daily-strip { padding: 8px 11px; gap: 8px 10px; flex-wrap: nowrap; }
+  .daily-track { min-width: 36px; }
+  .daily-text { font-size: .78rem; }
+  .daily-dict-btn { font-size: .76rem; }
+  .verb-table { margin: 0 9px 10px; font-size: .68rem; }
+  .vt-head, .vt-row { grid-template-columns: 52px minmax(0, .95fr) minmax(0, .95fr) minmax(0, 1.25fr); gap: 4px; padding: 5px 6px; }
+  .vt-row span, .vt-head span { overflow-wrap: anywhere; }
+}
 @media (min-width: 640px) {
   .modal-backdrop { align-items: center; padding-top: 24px; }
 }
@@ -1084,6 +1363,9 @@ h1, h2, h3, p { margin: 0; }
         <span class="stat-value" id="statPoints">0</span>
         <span class="stat-label">puan</span>
       </div>
+      <button class="icon-btn" id="dictBtn" type="button" aria-label="Kelime listesi ve ayarlar" title="Sözlük ve ayarlar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </button>
       <button class="icon-btn" id="soundBtn" type="button" aria-label="Sesi kapat" title="Sesi aç / kapat">
         <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
         <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
@@ -1091,6 +1373,11 @@ h1, h2, h3, p { margin: 0; }
     </div>
   </header>
   <div class="mastery-track" aria-hidden="true"><span id="masteryBar"></span></div>
+  <div class="daily-strip" id="dailyStrip">
+    <span class="daily-text" id="dailyText">Bugün <b>0/20</b> kelime</span>
+    <span class="daily-track" aria-hidden="true"><span id="dailyBar"></span></span>
+    <button class="daily-dict-btn" id="dailyDictBtn" type="button">Sözlük &amp; Ayarlar</button>
+  </div>
 
   <div class="tabs-wrap">
     <nav class="mode-tabs" role="tablist" aria-label="Oyun modları" id="tabs">
@@ -1175,7 +1462,9 @@ const TENSE_INDEX = { praesens: 0, praeteritum: 1, perfekt: 2 };
 const WORD_IDS = new Set(NOUNS.map(w => w.n));
 
 function lessonPool(lesson = state.lesson) {
-  return String(lesson) === 'all' ? NOUNS : NOUNS.filter(w => String(w.l) === String(lesson));
+  if (String(lesson) === 'all') return NOUNS;
+  if (String(lesson) === 'weak') return typeof weakWordPool === 'function' ? weakWordPool() : [];
+  return NOUNS.filter(w => String(w.l) === String(lesson));
 }
 function availableSections(lesson = state.lesson) {
   const pool = lessonPool(lesson);
@@ -1186,7 +1475,9 @@ function poolWords() {
   return state.section === 'all' ? pool : pool.filter(w => w.s === state.section);
 }
 function verbPool() {
-  return String(state.lesson) === 'all' ? VERBS : VERBS.filter(v => String(v.l) === String(state.lesson));
+  if (String(state.lesson) === 'all') return VERBS;
+  if (String(state.lesson) === 'weak') return typeof weakVerbPool === 'function' ? weakVerbPool() : [];
+  return VERBS.filter(v => String(v.l) === String(state.lesson));
 }
 function masteredIn(pool) {
   let c = 0;
@@ -1196,14 +1487,18 @@ function masteredIn(pool) {
 
 /* ---------- Persistence ---------- */
 function defaultSave() {
-  return { words: {}, points: 0, streak: 0, lastDay: null, sound: true };
+  return { words: {}, verbs: {}, points: 0, streak: 0, lastDay: null, sound: true, autoSpeak: false, daily: { date: dayStr(), count: 0 }, dailyGoal: 20 };
 }
 function loadSave() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
-      return Object.assign(defaultSave(), p, { words: p && p.words && typeof p.words === 'object' ? p.words : {} });
+      return Object.assign(defaultSave(), p, {
+        words: p && p.words && typeof p.words === 'object' ? p.words : {},
+        verbs: p && p.verbs && typeof p.verbs === 'object' ? p.verbs : {},
+        daily: p && p.daily && typeof p.daily === 'object' ? p.daily : { date: dayStr(), count: 0 }
+      });
     }
   } catch (e) { /* storage unavailable */ }
   return defaultSave();
@@ -1278,6 +1573,7 @@ function refreshHeader() {
     sb.setAttribute('aria-label', save.sound ? 'Sesi kapat' : 'Sesi aç');
   }
   refreshPoolNote();
+  if (typeof refreshDailyStrip === 'function') refreshDailyStrip();
 }
 function poolNoteHTML(kind) {
   if (kind === 'verbs') {
@@ -1418,6 +1714,7 @@ const state = {
   section: 'all',
   tense: 'all',
   pluralDir: 'mixed',
+  verbMode: 'choice',
   match: null,
   quiz: null,
   lastBoard: new Set(),
@@ -1454,14 +1751,19 @@ const MODES = {
   },
   verbs: {
     title: 'Fiil Çekimi',
-    desc: 'Kişiye ve zamana göre doğru fiil formunu seç. Yanlış bildiğin soru turun sonunda yeniden gelir.'
+    desc: 'Kişiye ve zamana göre doğru fiil formunu seç ya da yazmalı moda geç. Yanlış bildiğin soru turun sonunda yeniden gelir.'
   }
 };
 
 function lessonSelect() {
+  const weakCnt = (state.mode === 'verbs' ? (typeof weakVerbPool === 'function' ? weakVerbPool().length : 0) : (typeof weakWordPool === 'function' ? weakWordPool().length : 0));
   const opts = `<option value="all"${String(state.lesson) === 'all' ? ' selected' : ''}>Tüm dersler</option>`
+    + `<option value="weak"${String(state.lesson) === 'weak' ? ' selected' : ''}>Zayıf kelimelerim (${weakCnt})</option>`
     + LESSONS.map(([n, t]) => `<option value="${n}"${String(state.lesson) === String(n) ? ' selected' : ''}>L${n} · ${esc(t)}</option>`).join('');
   return `<select data-ctrl="lesson" aria-label="Ders">${opts}</select>`;
+}
+function verbModeSelect() {
+  return `<select data-ctrl="verbMode" aria-label="Cevap tipi"><option value="choice"${state.verbMode === 'choice' ? ' selected' : ''}>Şıklı</option><option value="type"${state.verbMode === 'type' ? ' selected' : ''}>Yazmalı</option></select>`;
 }
 function sectionSelect() {
   const secs = availableSections();
@@ -1496,6 +1798,7 @@ function bindChangeControls() {
       } else if (k === 'section') state.section = sel.value;
       else if (k === 'tense') state.tense = sel.value;
       else if (k === 'pluralDir') state.pluralDir = sel.value;
+      else if (k === 'verbMode') state.verbMode = sel.value;
       startCurrentMode();
     });
   });
@@ -1566,6 +1869,15 @@ function startMatch() {
   stopConfetti();
   state.quiz = null;
   const pool = poolWords();
+  if (pool.length === 0) {
+    $('#stage').innerHTML = `<section class="mode" aria-labelledby="modeTitle">
+      ${modeHeadHTML('match', `<label class="field">${lessonSelect()}</label><label class="field">${sectionSelect()}</label><button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`)}
+      ${poolNoteHTML('match')}
+      <div class="empty-pool"><h3>${String(state.lesson) === 'weak' ? 'Henüz zayıf kelime yok.' : 'Bu filtrede kelime yok.'}</h3><p>${String(state.lesson) === 'weak' ? 'Birkaç tur oyna; yanlış yaptığın ve henüz ustalaşmadığın kelimeler burada toplanır.' : 'Başka bir ders veya bölüm seç.'}</p></div>
+    </section>`;
+    bindChangeControls();
+    return;
+  }
   const words = sampleWeighted(pool, 6);
   const byNr = new Map(words.map(w => [w.n, w]));
   const deck = [];
@@ -1678,6 +1990,10 @@ function onCardClick(uid) {
   sfx.flip();
   el.classList.add('flipped');
   el.setAttribute('aria-label', cardLabel(card));
+  if (card.type === 'word' && typeof autoSpeakDe === 'function') {
+    const ww = m.byNr.get(card.key);
+    autoSpeakDe(`${ww.a.split('/')[0].trim()} ${ww.w}`);
+  }
   m.flipped.push(card);
   if (m.flipped.length < 2) return;
 
@@ -1692,6 +2008,7 @@ function onCardClick(uid) {
     addPoints(gain);
     const w = m.byNr.get(a.key);
     markWord(a.key, true, 'match');
+    if (typeof bumpDailyProgress === 'function') bumpDailyProgress();
     m.chain.push(a.key);
     m.matched++;
     m.flipped = [];
@@ -1827,7 +2144,9 @@ function onRecallOpt(btn) {
     m.points += gain;
     addPoints(gain);
     markWord(nr, true, 'recall');
-    if (fb) { fb.className = 'quiz-feedback good'; fb.textContent = 'Doğru, zincire eklendi.'; }
+    if (typeof bumpDailyProgress === 'function') bumpDailyProgress();
+    if (fb) { fb.className = 'quiz-feedback good'; fb.innerHTML = `Doğru, zincire eklendi. ${typeof speakBtnHTML === 'function' ? speakBtnHTML(`${w.a.split('/')[0].trim()} ${w.w}`, 'speak-inline') : ''}`; }
+    if (typeof autoSpeakDe === 'function') autoSpeakDe(`${w.a.split('/')[0].trim()} ${w.w}`);
     sfx.correct();
     setTimer(() => { m.recallIdx++; m.recallLocked = false; advanceRecall(); }, 620);
   } else {
@@ -1979,13 +2298,13 @@ function startQuiz(kind) {
   };
   state.quiz = q;
   const field = kind === 'verbs'
-    ? `<label class="field">${lessonSelect()}</label><label class="field">${tenseSelect()}</label>`
+    ? `<label class="field">${lessonSelect()}</label><label class="field">${tenseSelect()}</label><label class="field">${verbModeSelect()}</label>`
     : `<label class="field">${lessonSelect()}</label><label class="field">${sectionSelect()}</label>`;
   $('#stage').innerHTML = `<section class="mode" aria-labelledby="modeTitle">
     ${modeHeadHTML(kind, `${field}<button class="btn btn-primary" type="button" data-action="new">Yeni tur</button>`)}
     ${poolNoteHTML(kind)}
     ${questions.length === 0
-      ? `<div class="empty-pool"><h3>Bu filtrede soru yok.</h3><p>Başka bir ders veya bölüm seç.</p></div>`
+      ? `<div class="empty-pool"><h3>${String(state.lesson) === 'weak' ? 'Henüz zayıf kayıt yok.' : 'Bu filtrede soru yok.'}</h3><p>${String(state.lesson) === 'weak' ? 'Birkaç tur oyna; zorlandıkların burada toplanır.' : 'Başka bir ders veya bölüm seç.'}</p></div>`
       : `<div class="quiz-status">
           <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
           <div class="quiz-meta"><span id="quizCount"></span><span id="quizScore"></span></div>
@@ -1997,7 +2316,6 @@ function startQuiz(kind) {
 }
 
 function updateQuizMeta() {
-  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q) return;
   const score = $('#quizScore');
@@ -2007,9 +2325,12 @@ function updateQuizMeta() {
 }
 
 function showQuestion() {
-  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q || q.done) return;
+  if (q.kind === 'verbs' && state.verbMode === 'type' && typeof showVerbTypingQuestion === 'function') {
+    showVerbTypingQuestion();
+    return;
+  }
   const item = q.queue[0];
   const isFirst = !q.seen.has(item.qid);
   if (isFirst) {
@@ -2040,8 +2361,9 @@ function showQuestion() {
 
   const area = $('#quizArea');
   if (!area) return;
+  const sayText = item.kind === 'artikel' ? item.w.w : item.kind === 'verbs' ? item.v.v : `${item.w.a.split('/')[0].trim()} ${item.w.w}`;
   area.innerHTML = `<div class="quiz-card" id="quizCard">
-    <div class="quiz-head"><p class="kicker">${isFirst ? QUIZ_KICKER[item.kind] : 'Tekrar sorusu'}</p></div>
+    <div class="quiz-head"><p class="kicker">${isFirst ? QUIZ_KICKER[item.kind] : 'Tekrar sorusu'}</p>${typeof speakBtnHTML === 'function' ? speakBtnHTML(sayText) : ''}</div>
     <div class="quiz-prompt">${prompt}${sub}</div>
     <div class="${optionsClass}" id="quizOptions">${optionsHTML}</div>
     <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>
@@ -2050,10 +2372,10 @@ function showQuestion() {
   if (count) count.textContent = isFirst ? `Soru ${q.started} / ${q.total}` : 'Tekrar sorusu';
   updateQuizMeta();
   q.locked = false;
+  if (typeof autoSpeakDe === 'function') autoSpeakDe(sayText);
 }
 
 function onQuizOpt(btn) {
-  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q || q.done || q.locked || !q.rendered) return;
   const { item, vary, isFirst } = q.rendered;
@@ -2080,28 +2402,39 @@ function onQuizOpt(btn) {
     }
     q.queue.shift();
     if (item.kind !== 'verbs') markWord(item.w.n, true, 'quiz');
+    else if (typeof markVerb === 'function') markVerb(item.v.v, true);
+    if (typeof bumpDailyProgress === 'function') bumpDailyProgress();
     if (fb) { fb.className = 'quiz-feedback good'; fb.innerHTML = isFirst ? 'Doğru!' : 'Doğru, tekrar pekişti.'; }
     sfx.correct();
+    if (typeof autoSpeakDe === 'function') {
+      autoSpeakDe(item.kind === 'artikel' ? `${item.w.a.split('/')[0].trim()} ${item.w.w}` : `${PERSONS[item.pi].split('/')[0].trim()} ${item.answer}`);
+    }
     updateQuizMeta();
     setTimer(afterQuizAnswer, isFirst ? 680 : 600);
   } else {
     if (item.kind !== 'verbs') markWord(item.w.n, false, 'quiz');
+    else if (typeof markVerb === 'function') markVerb(item.v.v, false);
     buttons.forEach(b => {
       if (b.classList.contains('wrong')) return;
       const opt = vary[Number(b.dataset.idx)];
       if (isQuizCorrect(item, opt)) b.classList.add('correct');
       else b.classList.add('dim');
     });
-    if (fb) { fb.className = 'quiz-feedback bad'; fb.innerHTML = `Doğrusu: ${answerHTML(item)}`; }
+    const ruleTip = item.kind === 'artikel' && typeof artikelRuleHint === 'function' ? artikelRuleHint(item.w) : '';
+    const sayAns = item.kind === 'artikel' ? `${item.w.a.split('/')[0].trim()} ${item.w.w}` : `${PERSONS[item.pi].split('/')[0].trim()} ${item.answer}`;
+    if (fb) {
+      fb.className = 'quiz-feedback bad';
+      fb.innerHTML = `Doğrusu: ${answerHTML(item)} ${typeof speakBtnHTML === 'function' ? speakBtnHTML(sayAns, 'speak-inline') : ''}`
+        + (ruleTip ? `<span class="rule-tip">${esc(ruleTip)}</span>` : '');
+    }
     sfx.incorrect();
     if (isFirst) q.retryIds.add(item.qid);
     q.queue.push(q.queue.shift());
-    setTimer(afterQuizAnswer, 1650);
+    setTimer(afterQuizAnswer, ruleTip ? 2350 : 1650);
   }
 }
 
 function afterQuizAnswer() {
-  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q) return;
   if (q.queue.length === 0) { finishQuiz(); return; }
@@ -2109,7 +2442,6 @@ function afterQuizAnswer() {
 }
 
 function finishQuiz() {
-  if (state.mode === 'plural') return;
   const q = state.quiz;
   if (!q || q.done) return;
   q.done = true;
@@ -2162,6 +2494,9 @@ $('#stage').addEventListener('click', e => {
   else if (act === 'recall-opt') onRecallOpt(btn);
   else if (act === 'plural-hint') onPluralHint();
   else if (act === 'plural-next') onPluralNext();
+  else if (act === 'verb-hint') onVerbHint();
+  else if (act === 'verb-next') onVerbNext();
+  else if (act === 'speak') speakDe(btn.dataset.say);
 });
 
 $('#tabs').addEventListener('click', e => {
@@ -2190,16 +2525,13 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
-  if (state.mode === 'plural') return;
+  if (state.mode === 'plural' || (state.mode === 'verbs' && state.verbMode === 'type')) return;
   const q = state.quiz;
   if (q && !q.done && !q.locked) {
     const btn = $(`#quizOptions .opt[data-idx="${n - 1}"]`);
     if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
   }
 });
-
-refreshHeader();
-startMatch();
 
 'use strict';
 
@@ -2418,7 +2750,7 @@ function startPluralQuiz() {
     ${modeHeadHTML('plural', controls)}
     ${poolNoteHTML('plural')}
     ${questions.length === 0
-      ? `<div class="empty-pool"><h3>Bu filtrede çoğul sorusu yok.</h3><p>Yalnızca tekil ya da yalnızca çoğul olan kelimeler bu modda sorulmaz. Başka bir ders veya bölüm seç.</p></div>`
+      ? `<div class="empty-pool"><h3>${String(state.lesson) === 'weak' ? 'Henüz zayıf kelime yok.' : 'Bu filtrede çoğul sorusu yok.'}</h3><p>${String(state.lesson) === 'weak' ? 'Birkaç tur oyna; yanlış yaptığın ve henüz ustalaşmadığın kelimeler burada toplanır.' : 'Yalnızca tekil ya da yalnızca çoğul olan kelimeler bu modda sorulmaz. Başka bir ders veya bölüm seç.'}</p></div>`
       : `<div class="quiz-status">
           <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
           <div class="quiz-meta"><span id="quizCount"></span><span id="quizScore"></span></div>
@@ -2456,10 +2788,11 @@ function showPluralQuestion() {
 
   const area = $('#quizArea');
   if (!area) return;
+  const sayPrompt = isToPlural ? `${w.a.split('/')[0].trim()} ${w.w}` : w.p;
   area.innerHTML = `<div class="quiz-card plural-card" id="quizCard">
     <div class="quiz-head">
       <p class="kicker">${isFirst ? 'Çoğul yazma' : 'Tekrar sorusu'}</p>
-      <span class="dir-badge">${dirLabel}</span>
+      <div class="quiz-head-right"><span class="dir-badge">${dirLabel}</span>${typeof speakBtnHTML === 'function' ? speakBtnHTML(sayPrompt) : ''}</div>
     </div>
     <div class="quiz-prompt">
       <div class="quiz-word${(isToPlural ? w.w : w.p).length >= 16 ? ' sz-s' : ''}">${promptMain}</div>
@@ -2506,6 +2839,7 @@ function showPluralQuestion() {
   if (inp) {
     setTimeout(() => { try { inp.focus(); } catch (e) { /* ignore */ } }, 40);
   }
+  if (typeof autoSpeakDe === 'function') autoSpeakDe(sayPrompt);
 }
 
 function onPluralHint() {
@@ -2566,6 +2900,7 @@ function onPluralCheck() {
     addPoints(gain);
     q.queue.shift();
     markWord(item.w.n, true, 'quiz');
+    if (typeof bumpDailyProgress === 'function') bumpDailyProgress();
     const usedAscii = res.tiles.some(t => t.alts);
     if (fb) {
       fb.className = 'quiz-feedback good';
@@ -2574,14 +2909,16 @@ function onPluralCheck() {
     }
     if (acts) acts.innerHTML = `<button class="btn btn-primary" type="button" data-action="plural-next">Sonraki</button>`;
     sfx.correct();
+    if (typeof autoSpeakDe === 'function') autoSpeakDe(item.dir === 'toPlural' ? item.w.p : `${item.w.a.split('/')[0].trim()} ${item.w.w}`);
     updateQuizMeta();
     setTimer(() => { if (q.answered && !q.done) onPluralNext(); }, isFirst ? 860 : 760);
   } else {
     inp.classList.add('is-bad');
     markWord(item.w.n, false, 'quiz');
+    const sayAns = item.dir === 'toPlural' ? item.w.p : `${item.w.a.split('/')[0].trim()} ${item.w.w}`;
     if (fb) {
       fb.className = 'quiz-feedback bad';
-      fb.innerHTML = `Doğrusu: ${correctHTML}`;
+      fb.innerHTML = `Doğrusu: ${correctHTML} ${typeof speakBtnHTML === 'function' ? speakBtnHTML(sayAns, 'speak-inline') : ''}`;
     }
     if (acts) {
       acts.innerHTML = `<button class="btn btn-primary" type="button" data-action="plural-next">Sonraki (Enter)</button>`;
@@ -2602,6 +2939,592 @@ function onPluralNext() {
   if (q.queue.length === 0) { finishQuiz(); return; }
   showPluralQuestion();
 }
+
+'use strict';
+
+/* ---------- German pronunciation (Web Speech API, de-DE) ---------- */
+let cachedDeVoice = null;
+function pickDeVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  cachedDeVoice = voices.find(v => /^de-DE$/i.test(v.lang))
+    || voices.find(v => /^de[-_]/i.test(v.lang))
+    || voices.find(v => /^de/i.test(v.lang))
+    || null;
+  return cachedDeVoice;
+}
+if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+  window.speechSynthesis.addEventListener('voiceschanged', () => { pickDeVoice(); });
+}
+
+function speakDe(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  try {
+    const clean = String(text).replace(/\s*\/\s*/g, ', ').replace(/—\s*\(Sg\.\)/g, '').trim();
+    if (!clean) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'de-DE';
+    u.rate = 0.92;
+    const v = cachedDeVoice || pickDeVoice();
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* speech unavailable */ }
+}
+
+function autoSpeakDe(text) {
+  if (save && save.autoSpeak && save.sound) speakDe(text);
+}
+
+const SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+function speakBtnHTML(text, cls = '') {
+  return `<button class="speak-btn${cls ? ' ' + cls : ''}" type="button" data-action="speak" data-say="${esc(text)}" aria-label="Almanca dinle" title="Almanca dinle">${SPEAKER_SVG}</button>`;
+}
+
+/* ---------- Daily goal tracking ---------- */
+const DAILY_GOALS = [10, 20, 30, 50];
+
+function ensureDailyState() {
+  const today = dayStr();
+  if (!save.daily || typeof save.daily !== 'object' || save.daily.date !== today) {
+    save.daily = { date: today, count: 0 };
+  }
+  const g = Number(save.dailyGoal);
+  save.dailyGoal = DAILY_GOALS.includes(g) ? g : 20;
+  return save.daily;
+}
+
+function bumpDailyProgress() {
+  const d = ensureDailyState();
+  d.count = Math.min(999, (Number(d.count) || 0) + 1);
+  persist();
+  refreshDailyStrip();
+  if (d.count === save.dailyGoal) {
+    sfx.win();
+    burstConfetti();
+  }
+}
+
+function refreshDailyStrip() {
+  const d = ensureDailyState();
+  const goal = save.dailyGoal;
+  const pct = Math.max(0, Math.min(100, goal ? (d.count / goal) * 100 : 0));
+  const txt = $('#dailyText');
+  if (txt) {
+    txt.innerHTML = d.count >= goal
+      ? `Günlük hedef tamamlandı: <b>${d.count}/${goal}</b>`
+      : `Bugün <b>${d.count}/${goal}</b> kelime`;
+  }
+  const bar = $('#dailyBar');
+  if (bar) {
+    bar.style.width = `${pct}%`;
+    bar.parentElement.classList.toggle('is-done', d.count >= goal);
+  }
+  const strip = $('#dailyStrip');
+  if (strip) strip.classList.toggle('is-done', d.count >= goal);
+}
+
+/* ---------- Verb mastery stats ---------- */
+function verbStatsFor(verb) {
+  if (!save.verbs || typeof save.verbs !== 'object') save.verbs = {};
+  return save.verbs[verb] || { seen: 0, correct: 0, wrong: 0, level: 0 };
+}
+
+function markVerb(verb, ok) {
+  if (!save.verbs || typeof save.verbs !== 'object') save.verbs = {};
+  const s = save.verbs[verb] || (save.verbs[verb] = { seen: 0, correct: 0, wrong: 0, level: 0 });
+  s.seen++;
+  if (ok) {
+    s.correct++;
+    s.level = Math.min(3, s.level + 1);
+  } else {
+    s.wrong++;
+    s.level = Math.max(0, s.level - 1);
+  }
+  persist();
+}
+
+function isWeakStats(s) {
+  if (!s || !s.seen) return false;
+  return (s.wrong > 0 && s.level < 2) || s.wrong > s.correct;
+}
+
+function weakWordPool() {
+  return NOUNS.filter(w => isWeakStats(save.words[w.n]));
+}
+
+function weakVerbPool() {
+  return VERBS.filter(v => isWeakStats(save.verbs && save.verbs[v.v]));
+}
+
+/* ---------- Artikel rule hints (strictly verified against correct article) ---------- */
+const DER_TIME_WORDS = new Set([
+  'montag', 'dienstag', 'mittwoch', 'donnerstag', 'freitag', 'samstag', 'sonntag',
+  'januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember',
+  'frühling', 'sommer', 'herbst', 'winter',
+  'morgen', 'vormittag', 'mittag', 'nachmittag', 'abend', 'regen', 'schnee', 'wind', 'nebel'
+]);
+
+function artikelRuleHint(w) {
+  if (!w || !w.a) return '';
+  if (w.a.includes('/')) {
+    return `İpucu: Bu isim birden fazla artikelle (${w.a}) kullanılır.`;
+  }
+  const low = String(w.w).toLowerCase();
+  const a = w.a;
+  if (a === 'die') {
+    const exact = [
+      ['schaft', '“‑schaft” ile biten isimler her zaman die olur.'],
+      ['heit', '“‑heit” ile biten isimler her zaman die olur.'],
+      ['keit', '“‑keit” ile biten isimler her zaman die olur.'],
+      ['tion', '“‑tion” ile biten isimler her zaman die olur.'],
+      ['sion', '“‑sion” ile biten isimler her zaman die olur.'],
+      ['ung', '“‑ung” ile biten isimler her zaman die olur.'],
+      ['tät', '“‑tät” ile biten isimler her zaman die olur.'],
+      ['enz', '“‑enz” ile biten isimler genellikle die olur.'],
+      ['anz', '“‑anz” ile biten isimler genellikle die olur.'],
+      ['ik', '“‑ik” ile biten isimler çoğunlukla die olur.'],
+      ['ie', '“‑ie” ile biten isimler çoğunlukla die olur.'],
+      ['ei', '“‑ei” ile biten isimler genellikle die olur.'],
+      ['in', 'Dişil kişi/meslek eki “‑in” her zaman die olur.']
+    ];
+    for (const [suf, msg] of exact) {
+      if (low.length > suf.length + 1 && low.endsWith(suf)) return `İpucu: ${msg}`;
+    }
+    if (low.length > 2 && low.endsWith('e')) return 'İpucu: “‑e” ile biten isimlerin büyük kısmı die olur.';
+    return '';
+  }
+  if (a === 'das') {
+    const exact = [
+      ['chen', '“‑chen” küçültme ekiyle bitenler her zaman das olur.'],
+      ['lein', '“‑lein” küçültme ekiyle bitenler her zaman das olur.'],
+      ['ment', '“‑ment” ile biten isimler çoğunlukla das olur.'],
+      ['nis', '“‑nis” ile biten isimlerin çoğu das olur.'],
+      ['um', '“‑um” ile biten isimler çoğunlukla das olur.'],
+      ['ma', '“‑ma” ile biten yabancı kökenli isimler genelde das olur.'],
+      ['o', '“‑o” ile biten kısa/yabancı isimler çoğu zaman das olur.']
+    ];
+    for (const [suf, msg] of exact) {
+      if (low.length > suf.length + 1 && low.endsWith(suf)) return `İpucu: ${msg}`;
+    }
+    return '';
+  }
+  if (a === 'der') {
+    if (DER_TIME_WORDS.has(low)) return 'İpucu: Gün, ay, mevsim, günün bölümleri ve hava olayları genelde der olur.';
+    const exact = [
+      ['ismus', '“‑ismus” ile biten isimler her zaman der olur.'],
+      ['ling', '“‑ling” ile biten isimler her zaman der olur.'],
+      ['or', '“‑or” ile biten isimler çoğunlukla der olur.'],
+      ['ig', '“‑ig” ile biten isimler her zaman der olur.'],
+      ['er', '“‑er” ile biten birçok isim (özellikle kişi ve aletler) der olur.']
+    ];
+    for (const [suf, msg] of exact) {
+      if (low.length > suf.length + 1 && low.endsWith(suf)) return `İpucu: ${msg}`;
+    }
+  }
+  return '';
+}
+
+/* ---------- Verb typing mode (reuses alignGerman from game_plural.js) ---------- */
+function verbHintText(answer) {
+  return String(answer).split(' ').map(part => maskHintWord(part)).join('   ')
+    + `  (${Array.from(String(answer).replace(/\s+/g, '')).length} harf)`;
+}
+
+function showVerbTypingQuestion() {
+  const q = state.quiz;
+  if (!q || q.done) return;
+  const item = q.queue[0];
+  const isFirst = !q.seen.has(item.qid);
+  if (isFirst) {
+    q.seen.add(item.qid);
+    q.started++;
+  }
+  q.rendered = { item, isFirst };
+  q.locked = false;
+  q.answered = false;
+  q.hintUsed = false;
+
+  const v = item.v;
+  const sayPrompt = `${PERSONS[item.pi].split('/')[0].trim()} ${v.v}`;
+  const area = $('#quizArea');
+  if (!area) return;
+
+  area.innerHTML = `<div class="quiz-card verb-type-card" id="quizCard">
+    <div class="quiz-head">
+      <p class="kicker">${isFirst ? 'Fiil yazma' : 'Tekrar sorusu'}</p>
+      ${speakBtnHTML(v.v)}
+    </div>
+    <div class="quiz-prompt">
+      <div class="quiz-word verb-prompt">
+        <span class="tense-chip">${TENSE_LABEL[item.t]}</span>
+        <div style="margin-top:6px">${esc(PERSONS[item.pi])} <span class="blank" aria-hidden="true">___</span></div>
+      </div>
+      <p class="quiz-sub">${esc(v.v)} <span class="dot">·</span> ${esc(v.m)} <span class="dot">·</span> Lektion ${v.l}</p>
+    </div>
+    <form class="typing-form" id="verbForm" autocomplete="off">
+      <input
+        id="verbInput"
+        class="typing-input"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="done"
+        placeholder="${item.t === 'perfekt' ? 'ör. habe gelernt' : 'Çekimli halini yaz'}"
+        aria-label="${esc(sayPrompt)} cevabı"
+      >
+      <div class="umlaut-hint">ae/oe/ue/ss kabul edilir</div>
+      <div class="hint-box" id="verbHint" hidden></div>
+      <div class="letter-diff" id="verbDiff" hidden></div>
+      <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+      <div class="plural-actions" id="verbActions">
+        <button class="btn btn-primary" type="submit" id="verbCheckBtn">Kontrol et</button>
+        <button class="btn btn-ghost" type="button" data-action="verb-hint" id="verbHintBtn">İpucu (6 puan)</button>
+      </div>
+    </form>
+  </div>`;
+
+  const count = $('#quizCount');
+  if (count) count.textContent = isFirst ? `Soru ${q.started} / ${q.total}` : 'Tekrar sorusu';
+  updateQuizMeta();
+
+  const form = $('#verbForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (q.answered) onVerbNext();
+      else onVerbCheck();
+    });
+  }
+  const inp = $('#verbInput');
+  if (inp) setTimeout(() => { try { inp.focus(); } catch (e) { /* ignore */ } }, 40);
+  autoSpeakDe(v.v);
+}
+
+function onVerbHint() {
+  const q = state.quiz;
+  if (!q || q.kind !== 'verbs' || q.answered || !q.rendered) return;
+  q.hintUsed = true;
+  const box = $('#verbHint');
+  if (box) {
+    box.textContent = verbHintText(q.rendered.item.answer);
+    box.hidden = false;
+  }
+  const btn = $('#verbHintBtn');
+  if (btn) btn.disabled = true;
+  const inp = $('#verbInput');
+  if (inp) inp.focus();
+}
+
+function onVerbCheck() {
+  const q = state.quiz;
+  if (!q || q.kind !== 'verbs' || q.done || q.answered || !q.rendered) return;
+  const inp = $('#verbInput');
+  if (!inp) return;
+  const raw = cleanSpaces(inp.value);
+  if (!raw) {
+    const fb = $('#quizFeedback');
+    if (fb) { fb.className = 'quiz-feedback bad'; fb.textContent = 'Önce bir cevap yaz.'; }
+    inp.focus();
+    return;
+  }
+
+  const { item, isFirst } = q.rendered;
+  const res = alignGerman(raw, item.answer);
+  q.answered = true;
+  touchDaily();
+  inp.disabled = true;
+  const hintBtn = $('#verbHintBtn');
+  if (hintBtn) hintBtn.disabled = true;
+
+  const diff = $('#verbDiff');
+  if (diff && res.tiles.length) {
+    diff.innerHTML = renderDiffTiles(res.tiles);
+    diff.hidden = false;
+  }
+  const fb = $('#quizFeedback');
+  const acts = $('#verbActions');
+  const fullPhrase = `${PERSONS[item.pi].split('/')[0].trim()} ${item.answer}`;
+
+  if (res.exact) {
+    inp.classList.add('is-good');
+    q.completed++;
+    const gain = isFirst ? (q.hintUsed ? 6 : 12) : 4;
+    if (isFirst) q.correctFirst++;
+    q.points += gain;
+    addPoints(gain);
+    markVerb(item.v.v, true);
+    bumpDailyProgress();
+    q.queue.shift();
+    if (fb) {
+      fb.className = 'quiz-feedback good';
+      const usedAscii = res.tiles.some(t => t.alts);
+      fb.innerHTML = (isFirst ? (q.hintUsed ? 'Doğru! (ipucuyla +6)' : 'Doğru! (+12)') : 'Doğru, tekrar pekişti. (+4)')
+        + (usedAscii ? ` · <b>${esc(item.answer)}</b>` : '');
+    }
+    if (acts) acts.innerHTML = `<button class="btn btn-primary" type="button" data-action="verb-next">Sonraki</button>`;
+    sfx.correct();
+    autoSpeakDe(fullPhrase);
+    updateQuizMeta();
+    setTimer(() => { if (q.answered && !q.done) onVerbNext(); }, isFirst ? 860 : 760);
+  } else {
+    inp.classList.add('is-bad');
+    markVerb(item.v.v, false);
+    if (fb) {
+      fb.className = 'quiz-feedback bad';
+      fb.innerHTML = `Doğrusu: <b>${esc(item.answer)}</b> ${speakBtnHTML(fullPhrase, 'speak-inline')}`;
+    }
+    if (acts) {
+      acts.innerHTML = `<button class="btn btn-primary" type="button" data-action="verb-next">Sonraki (Enter)</button>`;
+      const nextBtn = acts.querySelector('[data-action="verb-next"]');
+      if (nextBtn) setTimeout(() => { try { nextBtn.focus(); } catch (e) { /* ignore */ } }, 40);
+    }
+    sfx.incorrect();
+    if (isFirst) q.retryIds.add(item.qid);
+    q.queue.push(q.queue.shift());
+  }
+}
+
+function onVerbNext() {
+  const q = state.quiz;
+  if (!q || q.kind !== 'verbs' || !q.answered || q.done) return;
+  clearTimers();
+  q.answered = false;
+  if (q.queue.length === 0) { finishQuiz(); return; }
+  showVerbTypingQuestion();
+}
+
+/* ---------- Searchable Word List / Dictionary & Settings drawer ---------- */
+let dictModal = null;
+const dictState = { tab: 'nouns', q: '', lesson: 'all', status: 'all', openVerb: null };
+
+function foldGerman(s) {
+  return String(s || '').toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ş/g, 's').replace(/ç/g, 'c');
+}
+
+function statusMatches(stats) {
+  const st = dictState.status;
+  if (st === 'all') return true;
+  if (st === 'mastered') return (stats.level || 0) >= 2;
+  if (st === 'weak') return isWeakStats(stats);
+  if (st === 'new') return !stats.seen;
+  return true;
+}
+
+function masteryDotsHTML(level) {
+  const lv = Math.max(0, Math.min(3, Number(level) || 0));
+  return `<span class="m-dots" title="Ustalık: ${lv}/3" aria-label="Ustalık ${lv}/3">${[0, 1, 2].map(i => `<i${i < lv ? ' class="on"' : ''}></i>`).join('')}</span>`;
+}
+
+function ensureDictModal() {
+  if (dictModal) return dictModal;
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-backdrop';
+  wrap.id = 'dictModal';
+  wrap.hidden = true;
+  wrap.setAttribute('role', 'dialog');
+  wrap.setAttribute('aria-modal', 'true');
+  wrap.setAttribute('aria-labelledby', 'dictTitle');
+  wrap.innerHTML = `<div class="modal-sheet dict-sheet">
+    <div class="dict-top">
+      <div>
+        <p class="kicker">Sözlük ve ayarlar</p>
+        <h3 id="dictTitle">Kelime Listesi</h3>
+      </div>
+      <button class="icon-btn" type="button" data-daction="close" aria-label="Kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="dict-prefs">
+      <label class="pref-toggle">
+        <input type="checkbox" id="prefAutoSpeak">
+        <span>Otomatik Almanca telaffuz</span>
+      </label>
+      <label class="pref-goal">
+        <span>Günlük hedef</span>
+        <select id="prefDailyGoal" aria-label="Günlük hedef">
+          ${DAILY_GOALS.map(g => `<option value="${g}">${g} kelime</option>`).join('')}
+        </select>
+      </label>
+    </div>
+
+    <div class="dict-tabs" role="tablist">
+      <button type="button" data-dtab="nouns" aria-selected="true">İsimler (${NOUNS.length})</button>
+      <button type="button" data-dtab="verbs" aria-selected="false">Fiiller (${VERBS.length})</button>
+    </div>
+
+    <div class="dict-filters">
+      <input type="search" id="dictSearch" class="dict-search" placeholder="Almanca veya Türkçe ara…" autocomplete="off" spellcheck="false" aria-label="Kelime ara">
+      <label class="field dict-sel">
+        <select id="dictLesson" aria-label="Ders filtresi">
+          <option value="all">Tüm dersler</option>
+          ${LESSONS.map(([n]) => `<option value="${n}">Lektion ${n}</option>`).join('')}
+        </select>
+      </label>
+      <label class="field dict-sel">
+        <select id="dictStatus" aria-label="Durum filtresi">
+          <option value="all">Tüm durumlar</option>
+          <option value="weak">Zayıf</option>
+          <option value="mastered">Öğrenildi</option>
+          <option value="new">Yeni</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="dict-count" id="dictCount"></div>
+    <div class="dict-list" id="dictList"></div>
+  </div>`;
+  document.body.appendChild(wrap);
+
+  wrap.addEventListener('click', e => {
+    if (e.target === wrap) { closeDict(); return; }
+    const close = e.target.closest('[data-daction="close"]');
+    if (close) { closeDict(); return; }
+    const sp = e.target.closest('[data-action="speak"]');
+    if (sp) { speakDe(sp.dataset.say); return; }
+    const tab = e.target.closest('[data-dtab]');
+    if (tab) {
+      dictState.tab = tab.dataset.dtab;
+      dictState.openVerb = null;
+      $$('#dictModal [data-dtab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.dtab === dictState.tab)));
+      renderDictList();
+      return;
+    }
+    const vrow = e.target.closest('[data-verb-toggle]');
+    if (vrow) {
+      const vb = vrow.dataset.verbToggle;
+      dictState.openVerb = dictState.openVerb === vb ? null : vb;
+      renderDictList();
+    }
+  });
+
+  $('#dictSearch').addEventListener('input', e => { dictState.q = e.target.value; renderDictList(); });
+  $('#dictLesson').addEventListener('change', e => { dictState.lesson = e.target.value; renderDictList(); });
+  $('#dictStatus').addEventListener('change', e => { dictState.status = e.target.value; renderDictList(); });
+  $('#prefAutoSpeak').addEventListener('change', e => {
+    save.autoSpeak = !!e.target.checked;
+    persist();
+  });
+  $('#prefDailyGoal').addEventListener('change', e => {
+    const g = Number(e.target.value);
+    save.dailyGoal = DAILY_GOALS.includes(g) ? g : 20;
+    persist();
+    refreshDailyStrip();
+  });
+
+  dictModal = wrap;
+  return wrap;
+}
+
+function renderDictList() {
+  const listEl = $('#dictList');
+  const cntEl = $('#dictCount');
+  if (!listEl || !cntEl) return;
+  const q = foldGerman(dictState.q.trim());
+
+  if (dictState.tab === 'nouns') {
+    const items = NOUNS.filter(w => {
+      if (dictState.lesson !== 'all' && String(w.l) !== dictState.lesson) return false;
+      if (!statusMatches(statsFor(w.n))) return false;
+      if (!q) return true;
+      return foldGerman(`${w.a} ${w.w} ${w.p} ${w.t}`).includes(q);
+    });
+    cntEl.textContent = `${items.length} isim gösteriliyor`;
+    if (!items.length) {
+      listEl.innerHTML = '<p class="dict-empty">Eşleşen kelime yok.</p>';
+      return;
+    }
+    listEl.innerHTML = items.map(w => {
+      const st = statsFor(w.n);
+      const say = `${w.a.split('/')[0].trim()} ${w.w}`;
+      return `<div class="dict-row">
+        <div class="dict-main">
+          <div class="dict-word">${artHTML(w.a)} <b>${esc(w.w)}</b></div>
+          <div class="dict-meta">${esc(w.p)} · ${esc(w.t)}</div>
+        </div>
+        <div class="dict-side">
+          <span class="dict-lesson">L${w.l}</span>
+          ${masteryDotsHTML(st.level)}
+          ${speakBtnHTML(say, 'speak-sm')}
+        </div>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  const verbs = VERBS.filter(v => {
+    if (dictState.lesson !== 'all' && String(v.l) !== dictState.lesson) return false;
+    if (!statusMatches(verbStatsFor(v.v))) return false;
+    if (!q) return true;
+    const flat = v.r.flat().join(' ');
+    return foldGerman(`${v.v} ${v.m} ${flat}`).includes(q);
+  });
+  cntEl.textContent = `${verbs.length} fiil gösteriliyor`;
+  if (!verbs.length) {
+    listEl.innerHTML = '<p class="dict-empty">Eşleşen fiil yok.</p>';
+    return;
+  }
+  listEl.innerHTML = verbs.map(v => {
+    const st = verbStatsFor(v.v);
+    const open = dictState.openVerb === v.v;
+    const er = v.r[2];
+    const table = open
+      ? `<div class="verb-table">
+          <div class="vt-head"><span></span><span>Präsens</span><span>Präteritum</span><span>Perfekt</span></div>
+          ${PERSONS.map((p, i) => `<div class="vt-row"><span>${esc(p)}</span><span>${esc(v.r[i][0])}</span><span>${esc(v.r[i][1])}</span><span>${esc(v.r[i][2])}</span></div>`).join('')}
+        </div>`
+      : '';
+    return `<div class="dict-row verb-row${open ? ' is-open' : ''}">
+      <div class="dict-row-head">
+        <button class="dict-verb-btn" type="button" data-verb-toggle="${esc(v.v)}" aria-expanded="${open}">
+          <span class="dict-word"><b>${esc(v.v)}</b> <span class="dict-meaning">— ${esc(v.m)}</span></span>
+          <span class="dict-meta">${esc(er[0])} · ${esc(er[1])} · ${esc(er[2])}</span>
+        </button>
+        <div class="dict-side">
+          <span class="dict-lesson">L${v.l}</span>
+          ${masteryDotsHTML(st.level)}
+          ${speakBtnHTML(v.v, 'speak-sm')}
+        </div>
+      </div>
+      ${table}
+    </div>`;
+  }).join('');
+}
+
+function openDict(tab) {
+  const m = ensureDictModal();
+  if (tab) dictState.tab = tab;
+  ensureDailyState();
+  $('#prefAutoSpeak').checked = !!save.autoSpeak;
+  $('#prefDailyGoal').value = String(save.dailyGoal);
+  $$('#dictModal [data-dtab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.dtab === dictState.tab)));
+  renderDictList();
+  m.hidden = false;
+  setTimeout(() => { try { $('#dictSearch').focus(); } catch (e) { /* ignore */ } }, 60);
+}
+function closeDict() {
+  if (dictModal) dictModal.hidden = true;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && dictModal && !dictModal.hidden) closeDict();
+});
+const dictBtn = $('#dictBtn');
+if (dictBtn) dictBtn.addEventListener('click', () => openDict());
+const dictStripBtn = $('#dailyDictBtn');
+if (dictStripBtn) dictStripBtn.addEventListener('click', () => openDict());
+
+/* Hook up initial render after extras are initialized */
+refreshHeader();
+startMatch();
 
 'use strict';
 
@@ -2634,12 +3557,30 @@ function validateBackup(obj) {
   let streak = Math.max(0, Math.round(Number(obj.streak) || 0));
   const lastDay = typeof obj.lastDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(obj.lastDay) ? obj.lastDay : null;
   if (lastDay && dayNumber(dayStr()) - dayNumber(lastDay) > 1) streak = 0;
+  const verbs = {};
+  if (obj.verbs && typeof obj.verbs === 'object' && !Array.isArray(obj.verbs)) {
+    const vNames = new Set(VERBS.map(v => v.v));
+    for (const k in obj.verbs) {
+      const s = obj.verbs[k];
+      if (!vNames.has(k) || !s || typeof s !== 'object') continue;
+      verbs[k] = { seen: num(s.seen), correct: num(s.correct), wrong: num(s.wrong), level: Math.max(0, Math.min(3, Math.round(Number(s.level) || 0))) };
+    }
+  }
+  const dObj = obj.daily && typeof obj.daily === 'object' && typeof obj.daily.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(obj.daily.date)
+    ? { date: obj.daily.date, count: Math.max(0, Math.min(999, Math.round(Number(obj.daily.count) || 0))) }
+    : { date: dayStr(), count: 0 };
+  const gVal = Number(obj.dailyGoal);
+  const dailyGoal = [10, 20, 30, 50].includes(gVal) ? gVal : 20;
   return {
     words,
+    verbs,
     points: Math.max(0, Math.round(Number(obj.points) || 0)),
     streak,
     lastDay,
-    sound: obj.sound !== false
+    sound: obj.sound !== false,
+    autoSpeak: obj.autoSpeak === true,
+    daily: dObj,
+    dailyGoal
   };
 }
 
